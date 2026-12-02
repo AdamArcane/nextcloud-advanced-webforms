@@ -24,6 +24,8 @@ const props = defineProps<{
 	token: string
 	/** Shown in a frame on another website: no page background, and the frame is told how tall the form is. */
 	embed?: boolean
+	/** Shown inside the Forms app (docs/SCHEMA.md section 26.7): Nextcloud's own page, so the form leaves the page alone. */
+	inApp?: boolean
 }>()
 
 type Problem = 'not_found' | 'closed' | 'login_required' | 'password_required' | 'failed'
@@ -53,6 +55,9 @@ onMounted(() => {
 
 // Nextcloud paints its own background on the page; a form can ask for a plain colour instead.
 watchEffect(() => {
+	if (props.inApp) {
+		return
+	}
 	const colour = pageBackground(form.value?.definition.settings?.design)
 	if (colour) {
 		document.body.style.setProperty('background', colour, 'important')
@@ -64,8 +69,10 @@ watchEffect(() => {
 })
 onBeforeUnmount(() => {
 	stopReporting()
-	document.body.style.removeProperty('background')
-	document.body.style.removeProperty('background-image')
+	if (!props.inApp) {
+		document.body.style.removeProperty('background')
+		document.body.style.removeProperty('background-image')
+	}
 })
 
 async function load() {
@@ -133,7 +140,7 @@ async function refreshToken() {
 </script>
 
 <template>
-	<main ref="root" class="af-public" :class="{ 'af-public--embed': embed }">
+	<main ref="root" class="af-public" :class="{ 'af-public--embed': embed, 'af-public--in-app': inApp }">
 		<NcLoadingIcon v-if="!form && !problem" :size="44" />
 
 		<NcEmptyContent v-else-if="problem === 'not_found'"
@@ -226,68 +233,9 @@ async function refreshToken() {
 .af-public--embed {
 	padding: 8px;
 }
-</style>
 
-<style>
-/*
- * Nextcloud's public layout shrink-wraps its content. The form is a size container
- * (so cells can stack by their own width), and a size container has no intrinsic
- * width, so without an explicit one the page collapses to its padding.
- */
-/*
- * Nextcloud's public layout fixes #content to the window and clips what overflows it, so a form
- * taller than the window could not be scrolled. Let this one scroll.
- */
-#content.app-webforms {
-	overflow-y: auto;
-}
-
-/*
- * In a frame on another website. Nextcloud paints its own colour on the root element and pins the page
- * to the window, clipping what does not fit. A frame needs the opposite: let the website around it
- * show through, and let the page be as tall as the form, so a frame of a fixed height can scroll and
- * the height reported to the website is the form's own.
- */
-html.af-embed,
-html.af-embed body {
-	background: transparent !important;
-	background-image: none !important;
-}
-
-/*
- * A browser paints a solid backdrop behind a frame whose colour scheme differs from the page around
- * it, and Nextcloud declares "light dark". Websites are light unless they say otherwise, so say light.
- */
-html.af-embed {
-	color-scheme: light !important;
-}
-
-/*
- * Nextcloud sets overscroll-behavior: contain on the root and the body, so a wheel turn over the frame is
- * kept inside it. When the frame is as tall as the form there is nothing to scroll in it, and the turn
- * must reach the website around it.
- */
-html.af-embed,
-html.af-embed body {
-	overscroll-behavior: auto !important;
-}
-
-html.af-embed,
-html.af-embed body,
-html.af-embed #content {
-	position: static !important;
-	width: auto !important;
-	height: auto !important;
-	min-height: 0 !important;
-	margin: 0 !important;
-	padding: 0 !important;
-	overflow: visible !important;
-}
-
-#webforms-public {
-	box-sizing: border-box;
-	flex: 1 1 100%;
-	width: 100%;
-	min-width: 0;
+/* Inside the app the page around it has its own padding and scrolls itself. */
+.af-public--in-app {
+	padding: 16px 16px 48px;
 }
 </style>

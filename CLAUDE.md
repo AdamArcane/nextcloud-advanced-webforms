@@ -160,11 +160,36 @@ section 22.5). Reviewers get `ReadingCopy` of a definition, never the real one. 
 `NextOwner`), and the server setting for sharing. Phase 3 and the conflict screen have not been tried on the dev
 instance with two real accounts yet.
 
+Deck action (docs/SCHEMA.md section 25): `type: deck` adds a card to a Deck board for each response, modelled on the
+Tables action (`DeckPort`, `NextcloudDeck`, `DeckController` for the builder's board, list and label pickers, `DeckActionBody.vue`).
+It is an owner only destination like Files and Tables. Deck has no public PHP interface, and its card service checks rights
+for the signed-in account, so `NextcloudDeck::actingAs` sets the owner on Deck's `PermissionService` for one write and then
+clears it. Unit and component tests pass (PHP 828, vitest 890). Tried on a throwaway `nextcloud:35-apache` container with
+Deck 1.19.3: the board and list pickers, publishing (checked against a real board, and refused for an archived one), and a
+submission through the background job, which made the card as the owner with title, description, due date and label; an
+archived board failed as `deck_archived` and was not retried. Not tried on 34, on the dev instance, in the builder UI by
+hand, or with a board shared with an editor or group (the rights check through shares and teams).
+
 Folders (docs/SCHEMA.md section 24): each person's own, one level, in the sidebar (`FolderService`,
-`src/folders.ts`, `src/useFolders.ts`). They never change access. The tables are in `Version001300`, still
-unreleased. Tried on a throwaway `nextcloud:35-apache` container: the upgrade migration, the API with two
+`src/folders.ts`, `src/useFolders.ts`). They never change access. The tables are in `Version001300`, which
+shipped in 0.7.2. Tried on a throwaway `nextcloud:35-apache` container: the upgrade migration, the API with two
 accounts, and in a browser creating, moving (menu and drag), renaming, deleting and the phone layout. Not yet
 tried on the dev instance, or by hand with a shared form in the browser.
+
+Dashboard widgets (docs/SCHEMA.md section 26): Recent responses and Pinned forms. They draw their own rows
+(`src/dashboard.ts`, `DashboardWidget.vue`, `src/dashboard/rows.ts`) from `DashboardController`'s two read routes,
+not with the Dashboard's item list, because that list hardcodes `target="_blank"` on every row. The widget classes in
+`lib/Dashboard/` are plain `IWidget`s whose `load()` adds the `webforms-dashboard` script, and their header icon is the
+black `img/app.svg` (the Dashboard inverts it in the dark theme). `DashboardService` and `PinService` hold the logic and
+`DashboardRows` the decisions that need no server. Pins are rows in `advforms_form_pins` and each folder has a
+`dashboard` switch (both in `Version001400`). The forms list carries each form's `pin`, and the sidebar menus pin,
+unpin, reorder and switch folders (`usePins`, `useFolders`). Quick entry opens `#/f/<id>/fill` (`FillView.vue`, which
+mounts `PublicApp.vue` with `inApp`), not the public link, because the public page has no Nextcloud header. Reviewers
+can see a form's link and custom address, read only (section 22.1): `FormService::describe` keeps `publicToken` and
+`slug` for them and the responses page has a Link button. Tried on nc-dev (35) and on a throwaway 34 container: the
+migration, widget registration, the routes and the pin and folder logic. An Entity only inserts properties that were
+changed, so a property with a starting value that is then set to the same value is left out of the INSERT (this bit
+`Pin::target`): give entity properties no starting value. The modal for quick entry is left for later (section 26.5).
 
 ## Gotchas
 

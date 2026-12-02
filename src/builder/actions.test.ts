@@ -27,6 +27,7 @@ import {
 } from './actions.ts'
 import { addField, emptyDefinition } from './definition.ts'
 
+
 function form(): { def: DraftDefinition, name: string, email: string } {
 	let def = emptyDefinition('T')
 	const name = addField(def, 'text', { kind: 'row', index: 0 })
@@ -50,6 +51,18 @@ describe('addAction', () => {
 		const { def, email } = form()
 		expect(addAction(def, 'email').definition.actions[0]).toMatchObject({ to: { field: email } })
 		expect(addAction(emptyDefinition('T'), 'email').definition.actions[0]).toMatchObject({ to: '' })
+	})
+
+	it('titles a new Deck card after the first short text answer, and has no board yet', () => {
+		const { def, name } = form()
+		expect(addAction(def, 'deck').definition.actions[0]).toEqual({
+			id: expect.any(String),
+			type: 'deck',
+			boardId: 0,
+			stackId: 0,
+			title: '{' + name + '}',
+		})
+		expect(addAction(emptyDefinition('T'), 'deck').definition.actions[0]).toMatchObject({ title: 'New response' })
 	})
 
 	it('does not mutate its input and gives every action its own id', () => {

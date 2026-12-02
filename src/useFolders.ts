@@ -9,7 +9,7 @@ import type { Folder, OwnerForm } from './types.ts'
 import { showError } from '@nextcloud/dialogs'
 import { t } from '@nextcloud/l10n'
 import { ref } from 'vue'
-import { deleteFolder, listFolders, setFormFolder } from './api/folders.ts'
+import { deleteFolder, listFolders, setFolderDashboard, setFormFolder } from './api/folders.ts'
 
 /** What dragging a row of the list carries, so nothing else dropped on a folder is mistaken for a form. */
 export const FORM_DRAG_TYPE = 'application/x-webforms-form'
@@ -79,6 +79,21 @@ export function useFolders(forms: Ref<OwnerForm[]>) {
 		}
 	}
 
+	/** Show a folder's forms in the Dashboard's Recent responses, or take them out (docs/SCHEMA.md section 26.3). */
+	async function setDashboard(folder: Folder, dashboard: boolean): Promise<void> {
+		const previous = folder.dashboard !== false
+		const put = (value: boolean): void => {
+			folders.value = folders.value.map((one) => (one.id === folder.id ? { ...one, dashboard: value } : one))
+		}
+		put(dashboard)
+		try {
+			await setFolderDashboard(folder.id, dashboard)
+		} catch {
+			put(previous)
+			showError(t('webforms', 'Could not change the folder.'))
+		}
+	}
+
 	async function confirmDelete(): Promise<void> {
 		const folder = deleting.value
 		deleting.value = null
@@ -133,5 +148,5 @@ export function useFolders(forms: Ref<OwnerForm[]>) {
 		dropTarget.value = null
 	}
 
-	return { folders, loadFailed, load, naming, moving, deleting, move, pick, newFolderForMoving, onSaved, confirmDelete, dropTarget, dragStart, dragOver, dragLeave, drop, dragEnd }
+	return { folders, loadFailed, load, setDashboard, naming, moving, deleting, move, pick, newFolderForMoving, onSaved, confirmDelete, dropTarget, dragStart, dragOver, dragLeave, drop, dragEnd }
 }

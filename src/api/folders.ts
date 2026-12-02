@@ -40,3 +40,8 @@ export async function deleteFolder(id: number): Promise<void> {
 export async function setFormFolder(formId: number, folderId: number | null): Promise<void> {
 	await call(axios.put(url('/forms/' + formId + '/folder'), { folderId }))
 }
+
+/** Show a folder's forms in the Dashboard's Recent responses, or take them out (docs/SCHEMA.md section 26.3). */
+export function setFolderDashboard(id: number, dashboard: boolean): Promise<Folder> {
+	return call(axios.put<Folder>(url('/folders/' + id), { dashboard }))
+}

@@ -15,6 +15,7 @@ use OCA\Webforms\Service\EntryExportService;
 use OCA\Webforms\Service\FolderService;
 use OCA\Webforms\Service\FormService;
 use OCA\Webforms\Service\OwnershipService;
+use OCA\Webforms\Service\PinService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -58,7 +59,16 @@ final class PermissionTableTest extends TestCase {
 	private const FOLDERS = ['moveForm' => 'REVIEWER'];
 
 	/** FolderService methods that name no form: they work on the caller's own folders. */
-	private const FOLDERS_OPEN = ['list', 'create', 'rename', 'delete'];
+	private const FOLDERS_OPEN = ['list', 'create', 'rename', 'update', 'delete'];
+
+	/**
+	 * Pinning a form to the Dashboard changes only the caller's own pins (section 26), so reading the form is
+	 * enough, with either target: every role may see where the form is (section 22.1).
+	 */
+	private const PINS = ['pin' => 'REVIEWER'];
+
+	/** PinService methods that act only on the caller's own pins: unpinning must still work after access is lost. */
+	private const PINS_OPEN = ['unpin', 'reorder'];
 
 	/** The read-only API (section 23): everything it reads needs the Reviewer role, and nothing else. */
 	private const API = [
@@ -92,6 +102,9 @@ final class PermissionTableTest extends TestCase {
 		}
 		foreach (self::FOLDERS as $method => $role) {
 			yield 'FolderService::' . $method => [FolderService::class, $method, $role];
+		}
+		foreach (self::PINS as $method => $role) {
+			yield 'PinService::' . $method => [PinService::class, $method, $role];
 		}
 		foreach (self::API as $method => $role) {
 			yield 'ApiService::' . $method => [ApiService::class, $method, $role];
@@ -145,6 +158,19 @@ final class PermissionTableTest extends TestCase {
 			}
 		}
 		self::assertSame([], $undecided, 'A new public FolderService method must be given a role in section 24 and in this table.');
+	}
+
+	public function testNoPublicPinServiceMethodIsLeftOutOfTheTable(): void {
+		$undecided = [];
+		foreach ((new \ReflectionClass(PinService::class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
+			if ($method->isConstructor() || $method->isStatic()) {
+				continue;
+			}
+			if (!isset(self::PINS[$method->getName()]) && !in_array($method->getName(), self::PINS_OPEN, true)) {
+				$undecided[] = $method->getName();
+			}
+		}
+		self::assertSame([], $undecided, 'A new public PinService method must be given a role in section 26 and in this table.');
 	}
 
 	public function testAMethodThatOnlyDelegatesCallsOneThatAsksForTheRole(): void {

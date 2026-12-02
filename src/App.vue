@@ -35,6 +35,7 @@ import BuilderView from './components/builder/BuilderView.vue'
 import EntriesView from './components/entries/EntriesView.vue'
 import ImportDialog from './components/ImportDialog.vue'
 import SaveTemplateDialog from './components/SaveTemplateDialog.vue'
+import FillView from './components/FillView.vue'
 import FolderDialog from './components/FolderDialog.vue'
 import MoveToFolderDialog from './components/MoveToFolderDialog.vue'
 import TemplateDialog from './components/TemplateDialog.vue'
@@ -44,6 +45,7 @@ import { statusText } from './availability.ts'
 import { formSections, isShared } from './folders.ts'
 import type { FormSection } from './folders.ts'
 import { useFolders } from './useFolders.ts'
+import { usePins } from './usePins.ts'
 import { FORM_STATUS_PUBLISHED } from './types.ts'
 
 const forms = ref<OwnerForm[]>([])
@@ -75,9 +77,10 @@ function canEdit(form: OwnerForm): boolean {
 }
 
 const {
-	folders, loadFailed: foldersFailed, load: loadFolders, naming, moving, deleting, move: moveForm, pick: pickFolder,
+	folders, loadFailed: foldersFailed, load: loadFolders, setDashboard: setFolderDashboard, naming, moving, deleting, move: moveForm, pick: pickFolder,
 	newFolderForMoving, onSaved: onFolderSaved, confirmDelete: confirmDeleteFolder, dropTarget, dragStart, dragOver, dragLeave, drop, dragEnd,
 } = useFolders(forms)
+const { pin: pinForm, unpin: unpinForm, move: movePin, canMove: canMovePin } = usePins(forms)
 
 const sections = computed(() => formSections(activeForms.value, folders.value))
 
@@ -115,19 +118,20 @@ watch([sectionOpen, archiveOpen], () => saveNavOpen({ ...sectionOpen, archived: 
 const archiveError = ref(false)
 const selectedForm = computed(() => forms.value.find((form) => form.id === selectedId.value))
 const selectedTitle = computed(() => selectedForm.value?.title ?? '')
-// A Reviewer sees the responses wherever the address points: the editor is not theirs.
-const effectiveView = computed<View>(() => (selectedForm.value && !canEdit(selectedForm.value) ? 'responses' : view.value))
+// A Reviewer sees the responses wherever the address points: the editor is not theirs. Filling a form in is for
+// every role, so that one stays.
+const effectiveView = computed<View>(() => (selectedForm.value && !canEdit(selectedForm.value) && view.value !== 'fill' ? 'responses' : view.value))
 
 // The selected form and screen live in the URL hash, so a reload, the back button and a shared link all work.
-type View = 'edit' | 'settings' | 'responses'
+type View = 'edit' | 'settings' | 'responses' | 'fill'
 
-/** `#/f/<id>`, `#/f/<id>/settings`, `#/f/<id>/responses`, or one response at `#/f/<id>/responses/<entryId>`. */
+/** `#/f/<id>`, `#/f/<id>/settings`, `#/f/<id>/fill`, `#/f/<id>/responses`, or one response at `#/f/<id>/responses/<entryId>`. */
 function readHash(): { id: number | null, view: View, entryId: number | null } {
-	const match = /^#\/f\/(\d+)(?:\/(settings|responses(?:\/(\d+))?))?$/.exec(window.location.hash)
+	const match = /^#\/f\/(\d+)(?:\/(settings|fill|responses(?:\/(\d+))?))?$/.exec(window.location.hash)
 	if (!match) {
 		return { id: null, view: 'edit', entryId: null }
 	}
-	const view: View = match[2] === undefined ? 'edit' : match[2] === 'settings' ? 'settings' : 'responses'
+	const view: View = match[2] === undefined ? 'edit' : match[2] === 'settings' ? 'settings' : match[2] === 'fill' ? 'fill' : 'responses'
 	return { id: Number(match[1]), view, entryId: match[3] === undefined ? null : Number(match[3]) }
 }
 
@@ -148,6 +152,11 @@ function formHash(form: OwnerForm): string {
 	// A Reviewer has no editor to open.
 	const settled = !canEdit(form) || (preferences.value.openPublishedOnResponses && form.status === FORM_STATUS_PUBLISHED && form.hasUnpublishedChanges === false)
 	return '#/f/' + form.id + (settled ? '/responses' : '')
+}
+
+/** Fill the form in without leaving Nextcloud (docs/SCHEMA.md section 26.7). */
+function fillIn(form: OwnerForm): void {
+	window.location.hash = '/f/' + form.id + '/fill'
 }
 
 function openForm(form: OwnerForm): void {
@@ -394,6 +403,7 @@ function hasNewerDraft(form: OwnerForm): boolean {
 						:class="{ 'af-nav--drop': dropTarget === section.key }"
 						:allow-collapse="true"
 						:counter-number="section.forms.length"
+						:details="section.folder?.dashboard === false ? t('webforms', 'Off dashboard') : undefined"
 						:force-display-actions="section.folder !== null && touchScreen"
 						@click="sectionOpen[section.key] = sectionOpen[section.key] === false"
 						@update:open="(value: boolean) => { sectionOpen[section.key] = value }"
@@ -409,6 +419,12 @@ function hasNewerDraft(form: OwnerForm): boolean {
 									<Icon :path="icons.edit" :inline="false" />
 								</template>
 								{{ t('webforms', 'Rename') }}
+							</NcActionButton>
+							<NcActionButton close-after-click @click="setFolderDashboard(section.folder, section.folder.dashboard === false)">
+								<template #icon>
+									<Icon :path="section.folder.dashboard === false ? icons.showOnDashboard : icons.hideFromDashboard" :inline="false" />
+								</template>
+								{{ section.folder.dashboard === false ? t('webforms', 'Show on dashboard') : t('webforms', 'Hide from dashboard') }}
 							</NcActionButton>
 							<NcActionButton close-after-click @click="deleting = section.folder">
 								<template #icon>
@@ -437,12 +453,58 @@ function hasNewerDraft(form: OwnerForm): boolean {
 								:aria-label="n('webforms', '%n new response', '%n new responses', form.newCount ?? 0)" />
 						</template>
 						<template #actions>
+							<NcActionButton v-if="form.status === FORM_STATUS_PUBLISHED" close-after-click @click="fillIn(form)">
+								<template #icon>
+									<Icon :path="icons.fillIn" :inline="false" />
+								</template>
+								{{ t('webforms', 'Fill in') }}
+							</NcActionButton>
 							<NcActionButton close-after-click @click="moving = form">
 								<template #icon>
 									<Icon :path="icons.moveToFolder" :inline="false" />
 								</template>
 								{{ t('webforms', 'Move to folder') }}
 							</NcActionButton>
+							<template v-if="form.pin == null">
+								<NcActionButton close-after-click @click="pinForm(form, 'responses')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Pin to Dashboard') }}
+								</NcActionButton>
+								<NcActionButton close-after-click @click="pinForm(form, 'form')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Pin to Dashboard as quick entry') }}
+								</NcActionButton>
+							</template>
+							<template v-else>
+								<NcActionButton close-after-click @click="unpinForm(form)">
+									<template #icon>
+										<Icon :path="icons.unpin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Unpin from Dashboard') }}
+								</NcActionButton>
+								<NcActionButton close-after-click @click="pinForm(form, form.pin.target === 'form' ? 'responses' : 'form')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ form.pin.target === 'form' ? t('webforms', 'Pin opens the responses') : t('webforms', 'Pin opens the form') }}
+								</NcActionButton>
+								<NcActionButton v-if="canMovePin(form, -1)" close-after-click @click="movePin(form, -1)">
+									<template #icon>
+										<Icon :path="icons.arrowUp" :inline="false" />
+									</template>
+									{{ t('webforms', 'Move pin up') }}
+								</NcActionButton>
+								<NcActionButton v-if="canMovePin(form, 1)" close-after-click @click="movePin(form, 1)">
+									<template #icon>
+										<Icon :path="icons.arrowDown" :inline="false" />
+									</template>
+									{{ t('webforms', 'Move pin down') }}
+								</NcActionButton>
+							</template>
 							<NcActionLink v-if="canEdit(form)"
 								:href="formExportUrl(form.id, 'draft')"
 								:download="''"
@@ -630,6 +692,12 @@ function hasNewerDraft(form: OwnerForm): boolean {
 			</div>
 		</NcAppContent>
 
+		<FillView v-else-if="selectedId !== null && effectiveView === 'fill'"
+			:key="'fill-' + selectedId"
+			:form-id="selectedId"
+			:address="selectedForm?.slug || selectedForm?.publicToken || null"
+			:can-edit="selectedForm ? canEdit(selectedForm) : false" />
+
 		<template v-else-if="selectedId !== null && effectiveView === 'responses'">
 			<!-- Waits for the preferences, so the responses do not open one way and switch to the other. -->
 			<EntriesView v-if="preferencesLoaded"
@@ -641,6 +709,7 @@ function hasNewerDraft(form: OwnerForm): boolean {
 				:responses-view="preferences.responsesView"
 				:responses-summary="preferences.responsesSummary"
 				:role="selectedForm?.role ?? 'owner'"
+				:address="selectedForm?.slug || selectedForm?.publicToken || null"
 				:waitlist="{ enabled: selectedForm?.availability?.waitsWhenFull === true, count: selectedForm?.availability?.waitlisted ?? 0 }"
 				@preference="savePreference"
 				@seen="onResponsesSeen(selectedId)" />

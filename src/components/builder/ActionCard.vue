@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import type { MailPolicy } from '../../api/settings.ts'
-import type { DraftDefinition, EmailAction, EmailAddressSource, FilesAction, FormAction, MessageAction, RedirectAction, TablesAction, WebhookAction } from '../../types.ts'
+import type { DeckAction, DraftDefinition, EmailAction, EmailAddressSource, FilesAction, FormAction, MessageAction, RedirectAction, TablesAction, WebhookAction } from '../../types.ts'
 
 import { n, t } from '@nextcloud/l10n'
 import NcButton from '@nextcloud/vue/components/NcButton'
@@ -24,6 +24,7 @@ import { sourceFields } from '../../builder/rules.ts'
 import ConditionGroup from './ConditionGroup.vue'
 import PlaceholderMenu from './PlaceholderMenu.vue'
 import FilesActionBody from './FilesActionBody.vue'
+import DeckActionBody from './DeckActionBody.vue'
 import TablesActionBody from './TablesActionBody.vue'
 
 const ARROW_UP: string = icons.arrowUp
@@ -54,7 +55,7 @@ const props = defineProps<{
 }>()
 
 /** The owner's Files and Tables are the owner's to point at (docs/SCHEMA.md section 22.5). */
-const locked = computed(() => props.ownerOnly === true && (props.action.type === 'files' || props.action.type === 'tables'))
+const locked = computed(() => props.ownerOnly === true && (props.action.type === 'files' || props.action.type === 'tables' || props.action.type === 'deck'))
 
 const emit = defineEmits<{
 	update: [action: FormAction]
@@ -83,6 +84,13 @@ function recipientSummary(to: EmailAction['to']): string {
 	return props.definition.fields[to.field]?.label || t('webforms', 'the respondent')
 }
 
+function deckSummary(action: DeckAction): string {
+	if (action.boardId < 1 || action.stackId < 1) {
+		return t('webforms', 'Pick a board and a list')
+	}
+	return readablePlaceholders(action.title, props.definition)
+}
+
 function tablesSummary(action: TablesAction): string {
 	const count = Object.keys(action.map).length
 	if (action.tableId < 1) {
@@ -99,6 +107,7 @@ const summary = computed(() => {
 		case 'webhook': return action.url
 		case 'tables': return tablesSummary(action)
 		case 'files': return action.path
+		case 'deck': return deckSummary(action)
 		default: {
 			const to = recipientSummary(action.to)
 			return t('webforms', 'To {to}: {subject}', { to: to || '…', subject: readablePlaceholders(action.subject, props.definition) })
@@ -139,6 +148,7 @@ const email = computed(() => props.action as EmailAction)
 const webhook = computed(() => props.action as WebhookAction)
 const tablesAction = computed(() => props.action as TablesAction)
 const filesAction = computed(() => props.action as FilesAction)
+const deckAction = computed(() => props.action as DeckAction)
 
 function patch(changes: Record<string, unknown>): void {
 	emit('update', { ...props.action, ...changes } as FormAction)
@@ -297,7 +307,7 @@ const visibleErrors = computed(() => (props.showErrors || touched.value ? props.
 
 		<div v-if="expanded" class="af-action__body" :inert="locked || undefined">
 			<NcNoteCard v-if="locked" type="info">
-				{{ t('webforms', 'Only the owner of this form can change this action, because it uses the owner\'s Files or Tables.') }}
+				{{ t('webforms', 'Only the owner of this form can change this action, because it uses the owner\'s Files, Tables or Deck.') }}
 			</NcNoteCard>
 			<NcNoteCard v-if="visibleErrors.length > 0" type="warning">
 				<p v-for="code in visibleErrors" :key="code">
@@ -430,6 +440,13 @@ const visibleErrors = computed(() => (props.showErrors || touched.value ? props.
 			<TablesActionBody v-else-if="action.type === 'tables'"
 				:inert="locked || undefined"
 				:action="tablesAction"
+				:definition="definition"
+				@patch="patch" />
+
+			<!-- Deck -->
+			<DeckActionBody v-else-if="action.type === 'deck'"
+				:inert="locked || undefined"
+				:action="deckAction"
 				:definition="definition"
 				@patch="patch" />
 

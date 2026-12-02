@@ -37,7 +37,7 @@ final class DefinitionValidator {
 	public const SPANS = [3, 4, 6, 8, 9, 12];
 	public const LABEL_POSITIONS = ['above', 'inline', 'hidden'];
 	public const MAX_TABLES_COLUMNS = 100;
-	public const ACTION_TYPES = ['email', 'webhook', 'message', 'redirect', 'tables', 'files'];
+	public const ACTION_TYPES = ['email', 'webhook', 'message', 'redirect', 'tables', 'files', 'deck'];
 
 	private const SETTINGS_KEYS = ['submitLabel', 'labelPosition', 'requireLogin', 'allowMultipleSubmissions', 'hideRequiredIndicator', 'hideTitle', 'captcha', 'closedMessage', 'maxResponses', 'showRemaining', 'opensAt', 'closesAt', 'notOpenMessage', 'fullMessage', 'whenFull', 'waitlistMessage', 'prefill', 'saveProgress', 'reviewStep', 'reviewTitle', 'design'];
 	private const MAX_PAGES = 20;
@@ -701,6 +701,10 @@ final class DefinitionValidator {
 					$allowed = array_merge($allowed, ['tableId', 'map']);
 					$this->tablesAction($action, $fields, $path);
 					break;
+				case 'deck':
+					$allowed = array_merge($allowed, ['boardId', 'stackId', 'title', 'description', 'due', 'labels']);
+					$this->deckAction($action, $fields, $path);
+					break;
 				case 'files':
 					$allowed[] = 'path';
 					if (!is_string($action['path'] ?? null) || CsvFile::cleanPath($action['path']) !== $action['path']) {
@@ -798,6 +802,43 @@ final class DefinitionValidator {
 	}
 
 	/**
+	 * Shape only. Whether the board exists, the owner may edit it and the list and labels belong to it is
+	 * checked when the form is published, because it needs Deck (docs/SCHEMA.md section 25).
+	 *
+	 * @param array<string, mixed> $action
+	 * @param array<string, array<string, mixed>> $fields
+	 */
+	private function deckAction(array $action, array $fields, string $path): void {
+		foreach (['boardId', 'stackId'] as $key) {
+			if (!is_int($action[$key] ?? null) || $action[$key] < 1) {
+				$this->err('action_bad_deck_target', $path . '.' . $key);
+			}
+		}
+		$this->textProp($action, 'title', 500, $fields, $path);
+		if (array_key_exists('description', $action)) {
+			$this->textProp($action, 'description', 5000, $fields, $path, true, true);
+		}
+		if (array_key_exists('due', $action)) {
+			$due = $action['due'];
+			if (!is_string($due) || !in_array((string)($fields[$due]['type'] ?? ''), [FieldType::DATE, FieldType::DATETIME], true)) {
+				$this->err('action_bad_deck_due', $path . '.due');
+			}
+		}
+		if (array_key_exists('labels', $action)) {
+			$labels = $action['labels'];
+			if (!is_array($labels) || !array_is_list($labels) || count($labels) > 10 || count(array_unique($labels)) !== count($labels)) {
+				$this->err('action_bad_deck_labels', $path . '.labels');
+			} else {
+				foreach ($labels as $i => $label) {
+					if (!is_int($label) || $label < 1) {
+						$this->err('action_bad_deck_labels', $path . '.labels[' . $i . ']');
+					}
+				}
+			}
+		}
+	}
+
+	/**
 	 * @param array<string, mixed> $action
 	 */
 	private function webhookAction(array $action, string $path): void {
@@ -831,19 +872,19 @@ final class DefinitionValidator {
 	 * @param array<string, mixed> $action
 	 * @param array<string, array<string, mixed>> $fields
 	 */
-	private function textProp(array $action, string $key, int $max, array $fields, string $path, bool $allFields = false): void {
+	private function textProp(array $action, string $key, int $max, array $fields, string $path, bool $allFields = false, bool $responseLink = false): void {
 		$value = $action[$key] ?? null;
 		if (!is_string($value) || trim($value) === '' || mb_strlen($value) > $max) {
 			$this->err('action_text_invalid', $path . '.' . $key);
 			return;
 		}
-		$this->checkPlaceholders($value, $fields, $path . '.' . $key, $allFields);
+		$this->checkPlaceholders($value, $fields, $path . '.' . $key, $allFields, $responseLink);
 	}
 
 	/**
 	 * @param array<string, array<string, mixed>> $fields
 	 */
-	private function checkPlaceholders(string $text, array $fields, string $path, bool $allFields = false): void {
+	private function checkPlaceholders(string $text, array $fields, string $path, bool $allFields = false, bool $responseLink = false): void {
 		if (preg_match_all('/\{([^{}]*)\}/', $text, $matches) === false) {
 			return;
 		}
@@ -851,6 +892,10 @@ final class DefinitionValidator {
 			$field = $fields[$name] ?? null;
 			if ($field === null && $allFields && $name === Template::ALL_FIELDS) {
 				// Every answer at once, in an email body (section 7.2).
+				continue;
+			}
+			if ($field === null && $responseLink && $name === Template::RESPONSE_LINK) {
+				// The address of the response, in a Deck card description (section 25).
 				continue;
 			}
 			if ($field === null || !isset(FieldType::OPERATORS[(string)($field['type'] ?? '')])) {

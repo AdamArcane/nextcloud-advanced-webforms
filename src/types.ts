@@ -199,7 +199,7 @@ export interface FieldError {
 	code: string
 }
 
-export type ActionType = 'message' | 'redirect' | 'email' | 'webhook' | 'tables' | 'files'
+export type ActionType = 'message' | 'redirect' | 'email' | 'webhook' | 'tables' | 'files' | 'deck'
 
 interface ActionBase {
 	/** Stable id, unique in the form. */
@@ -257,7 +257,22 @@ export interface FilesAction extends ActionBase {
 	path: string
 }
 
-export type FormAction = MessageAction | RedirectAction | EmailAction | WebhookAction | TablesAction | FilesAction
+export interface DeckAction extends ActionBase {
+	type: 'deck'
+	/** The Deck board and list that get a card for each response. 0 until picked (docs/SCHEMA.md section 25). */
+	boardId: number
+	stackId: number
+	/** One line of text with `{field_id}` placeholders. */
+	title: string
+	/** Text with placeholders and `{all_fields}`. Left out, it is every answer. */
+	description?: string
+	/** The id of a date or date and time field that becomes the card's due date. */
+	due?: string
+	/** Labels of the board, by Deck's id. */
+	labels?: number[]
+}
+
+export type FormAction = MessageAction | RedirectAction | EmailAction | WebhookAction | TablesAction | FilesAction | DeckAction
 
 /** The owner's editable definition (docs/SCHEMA.md section 3), including `actions`. */
 export interface DraftDefinition {
@@ -298,6 +313,17 @@ export type FormRole = 'owner' | 'editor' | 'reviewer'
 export interface Folder {
 	id: number
 	name: string
+	/** Its forms show in the Dashboard's Recent responses. On unless the person switched it off (section 26.3). */
+	dashboard?: boolean
+}
+
+/** What a click on a pinned form does on the Dashboard (docs/SCHEMA.md section 26.2). */
+export type PinTarget = 'responses' | 'form'
+
+/** The person's own pin of a form on their Dashboard. */
+export interface Pin {
+	target: PinTarget
+	position: number
 }
 
 /** A form as the owner API returns it. `draft` is only present on single-form calls. */
@@ -305,6 +331,8 @@ export interface OwnerForm {
 	id: number
 	/** The person's own folder it is in, null for none. Only the list of forms says. */
 	folderId?: number | null
+	/** The person's own pin of it on the Dashboard, null for none. Only the list of forms says. */
+	pin?: Pin | null
 	/** The person's role on it. Missing means they own it, as in answers from before sharing existed. */
 	role?: FormRole
 	/** Who owns it, for a form that was shared with the person. */

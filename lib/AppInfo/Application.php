@@ -13,6 +13,8 @@ use OCA\Webforms\Actions\Adapter\NextcloudHttp;
 use OCA\Webforms\Actions\Adapter\NextcloudMail;
 use OCA\Webforms\Actions\Adapter\NextcloudSecrets;
 use OCA\Webforms\Actions\Adapter\NextcloudResponseFiles;
+use OCA\Webforms\Actions\Adapter\NextcloudDeck;
+use OCA\Webforms\Actions\Adapter\NextcloudLinks;
 use OCA\Webforms\Actions\Adapter\NextcloudTables;
 use OCA\Webforms\Actions\Adapter\NextcloudAccounts;
 use OCA\Webforms\Actions\Ports\AccountPort;
@@ -20,7 +22,11 @@ use OCA\Webforms\Actions\Ports\HttpPort;
 use OCA\Webforms\Actions\Ports\MailPort;
 use OCA\Webforms\Actions\Ports\SecretPort;
 use OCA\Webforms\Actions\Ports\ResponseFilesPort;
+use OCA\Webforms\Actions\Ports\DeckPort;
+use OCA\Webforms\Actions\Ports\LinkPort;
 use OCA\Webforms\Actions\Ports\TablesPort;
+use OCA\Webforms\Dashboard\PinnedFormsWidget;
+use OCA\Webforms\Dashboard\RecentResponsesWidget;
 use OCA\Webforms\Db\UploadMapper;
 use OCA\Webforms\Listener\RegisterEntitiesListener;
 use OCA\Webforms\Listener\GroupDeletedListener;
@@ -71,6 +77,8 @@ class Application extends App implements IBootstrap {
 		$context->registerServiceAlias(SecretPort::class, NextcloudSecrets::class);
 		$context->registerServiceAlias(AccountPort::class, NextcloudAccounts::class);
 		$context->registerServiceAlias(TablesPort::class, NextcloudTables::class);
+		$context->registerServiceAlias(DeckPort::class, NextcloudDeck::class);
+		$context->registerServiceAlias(LinkPort::class, NextcloudLinks::class);
 		$context->registerServiceAlias(ResponseFilesPort::class, NextcloudResponseFiles::class);
 		$context->registerServiceAlias(UploadRegistryPort::class, UploadMapper::class);
 		$context->registerServiceAlias(PendingStorePort::class, NextcloudPendingStore::class);
@@ -86,6 +94,10 @@ class Application extends App implements IBootstrap {
 			$c->get(IConfig::class)->getSystemValueString('secret'),
 			$c->get(ReplayStore::class),
 		));
+
+		// Dashboard widgets (docs/SCHEMA.md section 26).
+		$context->registerDashboardWidget(RecentResponsesWidget::class);
+		$context->registerDashboardWidget(PinnedFormsWidget::class);
 
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerEventListener(GroupDeletedEvent::class, GroupDeletedListener::class);

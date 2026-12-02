@@ -998,6 +998,7 @@ unless it has `on` set to `waitlisted`.
   URL-encoded. First matching `message` or `redirect` wins (they share one slot).
 - `tables`: adds a row to a Nextcloud Tables table (section 15).
 - `files`: adds a line to a CSV file in the owner's Files (section 19).
+- `deck`: adds a card to a Nextcloud Deck board (section 25).
 
 ### 7.3 Webhook payload
 
@@ -2068,7 +2069,8 @@ they belong to (section 22.3).
 | Delete responses, single or bulk | no | yes | yes |
 | See the form definition and edit the draft | no | yes | yes |
 | Publish, unpublish, close, reopen, archive, restore | no | yes | yes |
-| Link, custom address, QR code, embedding, link password (section 18) | no | yes | yes |
+| See the link, custom address and QR code, read only (section 18) | yes | yes | yes |
+| Change the link, custom address, embedding or link password (section 18) | no | yes | yes |
 | Export the draft or the published version, duplicate the form (section 13.2) | no | yes | yes |
 | See the delivery log and retry a delivery | no | yes | yes |
 | Change a destination in the owner's Files or Tables (section 22.5) | no | no | yes |
@@ -2079,6 +2081,13 @@ they belong to (section 22.3).
 
 - A **Reviewer never sees the form's workings**: the builder, the settings and the exports are closed to
   them, and opening `#/f/<id>` takes them to the responses.
+- **One exception: the address.** A Reviewer can see where the form is, its link, custom address and QR code
+  (section 18.1 and 18.2), read only, because that address is public by design: anyone who has it can fill in the
+  form, and every rule about who may submit is enforced on the server whoever knows it. The link password, the
+  embedding settings and every way of changing any of them stay closed. The address comes from the form's own
+  columns, not from its definition, so the reading copy below is unchanged. The responses page offers it as a
+  **Link** button (copy, QR code), and a form that is not published yet has none to show. The read-only API
+  (section 23) still leaves the link out whatever the role, until someone asks for it there.
 - **The responses calls hand out definitions today.** The list, one response and the summary return the
   whole definition of each version a response was submitted against, so the page can show answers under
   their questions ([FormService.php](../lib/Service/FormService.php) `listEntries`, `getEntry`). That includes
@@ -2154,13 +2163,13 @@ same. Nobody is told by mail that a form was shared with them in this version (s
 
 ### 22.5 Where an editor stops: the owner's Files and Tables
 
-Uploads, a picture taken from Files, the Files action and the Tables action all reach into the owner's
-Files or the owner's Tables. If an editor could point one of them at a place only the owner may use, they
+Uploads, a picture taken from Files, the Files action, the Tables action and the Deck action all reach into
+the owner's Files, Tables or Deck boards. If an editor could point one of them at a place only the owner may use, they
 would be using the owner's access. So those are owner only.
 
 The **destination set** of a definition is: every file field whose `storage` is `files` (the default) with
   its `folder` and who may upload, every image block whose source is in Files, and every action of type
-`files` or `tables` as a whole, so an editor cannot change even its condition. It leaves out fields stored
+`files`, `tables` or `deck` as a whole, so an editor cannot change even its condition. It leaves out fields stored
 in the app (`storage: app`), pictures from a web address, and the other action types.
 
 - **An editor's save that changes the destination set** (a destination added, changed or removed) is
@@ -2169,7 +2178,7 @@ in the app (`storage: app`), pictures from a web address, and the other action t
   not part of it, although a file field with no folder uses one named after the title: that folder is
   always under the owner's `Webforms` folder.
 - **The builder** shows those controls as read only for an editor, with a line saying the owner sets them.
-  The Files and Tables actions are not offered to add. A file field an editor adds is kept in the app, and
+  The Files, Tables and Deck actions are not offered to add. A file field an editor adds is kept in the app, and
   a field that is kept in the owner's Files cannot be deleted by an editor. An editor who needs a new
   one asks the owner. If a save is refused anyway, the builder says why.
 - **Publishing** still checks every destination for the owner (section 19 and `FormService`), as now.
@@ -2372,3 +2381,251 @@ A bad name is `422` with the code `folder_name_invalid`, `folder_name_taken` or,
 
 Folders shared with other people, folders inside folders, and folders in the read-only API (section 23),
 in exports and in backups.
+
+## 25. Deck action (DECISION)
+
+Decided 2026-12-02. An action of type `deck` adds a card to a Nextcloud Deck board for each matching response, so
+a form can feed a pipeline kept in Deck (leads, requests, applications). It is modelled on the Tables action
+(section 15): a copy made after the response is stored, never the place responses live.
+
+```json
+{ "id": "act_lead", "type": "deck", "boardId": 13, "stackId": 58,
+  "title": "{company}", "description": "{all_fields}", "due": "f_followup", "labels": [4, 7] }
+```
+
+- `boardId` and `stackId` are Deck's own ids (positive integers). The list must belong to the board
+  (`deck_bad_stack`).
+- `title` is one line of text with `{field_id}` placeholders, as an email subject is: newlines become spaces. It
+  is cut to 255 characters. When it comes out empty the card is titled `Response <entry id>`, so a response is
+  never lost for want of a title.
+- `description` (optional) is plain text with `{field_id}` placeholders, `{all_fields}` (written as in an email body,
+  section 7.2) and `{response_link}`. When left out it is every answer, a blank line, then the link:
+  `{all_fields}` and `{response_link}`. It is trimmed and cut to 10 000 characters.
+- `{response_link}` is a Markdown link, `[Open the response](<address>)`, to the response's own page in the app
+  (`#/f/<form id>/responses/<entry id>`, the same address Flow gives, section 20.4), so someone looking at the card
+  can open the full response. Deck shows a description as Markdown and leaves a bare address as plain text, which is
+  why it is a link and not an address. It is
+  built from the server's URL settings, which in a background job means `overwrite.cli.url`. Only people who may
+  read the form's responses (the owner, Editors and Reviewers, section 22) can open it: anyone else on the board
+  sees a page they cannot use, and the card itself shows the answers either way. It is for the description only,
+  and a field that really has the id `response_link` keeps its own meaning. If no address can be built it is left
+  out. Deck shows a
+  description as Markdown, so an answer a person typed may show as formatting, but never as raw HTML.
+- `due` (optional) is the id of a `date` or `datetime` field. The card gets that day as its due date. An empty
+  answer gives no due date.
+- `labels` (optional) is up to 10 label ids of the board. A label deleted from the board after publishing is
+  left off the card, not a failure.
+- Not included: assignees, comments, attachments, the response's status and its private note (section 20.3
+  holds for every action). Uploaded files appear in the description by file name only.
+- It runs like email and webhook (section 7.4): queued after the response is stored, retried with backoff,
+  shown in the delivery log, and never able to fail a submission. A card is created once per delivery attempt
+  that succeeds, and a delivery is not retried after it succeeded.
+- **Permissions.** The card is created as the form owner, through Deck's own services, so Deck decides what is
+  allowed. At publish the owner must be able to edit the board, the board must not be archived, the list must
+  belong to it and each label must exist (`deck_unavailable`, `deck_not_allowed`, `deck_board_missing`,
+  `deck_bad_stack`, `deck_label_missing`). The same is checked again on every run. If the owner loses access
+  later the delivery fails as `deck_forbidden` and is not retried.
+- **Failures.** Deck being off is `deck_unavailable` and is retried, as is an unexpected error (`deck_error`).
+  A board or list that is gone (`deck_not_found`), an archived board (`deck_archived`), no permission
+  (`deck_forbidden`) and Deck refusing the values (`deck_rejected`) are not retried.
+- **A copy.** Deleting a response, or the form, does not delete the card, and editing the card changes nothing in
+  the response. Cards made by an action are not listed on the response, by decision: the delivery log shows
+  that one was made.
+- **Owner only.** Like Files and Tables, it reaches into the owner's access, so an editor cannot add, change or
+  remove one (section 22.5), and it is part of the destination set. A transfer to a new owner checks it for them
+  (section 22.7). Administrators can switch the type off with the other action types (section 16).
+- **Risk.** Deck has no public PHP interface for other apps to write cards. The app calls Deck's internal
+  services behind `DeckPort`, so a change in Deck fails visibly in the delivery log and nothing else. Those
+  services act for the signed-in account and there is none in a background job, so the adapter tells them to act
+  as the owner for the length of one call and then clears it.
+- Endpoints for the builder, read as the signed-in user (so only boards Deck lets them edit): `GET
+  /api/v1/deck/boards` gives `{available, boards: [{id, title, color}]}` (archived boards left out), and `GET
+  /api/v1/deck/boards/{id}` gives `{stacks: [{id, title}], labels: [{id, title, color}]}`.
+
+Left out on purpose: updating or moving an existing card from a later response, one card per answer of a
+repeating field, assigning people, and creating the board from a form (Deck boards are better started in Deck).
+
+## 26. Dashboard widgets (DECISION)
+
+Decided 2026-12-02. Widgets for the Nextcloud Dashboard, so a person sees new responses and reaches the forms they
+use most without opening the app. Nothing here is part of a form definition, and none of it changes who can see
+what: every row is something the person already has access to in the app (section 22).
+
+- **Separate widgets.** A widget is one class registered when the app starts, and the Dashboard lets each person
+  add, remove and arrange widgets on their own. So there is one widget per list, not one widget with tabs. The
+  ids are `webforms_recent_responses` and `webforms_pinned_forms`. A third, `webforms_recent_edits`, is left for
+  later (section 26.5).
+- **Their own rows.** Each widget draws its own rows with a script of the app (`src/dashboard.ts`, loaded by the
+  widget's `load()` and registered with `OCA.Dashboard.register`), not with the Dashboard's item list. Decided
+  2026-12-02 after a first version used the item list (`IAPIWidgetV2`): the Dashboard hardcodes `target="_blank"` on
+  every row of that list, so every click opened a new tab, and a widget cannot change that. The widgets are therefore
+  plain `IWidget`s, and a row is a plain link with no target, so it opens in the same tab. A row has one link, so what
+  a click does is decided per widget, and for pins per pin (section 26.2).
+- **Where the rows come from.** The widget reads two routes of the app, `GET /api/v1/dashboard/recent-responses`
+  (`limit`, `since`) and `GET /api/v1/dashboard/pinned-forms` (`limit`), as the signed-in person. They only read,
+  they answer with `{rows: [...]}`, and they say what a row is and where it leads, never an answer (section 26.1).
+  They are the app's own routes and may change, like the builder's.
+- **Text and links** are made in the browser (`src/dashboard/rows.ts`): the words in the person's language with the
+  app's own translations, the time as a relative time, and the links as the app's own address with a hash route
+  (`#/f/<id>/responses/<entryId>`, `#/f/<id>/responses`, `#/f/<id>/fill`, `#/f/<id>`). Rows are read again every
+  60 seconds while the Dashboard is open and visible, and a refresh that fails keeps the rows already shown.
+- **Icon.** The header icon is `img/app.svg`, the black one. The Dashboard draws a widget's `icon_url` as an image
+  and inverts it in Nextcloud's dark theme, so a white icon turns black there.
+- **Empty.** A widget with nothing to show says so (no responses yet, nothing pinned), and has a button to the app.
+- **No server switch.** The widgets show only what the app already shows, so they need no policy setting
+  (section 16). Which widgets a person's dashboard has is Nextcloud's to decide, not the app's.
+
+### 26.1 Recent responses
+
+The latest responses on every form the person can open, newest first.
+
+- **Which forms.** Every form the person has a role on, as `FormAccess` works it out (section 22.3), at Reviewer or
+  above, so owned forms and forms shared with them directly or through a group. Archived forms are left out.
+  Folders narrow it (section 26.3).
+- **A row.** `title` is the form's title. `subtitle` is when the response was submitted, with a **New** mark when
+  it is later than the person's own seen moment for that form (section 22.2, `advforms_form_seen`, the same
+  moment the forms list counts against in section 20.1), and **Waiting list** when it is on the waiting list
+  (section 3.2). `link` is the page for that response, `#/f/<id>/responses/<entryId>` (section 20.4).
+- **No answers.** A row never carries an answer, the respondent's name or account, the status or the private note.
+  Dashboards are often seen on a shared screen, and answers can be sensitive. The form title and the time are all
+  that leaves the app.
+- **The query.** Entries whose `form_id` is one of the person's accessible, unarchived forms, ordered by
+  `submitted_at` then `id`, newest first, with a hard limit (the Dashboard asks for 7, the most this ever returns is
+  50). It uses the existing `(form_id, submitted_at)` index. The list of form ids is cut into groups of 1000 for
+  the database, and the results are merged. The seen moments come in one join, not one query per form.
+- **Polling.** `since` (a parameter of the route in section 26.4) is a response id. Ids only grow (section 23.2), so it returns only responses with a larger id
+  and never repeats one. The item's `sinceId` is that id.
+- **Opening a row** marks nothing as seen. Only opening the Responses view does (section 20.1).
+
+### 26.2 Pinned forms
+
+The forms the person chose to keep close, in the order they chose.
+
+- **A pin** belongs to one person and one form, and says what a click does, its **target**:
+  - `responses` (default): the form's responses, `#/f/<id>/responses`. The subtitle is how many are new for the
+    person, or the number of responses when none are.
+  - `form`: **quick entry**. It opens the form filled in inside the Forms app, `#/f/<id>/fill` (section 26.7), so the
+    person stays in Nextcloud's own page. The subtitle is **Fill in**.
+- **Who may pin.** Any role, Reviewer included, with either target, as with folders (section 24). Every role may
+  see the form's link (section 22.1), so quick entry needs no exception.
+- **A password stays secret.** On a form with a link password (section 18.5) quick entry opens the password
+  question like any visitor's click. A Reviewer who is meant to fill in such a form has to be given the password
+  by the owner, since it is never shown to them.
+- **A form that cannot be filled in right now** never gives a dead link. The row decides, with the same
+  `Availability` the public page uses (`lib/Forms/Availability.php`):
+  - draft (it has no link yet): opens the builder for an Editor or the owner, and the responses for a Reviewer,
+    who cannot open the builder. The subtitle is **Draft**;
+  - closed, not open yet, or full with no waiting list: opens the responses, subtitle says why (**Closed**,
+    **Opens <date>**, **Full**);
+  - a form that is full but keeps a waiting list is open for filling in, as it is for anyone.
+- **Archived forms** are left out and their pins stay, so restoring the form brings the pin back.
+- **No folder filter.** A pin is already a choice, so the switch in section 26.3 does not apply to it.
+- **Limit and order.** A person has up to 20 pins. They are ordered by `position`, and the widget shows as many as
+  the Dashboard asks for. Moving a pin up or down uses buttons in the app (the same as the builder's move buttons),
+  not dragging.
+- **The count.** New counts for every `responses` pin come from one grouped query joined to the seen moments, the
+  same count the forms list uses (section 20.1).
+
+### 26.3 Folders and the dashboard
+
+Each folder has a **Show on dashboard** switch, **on by default**. It decides only what **Recent responses** lists.
+
+- A form in a folder that is switched off is left out of Recent responses.
+- **A form in no folder is always included.** Otherwise a new form would vanish from the widget without anyone
+  deciding that.
+- A shared form follows the folder the person has filed it in (section 24), or counts as unfiled.
+- Folders stay a personal view of the list and never change access, so this only narrows what the person could
+  already see.
+- It is in the folder's menu in the sidebar, worded as what it will do: **Hide from dashboard** or **Show on
+  dashboard**. A folder that is hidden also says so beside its name.
+- A folder that is deleted stops excluding anything: its forms are unfiled again (section 24).
+
+### 26.4 Data and API
+
+- **`advforms_form_pins`** (new): `id`, `user_id`, `form_id`, `target` (`responses` or `form`), `position`
+  (integer), `created_at`. Unique on `(user_id, form_id)`, indexed on `user_id` and on `form_id`.
+- **`advforms_folders.dashboard`** (new): boolean, not null, default true. Both changes go into one new migration,
+  `Version001400` (RELEASING.md, one migration per release). `Version001300` shipped in 0.7.2 and stays as it is.
+- **Cleanup.** Deleting a form removes its pins. Deleting an account removes the person's pins. **Losing access to
+  a form leaves the pin**, which the widget skips and the limit does not count, until the form is shared with
+  them again. That is the same rule as folders (section 24.1), and it is the only one that holds when a person
+  leaves a group, which nothing in the app is told about. Handing a form to another owner changes nobody's pins.
+
+The app's own routes under `/apps/webforms/api/v1/`. Someone else's pin or folder, or a form the person cannot
+open, is `404`.
+
+| Route | Does |
+| --- | --- |
+| `PUT /forms/{id}/pin` `{target}` | pin a form, or change the target of an existing pin. New pins go last |
+| `DELETE /forms/{id}/pin` | unpin it |
+| `PUT /pins/order` `{formIds: [...]}` | set the order, a list of the person's pinned forms |
+| `PUT /folders/{folderId}` `{name?, dashboard?}` | rename a folder and/or switch it on the dashboard (at least one) |
+| `GET /dashboard/recent-responses` `?limit&since` | the rows of Recent responses (section 26.1) |
+| `GET /dashboard/pinned-forms` `?limit` | the rows of Pinned forms (section 26.2) |
+
+Errors are `422` with `pin_target_invalid`, `pin_limit` (more than 20) or `pin_order_invalid` (the list is not
+exactly the person's current pins). Each form in `GET /forms` carries the
+caller's `pin`, which is `null` or `{target, position}`, and `GET /folders` carries `dashboard` on each folder.
+
+### 26.5 Left out on purpose
+
+- **Recently edited forms** (`webforms_recent_edits`): rows for the builder, for owners and editors only. The
+  forms list already sorts by last change, so it waits until the first two are used.
+- **Answers, names or statuses in a row,** and a setting to show them. A server policy to turn it on is the way, if
+  anyone asks.
+- **A filter inside the widget.** The Dashboard gives a widget no settings of its own, and widgets cannot be made
+  per folder, so the choice lives in the folder (section 26.3).
+- **Pinned forms in the sidebar or the Nextcloud top menu.** The menu is shared with every app, and every entry in it
+  is built on every page load.
+- **Marking responses as seen from the Dashboard** (section 26.1), and pins shared between people.
+- **Quick entry in a modal** (later, Pinned forms only; the in-app page of section 26.7 already keeps the person in
+  Nextcloud, so this only saves the page change). A row of an item widget is a plain link, so a modal needs
+  a custom widget: the app registers its own script with the Dashboard, draws the rows itself and opens the form's
+  renderer (`FormRenderer.vue`) in a modal, lazy loaded on the first click. It must use the normal public routes
+  as the signed-in person, not the embed routes, which are always anonymous (section 18.3) and would break login
+  only forms and one response per person. A successful submit would refresh the widget. It needs a decision on
+  the password question, uploads and the redirect action inside a modal (a redirect would leave the Dashboard or
+  become a confirmation message), and it ties the app to Dashboard internals on 34 and 35, which the item widget
+  does not. Nothing in the data model or the routes of this section changes if it is added later, and Recent
+  responses never needs it.
+
+### 26.6 Tests
+
+- **Access.** Each route is in `tests/Unit/Access/PermissionTableTest.php` (section 22.1 gets the rows "Pin a
+  form to their own dashboard" for all three roles and "Pin it as quick entry" for Editor and Owner). A person with
+  no role gets `404`, never `403`. A form that stops being shared disappears from both widgets.
+- **Recent responses.** Newest first; forms the person cannot open are absent; archived forms are absent; a
+  switched off folder excludes its forms and an unfiled form is never excluded; the New mark follows the person's own
+  seen moment and not the owner's; `since` never repeats or skips a response; a row contains no answer, name,
+  status or note (a test builds a response with every kind of field and checks the whole item).
+- **Pinned forms.** Order and limit; a Reviewer may pin either target; a draft form's pin opens the builder for an
+  Editor and the responses for a Reviewer; a draft, closed, not yet open and full form each give the right link and subtitle; a form restored
+  from the archive brings its pin back; a pin is gone with its form and with its account.
+- **Links.** Every row links to an address that opens (the response page, the responses list, the fill-in view or
+  the builder), and none of them contains a token for a form the person may not fill in.
+- The widgets' script is covered by component tests (rows are plain links with no `target`, empty and failed states,
+  the refresh) and by source tests (no `WidgetItem` or `IAPIWidget`, the routes only read).
+
+### 26.7 Filling a form in inside the app
+
+Decided 2026-12-02. The form's own link is the public page, which Nextcloud draws without its header so that anonymous
+respondents get a clean page. A person who is signed in and fills in a form they use often (quick entry) should not be
+sent out of Nextcloud for it, so the Forms app has a view for it.
+
+- **Address.** `#/f/<id>/fill`, a view of the app next to Edit, Settings and Responses. The Dashboard's quick entry
+  rows open it (section 26.2), and a published form's menu in the sidebar has **Fill in**.
+- **The same form.** The view mounts the public page's own component (`PublicApp.vue`, with `inApp`), which loads the
+  form through the public routes `/api/v1/public/{token}` as the signed-in person, with the form's custom address or
+  link token. The link password question, login-only forms, uploads, the review step, saved progress and one
+  response per person all behave as on the link, and the server validates and records it exactly as it does there.
+  Nothing new is accepted or stored: this is only another place to show the form.
+- **Every role.** Any role may fill a form in, as anyone with the link may (section 22.1). A Reviewer's other addresses
+  still go to the responses, but `#/f/<id>/fill` is left alone for them.
+- **No address yet.** A form that was never published has no link, so the view says so and offers the editor to someone
+  who may open it. A form that is closed, not open yet or full says so in the same words as the link does.
+- **Look.** Inside Nextcloud's own page the form's page background colour is not applied (the page around it is not
+  the form's to paint), and the global styles that only the public page needs live in `src/publicPage.css`, loaded by
+  the public page's entry and not by the app. The form's card, accent colour and the rest of its design still apply.
+- **Leaving.** A **Responses** button is at the top, and **Edit form** for those who may edit. A `redirect` action
+  still takes the whole page to its address, because the form's author chose it.
+- **Not a new way in.** It adds no route on the server. The embed routes stay anonymous (section 18.3) and are not used.

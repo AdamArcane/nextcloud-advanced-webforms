@@ -47,6 +47,7 @@ export function actionLabel(type: ActionType): string {
 		case 'email': return t('webforms', 'Send an email')
 		case 'tables': return t('webforms', 'Add a row to Tables')
 		case 'files': return t('webforms', 'Add a line to a CSV file')
+		case 'deck': return t('webforms', 'Add a card to Deck')
 		default: return t('webforms', 'Call a webhook')
 	}
 }
@@ -58,6 +59,7 @@ export function actionHint(type: ActionType): string {
 		case 'email': return t('webforms', 'Email you, or the respondent, a copy of the answers.')
 		case 'tables': return t('webforms', 'Save each response as a row in a Nextcloud Tables table.')
 		case 'files': return t('webforms', 'Keep a spreadsheet of every response in your Files.')
+		case 'deck': return t('webforms', 'Create a card on a Nextcloud Deck board for each response.')
 		default: return t('webforms', 'Send the answers to another system, such as n8n or Zapier.')
 	}
 }

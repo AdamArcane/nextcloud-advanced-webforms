@@ -755,6 +755,38 @@ class DefinitionValidatorTest extends TestCase {
 		}));
 	}
 
+	public function testDeckActionShape(): void {
+		$ok = static function (array $d): array {
+			$d['fields']['f_when'] = ['type' => 'date', 'label' => 'When'];
+			$d['pages'][0]['rows'][] = ['id' => 'r_d', 'cells' => [['id' => 'c_d', 'span' => 12, 'field' => 'f_when']]];
+			$d['actions'][] = ['id' => 'act_deck', 'type' => 'deck', 'boardId' => 13, 'stackId' => 58, 'title' => '{f_name}', 'description' => '{all_fields}', 'due' => 'f_when', 'labels' => [4, 7]];
+			return $d;
+		};
+		$change = static fn (callable $ok, string $key, mixed $value): callable => static function (array $d) use ($ok, $key, $value): array {
+			$d = $ok($d);
+			$d['actions'][array_key_last($d['actions'])][$key] = $value;
+			return $d;
+		};
+		$this->assertSame([], $this->codes($ok));
+		$this->assertSame(['action_bad_deck_target'], $this->codes($change($ok, 'boardId', 0)));
+		$this->assertSame(['action_bad_deck_target'], $this->codes($change($ok, 'stackId', '58')));
+		$this->assertSame(['action_text_invalid'], $this->codes($change($ok, 'title', '')));
+		$this->assertSame(['action_unknown_placeholder'], $this->codes($change($ok, 'title', '{f_ghost}')));
+		$this->assertSame(['action_text_invalid'], $this->codes($change($ok, 'description', '  ')));
+		// {all_fields} is for the description only, as in an email body.
+		$this->assertSame(['action_unknown_placeholder'], $this->codes($change($ok, 'title', '{all_fields}')));
+		// {response_link} is for the description only, and a title cannot hold it.
+		$this->assertSame([], $this->codes($change($ok, 'description', 'Open {response_link}')));
+		$this->assertSame(['action_unknown_placeholder'], $this->codes($change($ok, 'title', '{response_link}')));
+		// The due date must come from a date or date and time question.
+		$this->assertSame(['action_bad_deck_due'], $this->codes($change($ok, 'due', 'f_name')));
+		$this->assertSame(['action_bad_deck_due'], $this->codes($change($ok, 'due', 'f_ghost')));
+		$this->assertSame(['action_bad_deck_labels'], $this->codes($change($ok, 'labels', [4, 4])));
+		$this->assertSame(['action_bad_deck_labels'], $this->codes($change($ok, 'labels', [0])));
+		$this->assertSame(['action_bad_deck_labels'], $this->codes($change($ok, 'labels', range(1, 11))));
+		$this->assertSame(['unknown_property'], $this->codes($change($ok, 'assignees', ['bob'])));
+	}
+
 	public function testWebhookMustBeHttpsWithoutPlaceholders(): void {
 		$this->assertSame(['action_bad_url'], $this->codes(static function (array $d): array {
 			$d['actions'][1]['url'] = 'http://n8n.example.com/hook';
