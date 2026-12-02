@@ -12,7 +12,8 @@ namespace OCA\Webforms\Dashboard;
 use OCP\IURLGenerator;
 
 /**
- * The addresses the Dashboard rows open (docs/SCHEMA.md section 26): pages of the app, and a form's own link.
+ * The addresses the Dashboard widgets need from the server (docs/SCHEMA.md section 26): the app and its icon. The rows'
+ * own links are made in the browser (src/dashboard/rows.ts).
  */
 class DashboardLinks {
 	public function __construct(
@@ -24,28 +25,11 @@ class DashboardLinks {
 		return $this->urls->linkToRouteAbsolute('webforms.page.index');
 	}
 
-	public function responses(int $formId): string {
-		return $this->app() . '#/f/' . $formId . '/responses';
-	}
-
-	public function response(int $formId, int $entryId): string {
-		return $this->app() . '#/f/' . $formId . '/responses/' . $entryId;
-	}
-
-	public function builder(int $formId): string {
-		return $this->app() . '#/f/' . $formId;
-	}
-
 	/**
-	 * The form itself, filled in inside the Forms app so the person stays in Nextcloud's own page
-	 * (docs/SCHEMA.md section 26.7). It is not the public link: asking the router for the public page by name
-	 * answered the site's front page, and the public page has no Nextcloud header anyway.
+	 * The header icon. The Dashboard draws it as an image and inverts it in the dark theme, so it has to be the black
+	 * one: `app.svg` is black and `app-dark.svg` is white, and a white one turned black on a dark Dashboard.
 	 */
-	public function fill(int $formId): string {
-		return $this->app() . '#/f/' . $formId . '/fill';
-	}
-
 	public function icon(): string {
-		return $this->urls->getAbsoluteURL($this->urls->imagePath('webforms', 'app-dark.svg'));
+		return $this->urls->getAbsoluteURL($this->urls->imagePath('webforms', 'app.svg'));
 	}
 }

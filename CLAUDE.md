@@ -176,17 +176,20 @@ shipped in 0.7.2. Tried on a throwaway `nextcloud:35-apache` container: the upgr
 accounts, and in a browser creating, moving (menu and drag), renaming, deleting and the phone layout. Not yet
 tried on the dev instance, or by hand with a shared form in the browser.
 
-Dashboard widgets (docs/SCHEMA.md section 26): Recent responses and Pinned forms as Dashboard item widgets
-(`lib/Dashboard/`, `DashboardService`, `PinService`, and `DashboardRows` for the decisions that need no server).
-Pins are rows in `advforms_form_pins` and each folder has a `dashboard` switch (both in `Version001400`). The forms
-list carries each form's `pin`, the sidebar menus pin, unpin, reorder and switch folders (`usePins`, `useFolders`).
-Reviewers can now see a form's link and custom address, read only (section 22.1): `FormService::describe` keeps
-`publicToken` and `slug` for them and the responses page has a Link button. Unit and component tests pass (PHP 855,
-vitest 907). NOT run against a real Dashboard: the widget classes use the OCP interfaces `IAPIWidgetV2`,
-`IReloadableWidget`, `IButtonWidget`, `IIconWidget` and `WidgetItems` as they are remembered, with no OCP stubs to check
-them against, so try them on 34 and 35 first. Quick entry opens `#/f/<id>/fill` (`FillView.vue`, which mounts
-`PublicApp.vue` with `inApp`), not the public link: the public page has no Nextcloud header. The migration has not run either. The modal for quick entry is left
-for later (section 26.5).
+Dashboard widgets (docs/SCHEMA.md section 26): Recent responses and Pinned forms. They draw their own rows
+(`src/dashboard.ts`, `DashboardWidget.vue`, `src/dashboard/rows.ts`) from `DashboardController`'s two read routes,
+not with the Dashboard's item list, because that list hardcodes `target="_blank"` on every row. The widget classes in
+`lib/Dashboard/` are plain `IWidget`s whose `load()` adds the `webforms-dashboard` script, and their header icon is the
+black `img/app.svg` (the Dashboard inverts it in the dark theme). `DashboardService` and `PinService` hold the logic and
+`DashboardRows` the decisions that need no server. Pins are rows in `advforms_form_pins` and each folder has a
+`dashboard` switch (both in `Version001400`). The forms list carries each form's `pin`, and the sidebar menus pin,
+unpin, reorder and switch folders (`usePins`, `useFolders`). Quick entry opens `#/f/<id>/fill` (`FillView.vue`, which
+mounts `PublicApp.vue` with `inApp`), not the public link, because the public page has no Nextcloud header. Reviewers
+can see a form's link and custom address, read only (section 22.1): `FormService::describe` keeps `publicToken` and
+`slug` for them and the responses page has a Link button. Tried on nc-dev (35) and on a throwaway 34 container: the
+migration, widget registration, the routes and the pin and folder logic. An Entity only inserts properties that were
+changed, so a property with a starting value that is then set to the same value is left out of the INSERT (this bit
+`Pin::target`): give entity properties no starting value. The modal for quick entry is left for later (section 26.5).
 
 ## Gotchas
 
