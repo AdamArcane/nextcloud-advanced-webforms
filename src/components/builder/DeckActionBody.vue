@@ -15,7 +15,7 @@ import NcTextArea from '@nextcloud/vue/components/NcTextArea'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
 import { computed, onMounted, ref, watch } from 'vue'
 import { fetchDeckBoard, fetchDeckBoards } from '../../api/deck.ts'
-import { dateFields, withAllFields, withPlaceholder } from '../../builder/actions.ts'
+import { dateFields, withAllFields, withPlaceholder, withResponseLink } from '../../builder/actions.ts'
 import PlaceholderMenu from './PlaceholderMenu.vue'
 
 /** Deck takes up to this many labels from a form (docs/SCHEMA.md section 25). */
@@ -156,7 +156,7 @@ const descriptionValue = computed(() => props.action.description ?? '')
 
 			<NcTextArea :model-value="descriptionValue"
 				:label="t('webforms', 'Card description (optional)')"
-				:placeholder="t('webforms', 'Left empty, the card lists every answer.')"
+				:placeholder="t('webforms', 'Left empty, the card lists every answer and links to the response.')"
 				rows="5"
 				@update:model-value="setDescription" />
 			<div class="af-deck__inserts">
@@ -165,6 +165,11 @@ const descriptionValue = computed(() => props.action.description ?? '')
 					:disabled="descriptionValue.includes('{all_fields}')"
 					@click="emit('patch', { description: withAllFields(descriptionValue) })">
 					{{ t('webforms', 'Add all answers') }}
+				</NcButton>
+				<NcButton variant="secondary"
+					:disabled="descriptionValue.includes('{response_link}')"
+					@click="emit('patch', { description: withResponseLink(descriptionValue) })">
+					{{ t('webforms', 'Add link to response') }}
 				</NcButton>
 			</div>
 

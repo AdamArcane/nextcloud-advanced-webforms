@@ -17,6 +17,7 @@ use OCA\Webforms\Actions\Ports\AccountPort;
 use OCA\Webforms\Actions\Ports\DeckFailure;
 use OCA\Webforms\Actions\Ports\DeckPort;
 use OCA\Webforms\Actions\Ports\HttpPort;
+use OCA\Webforms\Actions\Ports\LinkPort;
 use OCA\Webforms\Actions\Ports\MailPort;
 use OCA\Webforms\Actions\Ports\SecretPort;
 use OCA\Webforms\Rules\RuleEngine;
@@ -29,7 +30,7 @@ final class ActionRunnerDeckTest extends TestCase {
 		$this->deck = new FakeDeck();
 	}
 
-	private function runner(?DeckPort $deck): ActionRunner {
+	private function runner(?DeckPort $deck, bool $links = true): ActionRunner {
 		$mail = new class implements MailPort {
 			public function send(string $to, string $subject, string $body, ?string $html = null, ?string $replyTo = null, ?string $fromName = null): void {
 			}
@@ -49,7 +50,12 @@ final class ActionRunnerDeckTest extends TestCase {
 				return null;
 			}
 		};
-		return new ActionRunner($mail, $http, $secrets, $accounts, null, null, $deck);
+		$link = new class implements LinkPort {
+			public function responseUrl(int $formId, int $entryId): string {
+				return 'https://cloud.example.com/index.php/apps/webforms/#/f/' . $formId . '/responses/' . $entryId;
+			}
+		};
+		return new ActionRunner($mail, $http, $secrets, $accounts, null, null, $deck, $links ? $link : null);
 	}
 
 	/**
@@ -82,9 +88,37 @@ final class ActionRunnerDeckTest extends TestCase {
 		$this->assertSame([], $card['labels']);
 	}
 
-	public function testTheDescriptionIsEveryAnswerWhenNoneIsWritten(): void {
+	public function testTheDescriptionIsEveryAnswerAndALinkWhenNoneIsWritten(): void {
 		$this->runner($this->deck)->run($this->action(), $this->context(['f_company' => 'Acme', 'f_need' => 'A site']));
+		$this->assertSame("Company: Acme\nWhat they need: A site\n\n[Open the response](https://cloud.example.com/index.php/apps/webforms/#/f/12/responses/457)", $this->deck->cards[0]['description']);
+	}
+
+	public function testALinkCanBePlacedAnywhereInAWrittenDescription(): void {
+		$action = $this->action() + ['description' => "{f_need}\nOpen: {response_link}"];
+		$this->runner($this->deck)->run($action, $this->context(['f_company' => 'Acme', 'f_need' => 'A site']));
+		$this->assertSame("A site\nOpen: [Open the response](https://cloud.example.com/index.php/apps/webforms/#/f/12/responses/457)", $this->deck->cards[0]['description']);
+	}
+
+	public function testAWrittenDescriptionWithoutTheLinkHasNone(): void {
+		$action = $this->action() + ['description' => '{f_need}'];
+		$this->runner($this->deck)->run($action, $this->context(['f_company' => 'Acme', 'f_need' => 'A site']));
+		$this->assertSame('A site', $this->deck->cards[0]['description']);
+	}
+
+	public function testWithoutAnAddressThePlaceholderIsLeftOutAndNothingBreaks(): void {
+		$this->runner($this->deck, false)->run($this->action(), $this->context(['f_company' => 'Acme', 'f_need' => 'A site']));
 		$this->assertSame("Company: Acme\nWhat they need: A site", $this->deck->cards[0]['description']);
+	}
+
+	public function testAFieldNamedLikeThePlaceholderKeepsItsOwnMeaning(): void {
+		$context = new ActionContext(
+			formId: 12, versionId: 3, entryId: 457, logId: 1, userId: null, submittedAt: 1794700000,
+			fields: ['response_link' => ['type' => 'text', 'label' => 'Link']],
+			data: ['response_link' => 'mine'], now: 1794700100, ownerId: 'ada',
+		);
+		$action = ['id' => 'act_deck', 'type' => 'deck', 'boardId' => 13, 'stackId' => 58, 'title' => 'x', 'description' => '{response_link}'];
+		$this->runner($this->deck)->run($action, $context);
+		$this->assertSame('mine', $this->deck->cards[0]['description']);
 	}
 
 	public function testAWrittenDescriptionUsesPlaceholders(): void {

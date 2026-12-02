@@ -816,7 +816,7 @@ final class DefinitionValidator {
 		}
 		$this->textProp($action, 'title', 500, $fields, $path);
 		if (array_key_exists('description', $action)) {
-			$this->textProp($action, 'description', 5000, $fields, $path, true);
+			$this->textProp($action, 'description', 5000, $fields, $path, true, true);
 		}
 		if (array_key_exists('due', $action)) {
 			$due = $action['due'];
@@ -872,19 +872,19 @@ final class DefinitionValidator {
 	 * @param array<string, mixed> $action
 	 * @param array<string, array<string, mixed>> $fields
 	 */
-	private function textProp(array $action, string $key, int $max, array $fields, string $path, bool $allFields = false): void {
+	private function textProp(array $action, string $key, int $max, array $fields, string $path, bool $allFields = false, bool $responseLink = false): void {
 		$value = $action[$key] ?? null;
 		if (!is_string($value) || trim($value) === '' || mb_strlen($value) > $max) {
 			$this->err('action_text_invalid', $path . '.' . $key);
 			return;
 		}
-		$this->checkPlaceholders($value, $fields, $path . '.' . $key, $allFields);
+		$this->checkPlaceholders($value, $fields, $path . '.' . $key, $allFields, $responseLink);
 	}
 
 	/**
 	 * @param array<string, array<string, mixed>> $fields
 	 */
-	private function checkPlaceholders(string $text, array $fields, string $path, bool $allFields = false): void {
+	private function checkPlaceholders(string $text, array $fields, string $path, bool $allFields = false, bool $responseLink = false): void {
 		if (preg_match_all('/\{([^{}]*)\}/', $text, $matches) === false) {
 			return;
 		}
@@ -892,6 +892,10 @@ final class DefinitionValidator {
 			$field = $fields[$name] ?? null;
 			if ($field === null && $allFields && $name === Template::ALL_FIELDS) {
 				// Every answer at once, in an email body (section 7.2).
+				continue;
+			}
+			if ($field === null && $responseLink && $name === Template::RESPONSE_LINK) {
+				// The address of the response, in a Deck card description (section 25).
 				continue;
 			}
 			if ($field === null || !isset(FieldType::OPERATORS[(string)($field['type'] ?? '')])) {

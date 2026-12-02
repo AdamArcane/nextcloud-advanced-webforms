@@ -29,17 +29,24 @@ final class Template {
 	 */
 	public const ALL_FIELDS = 'all_fields';
 
+	/** In a Deck card description, the address of the response's page (docs/SCHEMA.md section 25). */
+	public const RESPONSE_LINK = 'response_link';
+
 	/**
 	 * @param array<string, array<string, mixed>> $fields the definition's fields
 	 * @param array<string, mixed> $data the entry's answers keyed by field ID
 	 * @param string|null $allFields what `{all_fields}` becomes, or null to leave it alone
+	 * @param array<string, string> $named other placeholders and what they become. A field with the same id wins.
 	 */
-	public static function render(string $template, array $fields, array $data, string $mode = self::TEXT, ?string $allFields = null): string {
-		$result = preg_replace_callback('/\{([^{}]*)\}/', static function (array $match) use ($fields, $data, $mode, $allFields): string {
+	public static function render(string $template, array $fields, array $data, string $mode = self::TEXT, ?string $allFields = null, array $named = []): string {
+		$result = preg_replace_callback('/\{([^{}]*)\}/', static function (array $match) use ($fields, $data, $mode, $allFields, $named): string {
 			$id = $match[1];
 			if (!isset($fields[$id])) {
 				if ($id === self::ALL_FIELDS && $allFields !== null) {
 					return $allFields;
+				}
+				if (isset($named[$id])) {
+					return $named[$id];
 				}
 				// Not a known field: leave the braces alone rather than guess.
 				return $match[0];

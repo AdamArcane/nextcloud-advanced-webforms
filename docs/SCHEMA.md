@@ -2398,8 +2398,18 @@ a form can feed a pipeline kept in Deck (leads, requests, applications). It is m
 - `title` is one line of text with `{field_id}` placeholders, as an email subject is: newlines become spaces. It
   is cut to 255 characters. When it comes out empty the card is titled `Response <entry id>`, so a response is
   never lost for want of a title.
-- `description` (optional) is plain text with `{field_id}` placeholders and `{all_fields}`, written as in an email
-  body (section 7.2). When left out it is `{all_fields}`. It is cut to 10 000 characters. Deck shows a
+- `description` (optional) is plain text with `{field_id}` placeholders, `{all_fields}` (written as in an email body,
+  section 7.2) and `{response_link}`. When left out it is every answer, a blank line, then the link:
+  `{all_fields}` and `{response_link}`. It is trimmed and cut to 10 000 characters.
+- `{response_link}` is a Markdown link, `[Open the response](<address>)`, to the response's own page in the app
+  (`#/f/<form id>/responses/<entry id>`, the same address Flow gives, section 20.4), so someone looking at the card
+  can open the full response. Deck shows a description as Markdown and leaves a bare address as plain text, which is
+  why it is a link and not an address. It is
+  built from the server's URL settings, which in a background job means `overwrite.cli.url`. Only people who may
+  read the form's responses (the owner, Editors and Reviewers, section 22) can open it: anyone else on the board
+  sees a page they cannot use, and the card itself shows the answers either way. It is for the description only,
+  and a field that really has the id `response_link` keeps its own meaning. If no address can be built it is left
+  out. Deck shows a
   description as Markdown, so an answer a person typed may show as formatting, but never as raw HTML.
 - `due` (optional) is the id of a `date` or `datetime` field. The card gets that day as its due date. An empty
   answer gives no due date.
