@@ -14,7 +14,7 @@ import { defaultLeaf, sourceFields } from './rules.ts'
 /** The server allows this many actions (DefinitionValidator::MAX_ACTIONS). */
 export const MAX_ACTIONS = 10
 
-export const ACTION_TYPES: readonly ActionType[] = ['message', 'redirect', 'email', 'webhook', 'tables', 'files']
+export const ACTION_TYPES: readonly ActionType[] = ['message', 'redirect', 'email', 'webhook', 'tables', 'files', 'deck']
 
 /**
  * Where a new Files action writes, `Webforms/<form title> responses.csv`, with the title made safe as a
@@ -47,6 +47,20 @@ export function usesResponseSlot(action: FormAction): boolean {
 }
 
 /** Email fields, the only ones whose answer may be used as a recipient. */
+/** Fields whose answer is short text, so it reads well as a card title. */
+export function titleFields(definition: DraftDefinition): { id: string, label: string }[] {
+	return sourceFields(definition)
+		.filter(({ field }) => ['text', 'email', 'select', 'phone', 'url', 'number'].includes(field.type))
+		.map(({ id, field }) => ({ id, label: field.label || id }))
+}
+
+/** Fields that can give a card its due date. */
+export function dateFields(definition: DraftDefinition): { id: string, label: string }[] {
+	return sourceFields(definition)
+		.filter(({ field }) => field.type === 'date' || field.type === 'datetime')
+		.map(({ id, field }) => ({ id, label: field.label || id }))
+}
+
 export function emailFields(definition: DraftDefinition): { id: string, label: string }[] {
 	return sourceFields(definition)
 		.filter(({ field }) => field.type === 'email')
@@ -85,6 +99,11 @@ export function addAction(definition: DraftDefinition, type: ActionType): { defi
 		case 'files':
 			action = { id, type, path: defaultResponsePath(definition.title) }
 			break
+		case 'deck': {
+			const first = titleFields(definition)[0]
+			action = { id, type, boardId: 0, stackId: 0, title: first ? '{' + first.id + '}' : 'New response' }
+			break
+		}
 		default:
 			action = { id, type: 'webhook', url: 'https://' }
 	}

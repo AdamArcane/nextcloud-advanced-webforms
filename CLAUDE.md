@@ -160,6 +160,16 @@ section 22.5). Reviewers get `ReadingCopy` of a definition, never the real one. 
 `NextOwner`), and the server setting for sharing. Phase 3 and the conflict screen have not been tried on the dev
 instance with two real accounts yet.
 
+Deck action (docs/SCHEMA.md section 25): `type: deck` adds a card to a Deck board for each response, modelled on the
+Tables action (`DeckPort`, `NextcloudDeck`, `DeckController` for the builder's board, list and label pickers, `DeckActionBody.vue`).
+It is an owner only destination like Files and Tables. Deck has no public PHP interface, and its card service checks rights
+for the signed-in account, so `NextcloudDeck::actingAs` sets the owner on Deck's `PermissionService` for one write and then
+clears it. Unit and component tests pass (PHP 828, vitest 890). Tried on a throwaway `nextcloud:35-apache` container with
+Deck 1.19.3: the board and list pickers, publishing (checked against a real board, and refused for an archived one), and a
+submission through the background job, which made the card as the owner with title, description, due date and label; an
+archived board failed as `deck_archived` and was not retried. Not tried on 34, on the dev instance, in the builder UI by
+hand, or with a board shared with an editor or group (the rights check through shares and teams).
+
 Folders (docs/SCHEMA.md section 24): each person's own, one level, in the sidebar (`FolderService`,
 `src/folders.ts`, `src/useFolders.ts`). They never change access. The tables are in `Version001300`, still
 unreleased. Tried on a throwaway `nextcloud:35-apache` container: the upgrade migration, the API with two

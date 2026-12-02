@@ -199,7 +199,7 @@ export interface FieldError {
 	code: string
 }
 
-export type ActionType = 'message' | 'redirect' | 'email' | 'webhook' | 'tables' | 'files'
+export type ActionType = 'message' | 'redirect' | 'email' | 'webhook' | 'tables' | 'files' | 'deck'
 
 interface ActionBase {
 	/** Stable id, unique in the form. */
@@ -257,7 +257,22 @@ export interface FilesAction extends ActionBase {
 	path: string
 }
 
-export type FormAction = MessageAction | RedirectAction | EmailAction | WebhookAction | TablesAction | FilesAction
+export interface DeckAction extends ActionBase {
+	type: 'deck'
+	/** The Deck board and list that get a card for each response. 0 until picked (docs/SCHEMA.md section 25). */
+	boardId: number
+	stackId: number
+	/** One line of text with `{field_id}` placeholders. */
+	title: string
+	/** Text with placeholders and `{all_fields}`. Left out, it is every answer. */
+	description?: string
+	/** The id of a date or date and time field that becomes the card's due date. */
+	due?: string
+	/** Labels of the board, by Deck's id. */
+	labels?: number[]
+}
+
+export type FormAction = MessageAction | RedirectAction | EmailAction | WebhookAction | TablesAction | FilesAction | DeckAction
 
 /** The owner's editable definition (docs/SCHEMA.md section 3), including `actions`. */
 export interface DraftDefinition {

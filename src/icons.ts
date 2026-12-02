@@ -233,6 +233,7 @@ export const actionTypeIcons: Record<string, string> = {
 	webhook: mdiWebhook,
 	tables: mdiTable,
 	files: mdiFileDelimitedOutline,
+	deck: mdiViewColumnOutline,
 }
 
 export function fieldTypeIcon(type: string): string {

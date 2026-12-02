@@ -45,7 +45,9 @@ after-submit action (see the decision below). The work here makes that model com
    ready-made lists. Decide whether the options are copied when publishing or read live, because public
    forms would show them.
 6. **More events for Flow.** A failed delivery, and a whole form being deleted. More actions in the
-   same pattern (Deck, Talk, Calendar) once there is a clear use.
+   same pattern (Talk, Calendar) once there is a clear use.
+7. **Deck action.** Built (SCHEMA.md section 25): a card on a Deck board for each response. Open follow-ups:
+   assignees, adding a comment to an existing card, and showing the card that was made on the response.
 
 ## Sharing
 
@@ -145,6 +147,28 @@ first step is a new SCHEMA.md section (25) with shared scoring fixtures that PHP
   Timers and shuffled question order are left out of the first version.
 - **Open decisions.** Default `reveal`; whether a quiz defaults to login plus one attempt; whether short text
   is in the first version (leaning yes).
+
+## Dashboard widgets (planned, not started)
+
+Decided 2026-12-02. A Nextcloud Dashboard widget is one class per widget, fixed at app boot, and gives each row a
+single link. So these are separate widgets the person adds and arranges themselves, and the choice of what a click
+does is stored in this app. Needs its own SCHEMA.md section before any code.
+
+- **Recent responses (first).** Form title and time, new ones highlighted, each row linking to the single response
+  page. Covers every form the person can read, through `FormAccess`, with a hard row limit and an index on
+  (form, created). It shows no answer content, because dashboards are often seen on shared screens.
+- **Folder filter.** Each folder has a "Show on dashboard" switch, on by default (opt out), a boolean column in the
+  still unreleased `Version001300`. Forms in no folder are always included. A shared form follows the folder the
+  person filed it in, or counts as unfiled. Folders stay a personal view and never change access.
+- **Pinned forms (first).** A table of user, form, position and target, with the target chosen per pin:
+  `responses` (default) or `form` for quick entry. A draft or closed form has no link to fill in, so its row falls
+  back to responses or shows muted. Pins are removed when a share is revoked, a form is deleted, ownership moves or
+  an account is deleted. Pins are not filtered by folder: a pin is already a choice.
+- **Recently edited (later, optional).** Rows link to the builder, for owners and editors only. The forms list
+  already sorts by last change, so this waits until the first two are in use.
+- **Rules.** Reuse the owner API's access checks. Any new public `FormService` method gets a row in
+  `PermissionTableTest`. Reviewers see only what they already see.
+- **Branch.** `feature/dashboard-widgets` from `dev`, after the Deck action is merged.
 
 ## Release and publishing
 
