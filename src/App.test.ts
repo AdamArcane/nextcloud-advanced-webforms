@@ -379,14 +379,14 @@ describe('the menu of a form shared with the person', () => {
 		NcActionLink: { template: '<a><slot /></a>' },
 	}
 
-	it('offers a Reviewer nothing but filing it, pinning it and leaving, and an editor the usual menu without the owner\'s own tools', async () => {
+	it('offers a Reviewer nothing but filling it in, filing it, pinning it and leaving, and an editor the usual menu without the owner\'s own tools', async () => {
 		const wrapper = await mountTeam(stubs)
 		const rows = wrapper.findAll('li').filter((row) => row.text().includes('Shared'))
 		const labels = (row: (typeof rows)[number]) => row.findAll('button, a').map((el) => el.text())
 		const reviewer = rows.find((row) => row.text().startsWith('Shared 3'))!
-		expect(labels(reviewer)).toEqual(['Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Leave this form'])
+		expect(labels(reviewer)).toEqual(['Fill in', 'Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Leave this form'])
 		const editor = rows.find((row) => row.text().startsWith('Shared 2'))!
-		expect(labels(editor)).toEqual(['Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Export draft', 'Export published version', 'Duplicate', 'Save as template', 'Archive', 'Leave this form'])
+		expect(labels(editor)).toEqual(['Fill in', 'Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Export draft', 'Export published version', 'Duplicate', 'Save as template', 'Archive', 'Leave this form'])
 	})
 
 	it('does not offer to leave a form that comes through a group', async () => {
@@ -683,6 +683,71 @@ describe('pins and the dashboard (docs/SCHEMA.md section 26)', () => {
 		await press(row(wrapper, 'Events'), 'Hide from dashboard')
 		expect(showError).toHaveBeenCalledWith('Could not change the folder.')
 		expect(labels(row(wrapper, 'Events'))).toContain('Hide from dashboard')
+		wrapper.unmount()
+	})
+})
+
+describe('filling a form in inside the app (docs/SCHEMA.md section 26.7)', () => {
+	beforeEach(() => {
+		window.location.hash = ''
+		vi.mocked(listFolders).mockReset().mockResolvedValue([])
+	})
+
+	async function mountFill(hash: string, forms: OwnerForm[]) {
+		window.location.hash = hash
+		vi.mocked(fetchUserPreferences).mockResolvedValue(ALL)
+		vi.mocked(listForms).mockResolvedValue(forms)
+		const wrapper = mount(App, { global: { stubs: { BuilderView: true, EntriesView: true, PublicApp: { props: { token: String, inApp: Boolean }, template: '<div class="public-stub">{{ token }} {{ inApp }}</div>' }, teleport: true } } })
+		await flushPromises()
+		return wrapper
+	}
+
+	const published = (id: number, extra: Partial<OwnerForm> = {}): OwnerForm => ({ ...form(id, FORM_STATUS_PUBLISHED, false, 1), publicToken: 'tok' + id, ...extra })
+
+	it('shows the form at #/f/<id>/fill with its link token, inside the app', async () => {
+		const wrapper = await mountFill('#/f/4/fill', [published(4)])
+		expect(wrapper.find('.public-stub').text()).toBe('tok4 true')
+		wrapper.unmount()
+	})
+
+	it('prefers the custom address', async () => {
+		const wrapper = await mountFill('#/f/4/fill', [published(4, { slug: 'contact' })])
+		expect(wrapper.find('.public-stub').text()).toContain('contact')
+		wrapper.unmount()
+	})
+
+	it('lets a Reviewer fill a form in, though everything else of theirs goes to the responses', async () => {
+		const wrapper = await mountFill('#/f/4/fill', [published(4, { role: 'reviewer' })])
+		expect(wrapper.find('.public-stub').exists()).toBe(true)
+		expect(wrapper.text()).not.toContain('Edit form')
+		wrapper.unmount()
+	})
+
+	it('says so when the form was never published, and offers the editor to someone who may edit', async () => {
+		const wrapper = await mountFill('#/f/5/fill', [{ ...form(5, FORM_STATUS_UNPUBLISHED, true, null), publicToken: null }])
+		expect(wrapper.find('.public-stub').exists()).toBe(false)
+		expect(wrapper.text()).toContain('Not published yet')
+		expect(wrapper.text()).toContain('Edit form')
+		wrapper.unmount()
+	})
+
+	it('offers Fill in in the menu of a published form only', async () => {
+		const menus = {
+			NcAppNavigationItem: { props: ['name'], template: '<li><span>{{ name }}</span><slot name="actions" /><ul><slot /></ul></li>' },
+			// The real menu is a popup, so a click in it does not reach the row behind it.
+			NcActionButton: { template: '<button type="button" @click.stop="$emit(\'click\')"><slot /></button>' },
+			NcActionLink: { template: '<a><slot /></a>' },
+		}
+		window.location.hash = ''
+		vi.mocked(fetchUserPreferences).mockResolvedValue(ALL)
+		vi.mocked(listForms).mockResolvedValue([published(1), { ...form(2, FORM_STATUS_UNPUBLISHED, true, null), publicToken: null }])
+		const wrapper = mount(App, { global: { stubs: { BuilderView: true, EntriesView: true, teleport: true, ...menus } } })
+		await flushPromises()
+		const row = (name: string) => wrapper.findAll('li').find((li) => li.find(':scope > span').exists() && li.find(':scope > span').text() === name)!
+		expect(row('Form 1').findAll(':scope > button').map((button) => button.text())).toContain('Fill in')
+		expect(row('Form 2').findAll(':scope > button').map((button) => button.text())).not.toContain('Fill in')
+		await row('Form 1').findAll(':scope > button').find((button) => button.text() === 'Fill in')!.trigger('click')
+		expect(window.location.hash).toBe('#/f/1/fill')
 		wrapper.unmount()
 	})
 })

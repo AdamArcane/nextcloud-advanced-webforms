@@ -35,6 +35,7 @@ import BuilderView from './components/builder/BuilderView.vue'
 import EntriesView from './components/entries/EntriesView.vue'
 import ImportDialog from './components/ImportDialog.vue'
 import SaveTemplateDialog from './components/SaveTemplateDialog.vue'
+import FillView from './components/FillView.vue'
 import FolderDialog from './components/FolderDialog.vue'
 import MoveToFolderDialog from './components/MoveToFolderDialog.vue'
 import TemplateDialog from './components/TemplateDialog.vue'
@@ -117,19 +118,20 @@ watch([sectionOpen, archiveOpen], () => saveNavOpen({ ...sectionOpen, archived: 
 const archiveError = ref(false)
 const selectedForm = computed(() => forms.value.find((form) => form.id === selectedId.value))
 const selectedTitle = computed(() => selectedForm.value?.title ?? '')
-// A Reviewer sees the responses wherever the address points: the editor is not theirs.
-const effectiveView = computed<View>(() => (selectedForm.value && !canEdit(selectedForm.value) ? 'responses' : view.value))
+// A Reviewer sees the responses wherever the address points: the editor is not theirs. Filling a form in is for
+// every role, so that one stays.
+const effectiveView = computed<View>(() => (selectedForm.value && !canEdit(selectedForm.value) && view.value !== 'fill' ? 'responses' : view.value))
 
 // The selected form and screen live in the URL hash, so a reload, the back button and a shared link all work.
-type View = 'edit' | 'settings' | 'responses'
+type View = 'edit' | 'settings' | 'responses' | 'fill'
 
-/** `#/f/<id>`, `#/f/<id>/settings`, `#/f/<id>/responses`, or one response at `#/f/<id>/responses/<entryId>`. */
+/** `#/f/<id>`, `#/f/<id>/settings`, `#/f/<id>/fill`, `#/f/<id>/responses`, or one response at `#/f/<id>/responses/<entryId>`. */
 function readHash(): { id: number | null, view: View, entryId: number | null } {
-	const match = /^#\/f\/(\d+)(?:\/(settings|responses(?:\/(\d+))?))?$/.exec(window.location.hash)
+	const match = /^#\/f\/(\d+)(?:\/(settings|fill|responses(?:\/(\d+))?))?$/.exec(window.location.hash)
 	if (!match) {
 		return { id: null, view: 'edit', entryId: null }
 	}
-	const view: View = match[2] === undefined ? 'edit' : match[2] === 'settings' ? 'settings' : 'responses'
+	const view: View = match[2] === undefined ? 'edit' : match[2] === 'settings' ? 'settings' : match[2] === 'fill' ? 'fill' : 'responses'
 	return { id: Number(match[1]), view, entryId: match[3] === undefined ? null : Number(match[3]) }
 }
 
@@ -150,6 +152,11 @@ function formHash(form: OwnerForm): string {
 	// A Reviewer has no editor to open.
 	const settled = !canEdit(form) || (preferences.value.openPublishedOnResponses && form.status === FORM_STATUS_PUBLISHED && form.hasUnpublishedChanges === false)
 	return '#/f/' + form.id + (settled ? '/responses' : '')
+}
+
+/** Fill the form in without leaving Nextcloud (docs/SCHEMA.md section 26.7). */
+function fillIn(form: OwnerForm): void {
+	window.location.hash = '/f/' + form.id + '/fill'
 }
 
 function openForm(form: OwnerForm): void {
@@ -446,6 +453,12 @@ function hasNewerDraft(form: OwnerForm): boolean {
 								:aria-label="n('webforms', '%n new response', '%n new responses', form.newCount ?? 0)" />
 						</template>
 						<template #actions>
+							<NcActionButton v-if="form.status === FORM_STATUS_PUBLISHED" close-after-click @click="fillIn(form)">
+								<template #icon>
+									<Icon :path="icons.fillIn" :inline="false" />
+								</template>
+								{{ t('webforms', 'Fill in') }}
+							</NcActionButton>
 							<NcActionButton close-after-click @click="moving = form">
 								<template #icon>
 									<Icon :path="icons.moveToFolder" :inline="false" />
@@ -678,6 +691,12 @@ function hasNewerDraft(form: OwnerForm): boolean {
 				<NcLoadingIcon :size="44" />
 			</div>
 		</NcAppContent>
+
+		<FillView v-else-if="selectedId !== null && effectiveView === 'fill'"
+			:key="'fill-' + selectedId"
+			:form-id="selectedId"
+			:address="selectedForm?.slug || selectedForm?.publicToken || null"
+			:can-edit="selectedForm ? canEdit(selectedForm) : false" />
 
 		<template v-else-if="selectedId !== null && effectiveView === 'responses'">
 			<!-- Waits for the preferences, so the responses do not open one way and switch to the other. -->

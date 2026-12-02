@@ -2484,8 +2484,8 @@ The forms the person chose to keep close, in the order they chose.
 - **A pin** belongs to one person and one form, and says what a click does, its **target**:
   - `responses` (default): the form's responses, `#/f/<id>/responses`. The subtitle is how many are new for the
     person, or the number of responses when none are.
-  - `form`: **quick entry**. It opens the form itself, the same address the sharing screen gives (the link or the
-    custom address, section 18.1), in a new tab. The subtitle is **Fill in**.
+  - `form`: **quick entry**. It opens the form filled in inside the Forms app, `#/f/<id>/fill` (section 26.7), so the
+    person stays in Nextcloud's own page. The subtitle is **Fill in**.
 - **Who may pin.** Any role, Reviewer included, with either target, as with folders (section 24). Every role may
   see the form's link (section 22.1), so quick entry needs no exception.
 - **A password stays secret.** On a form with a link password (section 18.5) quick entry opens the password
@@ -2556,7 +2556,8 @@ caller's `pin`, which is `null` or `{target, position}`, and `GET /folders` carr
 - **Pinned forms in the sidebar or the Nextcloud top menu.** The menu is shared with every app, and every entry in it
   is built on every page load.
 - **Marking responses as seen from the Dashboard** (section 26.1), and pins shared between people.
-- **Quick entry in a modal** (later, Pinned forms only). A row of an item widget is a plain link, so a modal needs
+- **Quick entry in a modal** (later, Pinned forms only; the in-app page of section 26.7 already keeps the person in
+  Nextcloud, so this only saves the page change). A row of an item widget is a plain link, so a modal needs
   a custom widget: the app registers its own script with the Dashboard, draws the rows itself and opens the form's
   renderer (`FormRenderer.vue`) in a modal, lazy loaded on the first click. It must use the normal public routes
   as the signed-in person, not the embed routes, which are always anonymous (section 18.3) and would break login
@@ -2578,7 +2579,31 @@ caller's `pin`, which is `null` or `{target, position}`, and `GET /folders` carr
 - **Pinned forms.** Order and limit; a Reviewer may pin either target; a draft form's pin opens the builder for an
   Editor and the responses for a Reviewer; a draft, closed, not yet open and full form each give the right link and subtitle; a form restored
   from the archive brings its pin back; a pin is gone with its form and with its account.
-- **Links.** Every row links to an address that opens (the response page, the responses list, the form's link or
+- **Links.** Every row links to an address that opens (the response page, the responses list, the fill-in view or
   the builder), and none of them contains a token for a form the person may not fill in.
 - Nothing here has been run against a real Dashboard on 34 or 35 yet. The item interface and the refresh are the
   parts to try first.
+
+### 26.7 Filling a form in inside the app
+
+Decided 2026-12-02. The form's own link is the public page, which Nextcloud draws without its header so that anonymous
+respondents get a clean page. A person who is signed in and fills in a form they use often (quick entry) should not be
+sent out of Nextcloud for it, so the Forms app has a view for it.
+
+- **Address.** `#/f/<id>/fill`, a view of the app next to Edit, Settings and Responses. The Dashboard's quick entry
+  rows open it (section 26.2), and a published form's menu in the sidebar has **Fill in**.
+- **The same form.** The view mounts the public page's own component (`PublicApp.vue`, with `inApp`), which loads the
+  form through the public routes `/api/v1/public/{token}` as the signed-in person, with the form's custom address or
+  link token. The link password question, login-only forms, uploads, the review step, saved progress and one
+  response per person all behave as on the link, and the server validates and records it exactly as it does there.
+  Nothing new is accepted or stored: this is only another place to show the form.
+- **Every role.** Any role may fill a form in, as anyone with the link may (section 22.1). A Reviewer's other addresses
+  still go to the responses, but `#/f/<id>/fill` is left alone for them.
+- **No address yet.** A form that was never published has no link, so the view says so and offers the editor to someone
+  who may open it. A form that is closed, not open yet or full says so in the same words as the link does.
+- **Look.** Inside Nextcloud's own page the form's page background colour is not applied (the page around it is not
+  the form's to paint), and the global styles that only the public page needs live in `src/publicPage.css`, loaded by
+  the public page's entry and not by the app. The form's card, accent colour and the rest of its design still apply.
+- **Leaving.** A **Responses** button is at the top, and **Edit form** for those who may edit. A `redirect` action
+  still takes the whole page to its address, because the form's author chose it.
+- **Not a new way in.** It adds no route on the server. The embed routes stay anonymous (section 18.3) and are not used.

@@ -1,0 +1,69 @@
+/**
+ * SPDX-FileCopyrightText: 2026 ArcaneX
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Styles of the public page itself (public.ts). They are not part of PublicApp.vue because the form is also shown
+   inside the Forms app, where Nextcloud's own layout must be left alone. */
+
+/*
+ * Nextcloud's public layout shrink-wraps its content. The form is a size container
+ * (so cells can stack by their own width), and a size container has no intrinsic
+ * width, so without an explicit one the page collapses to its padding.
+ */
+/*
+ * Nextcloud's public layout fixes #content to the window and clips what overflows it, so a form
+ * taller than the window could not be scrolled. Let this one scroll.
+ */
+#content.app-webforms {
+	overflow-y: auto;
+}
+
+/*
+ * In a frame on another website. Nextcloud paints its own colour on the root element and pins the page
+ * to the window, clipping what does not fit. A frame needs the opposite: let the website around it
+ * show through, and let the page be as tall as the form, so a frame of a fixed height can scroll and
+ * the height reported to the website is the form's own.
+ */
+html.af-embed,
+html.af-embed body {
+	background: transparent !important;
+	background-image: none !important;
+}
+
+/*
+ * A browser paints a solid backdrop behind a frame whose colour scheme differs from the page around
+ * it, and Nextcloud declares "light dark". Websites are light unless they say otherwise, so say light.
+ */
+html.af-embed {
+	color-scheme: light !important;
+}
+
+/*
+ * Nextcloud sets overscroll-behavior: contain on the root and the body, so a wheel turn over the frame is
+ * kept inside it. When the frame is as tall as the form there is nothing to scroll in it, and the turn
+ * must reach the website around it.
+ */
+html.af-embed,
+html.af-embed body {
+	overscroll-behavior: auto !important;
+}
+
+html.af-embed,
+html.af-embed body,
+html.af-embed #content {
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+}
+
+#webforms-public {
+	box-sizing: border-box;
+	flex: 1 1 100%;
+	width: 100%;
+	min-width: 0;
+}

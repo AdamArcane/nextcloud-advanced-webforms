@@ -106,6 +106,7 @@ import {
 	mdiPinOutline,
 	mdiPinOffOutline,
 	mdiEyeOutline,
+	mdiPencilBoxOutline,
 } from '@mdi/js'
 
 export const icons = {
@@ -118,6 +119,7 @@ export const icons = {
 	newFolder: mdiFolderPlusOutline,
 	moveToFolder: mdiFolderMoveOutline,
 	pin: mdiPinOutline,
+	fillIn: mdiPencilBoxOutline,
 	unpin: mdiPinOffOutline,
 	showOnDashboard: mdiEyeOutline,
 	hideFromDashboard: mdiEyeOffOutline,

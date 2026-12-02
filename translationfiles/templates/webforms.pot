@@ -186,8 +186,8 @@ msgid_plural "%n fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/App.vue:445
-#: src/App.vue:446
+#: src/App.vue:452
+#: src/App.vue:453
 #: src/components/OverviewView.vue:44
 msgid "%n new response"
 msgid_plural "%n new responses"
@@ -760,7 +760,7 @@ msgstr ""
 msgid "Applies to people who are not logged in. Form owners can turn the check off for a single form. Every form also has a hidden trap field, a minimum fill time and a rate limit."
 msgstr ""
 
-#: src/App.vue:529
+#: src/App.vue:542
 #: src/components/builder/FormProperties.vue:171
 msgid "Archive"
 msgstr ""
@@ -769,7 +769,7 @@ msgstr ""
 msgid "Archive form"
 msgstr ""
 
-#: src/App.vue:543
+#: src/App.vue:556
 #: src/components/builder/BuilderView.vue:559
 msgid "Archived"
 msgstr ""
@@ -865,7 +865,7 @@ msgstr ""
 msgid "Body"
 msgstr ""
 
-#: src/App.vue:711
+#: src/App.vue:730
 msgid "Build forms with conditional fields and flexible layouts. Responses stay on your server."
 msgstr ""
 
@@ -893,8 +893,8 @@ msgstr ""
 msgid "Canadian provinces"
 msgstr ""
 
-#: src/App.vue:654
-#: src/App.vue:730
+#: src/App.vue:667
+#: src/App.vue:749
 #: src/components/FolderDialog.vue:85
 msgid "Cancel"
 msgstr ""
@@ -1176,7 +1176,7 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: src/App.vue:335
+#: src/App.vue:342
 msgid "Copy of {title}"
 msgstr ""
 
@@ -1184,7 +1184,7 @@ msgstr ""
 msgid "Copy this secret now. It will not be shown again."
 msgstr ""
 
-#: src/App.vue:606
+#: src/App.vue:619
 #: src/components/builder/BuilderView.vue:640
 msgid "Could not change the archive state. Try again."
 msgstr ""
@@ -1210,7 +1210,7 @@ msgstr ""
 msgid "Could not create a secret. Try again."
 msgstr ""
 
-#: src/App.vue:612
+#: src/App.vue:625
 msgid "Could not create the form."
 msgstr ""
 
@@ -1234,11 +1234,11 @@ msgstr ""
 msgid "Could not delete the template."
 msgstr ""
 
-#: src/App.vue:603
+#: src/App.vue:616
 msgid "Could not duplicate the form."
 msgstr ""
 
-#: src/App.vue:286
+#: src/App.vue:293
 msgid "Could not import the form."
 msgstr ""
 
@@ -1246,7 +1246,7 @@ msgstr ""
 msgid "Could not import this form."
 msgstr ""
 
-#: src/App.vue:600
+#: src/App.vue:613
 msgid "Could not leave the form."
 msgstr ""
 
@@ -1301,11 +1301,11 @@ msgstr ""
 msgid "Could not load your Deck boards. Try again later."
 msgstr ""
 
-#: src/App.vue:594
+#: src/App.vue:607
 msgid "Could not load your folders."
 msgstr ""
 
-#: src/App.vue:588
+#: src/App.vue:601
 msgid "Could not load your forms."
 msgstr ""
 
@@ -1350,7 +1350,7 @@ msgstr ""
 msgid "Could not save the note."
 msgstr ""
 
-#: src/App.vue:213
+#: src/App.vue:220
 msgid "Could not save the setting."
 msgstr ""
 
@@ -1414,7 +1414,7 @@ msgstr ""
 msgid "Create table"
 msgstr ""
 
-#: src/App.vue:710
+#: src/App.vue:729
 msgid "Create your first form"
 msgstr ""
 
@@ -1529,8 +1529,8 @@ msgstr ""
 msgid "Delete field"
 msgstr ""
 
-#: src/App.vue:426
-#: src/App.vue:655
+#: src/App.vue:433
+#: src/App.vue:668
 msgid "Delete folder"
 msgstr ""
 
@@ -1581,7 +1581,7 @@ msgstr ""
 msgid "Delete this field?"
 msgstr ""
 
-#: src/App.vue:651
+#: src/App.vue:664
 msgid "Delete this folder?"
 msgstr ""
 
@@ -1736,7 +1736,7 @@ msgstr ""
 msgid "Due date (optional)"
 msgstr ""
 
-#: src/App.vue:517
+#: src/App.vue:530
 msgid "Duplicate"
 msgstr ""
 
@@ -1793,6 +1793,11 @@ msgstr ""
 
 #: src/components/builder/FieldCard.vue:79
 msgid "Edit field: {name}"
+msgstr ""
+
+#: src/components/FillView.vue:33
+#: src/components/FillView.vue:42
+msgid "Edit form"
 msgstr ""
 
 #: src/components/builder/CollaboratorsPanel.vue:229
@@ -1913,7 +1918,7 @@ msgstr ""
 msgid "Enter one email address."
 msgstr ""
 
-#: src/PublicApp.vue:159
+#: src/PublicApp.vue:166
 msgid "Enter the password you were given to open it."
 msgstr ""
 
@@ -1949,12 +1954,12 @@ msgstr ""
 msgid "Excel (.xlsx)"
 msgstr ""
 
-#: src/App.vue:502
-#: src/App.vue:571
+#: src/App.vue:515
+#: src/App.vue:584
 msgid "Export draft"
 msgstr ""
 
-#: src/App.vue:511
+#: src/App.vue:524
 msgid "Export published version"
 msgstr ""
 
@@ -2017,6 +2022,7 @@ msgstr ""
 msgid "Fill from the link"
 msgstr ""
 
+#: src/App.vue:460
 #: lib/Dashboard/PinnedFormsWidget.php:98
 msgid "Fill in"
 msgstr ""
@@ -2089,7 +2095,7 @@ msgstr ""
 msgid "Form"
 msgstr ""
 
-#: src/PublicApp.vue:152
+#: src/PublicApp.vue:159
 msgid "Form closed"
 msgstr ""
 
@@ -2097,7 +2103,7 @@ msgstr ""
 msgid "Form field · the answer given"
 msgstr ""
 
-#: src/PublicApp.vue:148
+#: src/PublicApp.vue:155
 msgid "Form full"
 msgstr ""
 
@@ -2105,12 +2111,12 @@ msgstr ""
 msgid "Form name"
 msgstr ""
 
-#: src/PublicApp.vue:140
+#: src/PublicApp.vue:147
 #: src/components/builder/BuilderView.vue:536
 msgid "Form not found"
 msgstr ""
 
-#: src/PublicApp.vue:144
+#: src/PublicApp.vue:151
 msgid "Form not open yet"
 msgstr ""
 
@@ -2159,7 +2165,7 @@ msgstr ""
 msgid "Form width"
 msgstr ""
 
-#: src/App.vue:381
+#: src/App.vue:388
 #: src/components/OverviewView.vue:30
 msgid "Forms"
 msgstr ""
@@ -2328,7 +2334,7 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: src/App.vue:420
+#: src/App.vue:427
 msgid "Hide from dashboard"
 msgstr ""
 
@@ -2401,7 +2407,7 @@ msgstr ""
 msgid "Import a form"
 msgstr ""
 
-#: src/App.vue:622
+#: src/App.vue:635
 msgid "Import form"
 msgstr ""
 
@@ -2654,7 +2660,7 @@ msgstr ""
 msgid "Leave empty to use the name of the template."
 msgstr ""
 
-#: src/App.vue:731
+#: src/App.vue:750
 msgid "Leave form"
 msgstr ""
 
@@ -2662,11 +2668,11 @@ msgstr ""
 msgid "Leave the title off the form page"
 msgstr ""
 
-#: src/App.vue:535
+#: src/App.vue:548
 msgid "Leave this form"
 msgstr ""
 
-#: src/App.vue:727
+#: src/App.vue:746
 msgid "Leave this form?"
 msgstr ""
 
@@ -2739,7 +2745,7 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: src/PublicApp.vue:186
+#: src/PublicApp.vue:193
 msgid "Log in"
 msgstr ""
 
@@ -2747,8 +2753,8 @@ msgstr ""
 msgid "Logic"
 msgstr ""
 
-#: src/PublicApp.vue:172
-#: src/PublicApp.vue:183
+#: src/PublicApp.vue:179
+#: src/PublicApp.vue:190
 msgid "Login required"
 msgstr ""
 
@@ -2906,11 +2912,11 @@ msgstr ""
 msgid "Move page right"
 msgstr ""
 
-#: src/App.vue:492
+#: src/App.vue:505
 msgid "Move pin down"
 msgstr ""
 
-#: src/App.vue:486
+#: src/App.vue:499
 msgid "Move pin up"
 msgstr ""
 
@@ -2934,7 +2940,7 @@ msgstr ""
 msgid "Move status {n} up"
 msgstr ""
 
-#: src/App.vue:453
+#: src/App.vue:466
 #: src/components/MoveToFolderDialog.vue:39
 msgid "Move to folder"
 msgstr ""
@@ -2959,7 +2965,7 @@ msgstr ""
 msgid "Must start with https://. Nextcloud blocks addresses on private networks unless an administrator allows them."
 msgstr ""
 
-#: src/App.vue:90
+#: src/App.vue:91
 msgid "My forms"
 msgstr ""
 
@@ -3013,14 +3019,14 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: src/App.vue:617
+#: src/App.vue:630
 #: src/components/FolderDialog.vue:71
 #: src/components/MoveToFolderDialog.vue:67
 msgid "New folder"
 msgstr ""
 
-#: src/App.vue:383
-#: src/App.vue:714
+#: src/App.vue:390
+#: src/App.vue:733
 #: src/components/OverviewView.vue:124
 msgid "New form"
 msgstr ""
@@ -3183,6 +3189,10 @@ msgstr ""
 msgid "Not open yet"
 msgstr ""
 
+#: src/components/FillView.vue:38
+msgid "Not published yet"
+msgstr ""
+
 #: src/components/builder/BuilderView.vue:232
 msgid "Not saved"
 msgstr ""
@@ -3250,7 +3260,7 @@ msgstr ""
 msgid "Number of guests"
 msgstr ""
 
-#: src/App.vue:399
+#: src/App.vue:406
 msgid "Off dashboard"
 msgstr ""
 
@@ -3377,8 +3387,8 @@ msgstr ""
 msgid "Open response {id} on its own page"
 msgstr ""
 
-#: src/PublicApp.vue:167
-#: src/PublicApp.vue:178
+#: src/PublicApp.vue:174
+#: src/PublicApp.vue:185
 msgid "Open the form"
 msgstr ""
 
@@ -3512,7 +3522,7 @@ msgstr ""
 msgid "Parts"
 msgstr ""
 
-#: src/PublicApp.vue:161
+#: src/PublicApp.vue:168
 #: src/components/builder/SharePanel.vue:244
 #: src/components/builder/SharePanel.vue:252
 msgid "Password"
@@ -3604,19 +3614,19 @@ msgstr ""
 msgid "Picture"
 msgstr ""
 
-#: src/App.vue:480
+#: src/App.vue:493
 msgid "Pin opens the form"
 msgstr ""
 
-#: src/App.vue:480
+#: src/App.vue:493
 msgid "Pin opens the responses"
 msgstr ""
 
-#: src/App.vue:460
+#: src/App.vue:473
 msgid "Pin to Dashboard"
 msgstr ""
 
-#: src/App.vue:466
+#: src/App.vue:479
 msgid "Pin to Dashboard as quick entry"
 msgstr ""
 
@@ -3861,7 +3871,7 @@ msgstr ""
 msgid "Remove sender name"
 msgstr ""
 
-#: src/App.vue:414
+#: src/App.vue:421
 #: src/components/FolderDialog.vue:88
 msgid "Rename"
 msgstr ""
@@ -3924,9 +3934,9 @@ msgstr ""
 msgid "Response statuses"
 msgstr ""
 
+#: src/components/FillView.vue:30
 #: src/components/FormNav.vue:30
 #: src/components/SettingsDialog.vue:108
-#: src/components/entries/EntriesView.vue:647
 msgid "Responses"
 msgstr ""
 
@@ -3963,7 +3973,7 @@ msgstr ""
 msgid "Responses per month"
 msgstr ""
 
-#: src/App.vue:563
+#: src/App.vue:576
 msgid "Restore"
 msgstr ""
 
@@ -4030,7 +4040,7 @@ msgstr ""
 msgid "Save anyway"
 msgstr ""
 
-#: src/App.vue:523
+#: src/App.vue:536
 #: src/components/SaveTemplateDialog.vue:105
 msgid "Save as template"
 msgstr ""
@@ -4060,7 +4070,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: src/App.vue:359
+#: src/App.vue:366
 msgid "Saved as a template."
 msgstr ""
 
@@ -4265,7 +4275,7 @@ msgstr ""
 msgid "Set the status of the selected responses"
 msgstr ""
 
-#: src/App.vue:630
+#: src/App.vue:643
 #: src/components/FormNav.vue:29
 msgid "Settings"
 msgstr ""
@@ -4292,11 +4302,11 @@ msgstr ""
 msgid "Share your feedback"
 msgstr ""
 
-#: src/App.vue:105
+#: src/App.vue:106
 msgid "Shared by {owner}, you can edit"
 msgstr ""
 
-#: src/App.vue:104
+#: src/App.vue:105
 msgid "Shared by {owner}, you can read responses"
 msgstr ""
 
@@ -4310,7 +4320,7 @@ msgstr[1] ""
 msgid "Shared templates"
 msgstr ""
 
-#: src/App.vue:90
+#: src/App.vue:91
 msgid "Shared with me"
 msgstr ""
 
@@ -4343,7 +4353,7 @@ msgstr ""
 msgid "Show more"
 msgstr ""
 
-#: src/App.vue:420
+#: src/App.vue:427
 msgid "Show on dashboard"
 msgstr ""
 
@@ -4772,7 +4782,7 @@ msgstr ""
 msgid "That Nextcloud account has no email address set."
 msgstr ""
 
-#: src/PublicApp.vue:111
+#: src/PublicApp.vue:118
 msgid "That password is not right."
 msgstr ""
 
@@ -4877,7 +4887,7 @@ msgstr ""
 msgid "The description was too long and was cut."
 msgstr ""
 
-#: src/App.vue:438
+#: src/App.vue:445
 msgid "The draft has changes that are not published yet"
 msgstr ""
 
@@ -4917,7 +4927,7 @@ msgstr ""
 msgid "The form and all of its responses will be deleted. This cannot be undone."
 msgstr ""
 
-#: src/PublicApp.vue:191
+#: src/PublicApp.vue:198
 msgid "The form could not be loaded. Please try again later."
 msgstr ""
 
@@ -4937,7 +4947,7 @@ msgstr ""
 msgid "The form owner's account email"
 msgstr ""
 
-#: src/App.vue:652
+#: src/App.vue:665
 msgid "The forms in {name} are not deleted. They are listed outside any folder again."
 msgstr ""
 
@@ -4989,7 +4999,7 @@ msgstr ""
 msgid "The owner already has full access."
 msgstr ""
 
-#: src/PublicApp.vue:115
+#: src/PublicApp.vue:122
 msgid "The password could not be checked. Please try again."
 msgstr ""
 
@@ -5210,11 +5220,15 @@ msgstr ""
 msgid "This form has no choice, yes/no or number questions to count."
 msgstr ""
 
+#: src/components/FillView.vue:39
+msgid "This form has no link yet, so it cannot be filled in. Publish it first."
+msgstr ""
+
 #: src/builder/errors.ts:156
 msgid "This form has not been published yet."
 msgstr ""
 
-#: src/PublicApp.vue:149
+#: src/PublicApp.vue:156
 #: src/components/builder/FormProperties.vue:409
 msgid "This form has received the maximum number of responses."
 msgstr ""
@@ -5247,17 +5261,17 @@ msgstr ""
 msgid "This form is closed because the places it saves to in Files and Tables are not set up for its new owner yet. They need to check them and publish it again."
 msgstr ""
 
-#: src/PublicApp.vue:153
+#: src/PublicApp.vue:160
 #: src/components/render/FormRenderer.vue:443
 msgid "This form is no longer accepting responses."
 msgstr ""
 
-#: src/PublicApp.vue:145
+#: src/PublicApp.vue:152
 #: src/components/builder/FormProperties.vue:438
 msgid "This form is not open yet."
 msgstr ""
 
-#: src/PublicApp.vue:158
+#: src/PublicApp.vue:165
 msgid "This form is protected"
 msgstr ""
 
@@ -5269,7 +5283,7 @@ msgstr ""
 msgid "This form is too large."
 msgstr ""
 
-#: src/PublicApp.vue:173
+#: src/PublicApp.vue:180
 msgid "This form needs a login, so it cannot be filled in here."
 msgstr ""
 
@@ -5313,7 +5327,7 @@ msgstr ""
 msgid "This kind of file is not accepted."
 msgstr ""
 
-#: src/PublicApp.vue:141
+#: src/PublicApp.vue:148
 msgid "This link does not lead to an open form."
 msgstr ""
 
@@ -5422,7 +5436,7 @@ msgstr ""
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
-#: src/PublicApp.vue:113
+#: src/PublicApp.vue:120
 msgid "Too many attempts. Wait a minute and try again."
 msgstr ""
 
@@ -5471,8 +5485,8 @@ msgstr ""
 msgid "Try a different search, or clear the filters."
 msgstr ""
 
-#: src/App.vue:590
-#: src/App.vue:596
+#: src/App.vue:603
+#: src/App.vue:609
 #: src/components/builder/CollaboratorsPanel.vue:207
 msgid "Try again"
 msgstr ""
@@ -5489,11 +5503,11 @@ msgstr ""
 msgid "Two statuses have the same name."
 msgstr ""
 
-#: src/App.vue:474
+#: src/App.vue:487
 msgid "Unpin from Dashboard"
 msgstr ""
 
-#: src/App.vue:108
+#: src/App.vue:109
 msgid "unpublished changes"
 msgstr ""
 
@@ -5511,7 +5525,7 @@ msgstr ""
 msgid "Untitled field"
 msgstr ""
 
-#: src/App.vue:221
+#: src/App.vue:228
 #: src/components/ImportDialog.vue:187
 #: src/components/ImportDialog.vue:204
 msgid "Untitled form"
@@ -5866,7 +5880,7 @@ msgstr ""
 msgid "You cannot change that file or create it there. Choose a folder you can write to."
 msgstr ""
 
-#: src/App.vue:609
+#: src/App.vue:622
 msgid "You cannot create forms on this server. Ask an administrator to add you to a group that can."
 msgstr ""
 
@@ -5898,7 +5912,7 @@ msgstr ""
 msgid "You have reached the limit of saved templates. Delete one first."
 msgstr ""
 
-#: src/PublicApp.vue:184
+#: src/PublicApp.vue:191
 msgid "You need to log in to fill in this form."
 msgstr ""
 
@@ -5906,7 +5920,7 @@ msgstr ""
 msgid "You need to sign in to upload files here."
 msgstr ""
 
-#: src/App.vue:728
+#: src/App.vue:747
 msgid "You will no longer see {title} or its responses. The owner can share it with you again."
 msgstr ""
 

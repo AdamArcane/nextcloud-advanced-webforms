@@ -88,8 +88,7 @@ class DashboardService {
 	 * The forms the person pinned, in their order, each with what its row says and opens (section 26.2). A pin
 	 * of a form they can no longer open, or that is archived, is skipped, not removed.
 	 *
-	 * @return list<array{formId: int, title: string, open: string, label: string, count: int, at: int|null, address: string|null}>
-	 *         `address` is the form's custom address or its link token, for the widget to turn into a URL
+	 * @return list<array{formId: int, title: string, open: string, label: string, count: int, at: int|null}>
 	 */
 	public function pinnedForms(string $userId, int $limit): array {
 		$pins = $this->pins->findByUser($userId);
@@ -155,7 +154,7 @@ class DashboardService {
 				$responses,
 				$opensAt,
 			);
-			$rows[] = ['formId' => $form->getId(), 'title' => $form->getTitle(), 'address' => $address ?: null] + $row;
+			$rows[] = ['formId' => $form->getId(), 'title' => $form->getTitle()] + $row;
 		}
 		return $rows;
 	}

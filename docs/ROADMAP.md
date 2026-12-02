@@ -167,9 +167,11 @@ does is stored in this app. Specified in SCHEMA.md section 26, so that is the so
   filtered by folder: a pin is already a choice.
 - **Recently edited (later, optional).** Rows link to the builder, for owners and editors only. The forms list
   already sorts by last change, so this waits until the first two are in use.
+- **Quick entry** opens the form inside the Forms app (`#/f/<id>/fill`, SCHEMA.md section 26.7), so the person
+  stays in Nextcloud's own page.
 - **Later: quick entry in a modal.** Pinned forms would become a custom widget that opens the form's renderer in a
-  modal on the Dashboard instead of a new tab. Not for the first version: the plain item widget is more stable
-  across 34 and 35. Details and open questions are in SCHEMA.md section 26.5.
+  modal on the Dashboard. Not planned now: the in-app page already keeps the person in Nextcloud, and the plain item
+  widget is more stable across 34 and 35. Details and open questions are in SCHEMA.md section 26.5.
 - **Rules.** Reuse the owner API's access checks. Any new public `FormService` method gets a row in
   `PermissionTableTest`. Reviewers see only what they already see.
 - **Branch.** `feature/dashboard-widgets` from `dev`, after the Deck action is merged.

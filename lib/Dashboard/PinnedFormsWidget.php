@@ -79,7 +79,7 @@ class PinnedFormsWidget implements IAPIWidgetV2, IIconWidget, IButtonWidget, IRe
 		$items = [];
 		foreach ($this->service->pinnedForms($userId, $limit) as $row) {
 			$link = match (true) {
-				$row['open'] === DashboardRows::OPEN_FORM && $row['address'] !== null => $this->links->form($row['address']),
+				$row['open'] === DashboardRows::OPEN_FORM => $this->links->fill($row['formId']),
 				$row['open'] === DashboardRows::OPEN_BUILDER => $this->links->builder($row['formId']),
 				default => $this->links->responses($row['formId']),
 			};

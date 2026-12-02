@@ -184,7 +184,8 @@ Reviewers can now see a form's link and custom address, read only (section 22.1)
 `publicToken` and `slug` for them and the responses page has a Link button. Unit and component tests pass (PHP 855,
 vitest 907). NOT run against a real Dashboard: the widget classes use the OCP interfaces `IAPIWidgetV2`,
 `IReloadableWidget`, `IButtonWidget`, `IIconWidget` and `WidgetItems` as they are remembered, with no OCP stubs to check
-them against, so try them on 34 and 35 first. The migration has not run either. The modal for quick entry is left
+them against, so try them on 34 and 35 first. Quick entry opens `#/f/<id>/fill` (`FillView.vue`, which mounts
+`PublicApp.vue` with `inApp`), not the public link: the public page has no Nextcloud header. The migration has not run either. The modal for quick entry is left
 for later (section 26.5).
 
 ## Gotchas

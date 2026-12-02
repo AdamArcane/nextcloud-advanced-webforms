@@ -75,6 +75,13 @@ final class DashboardSourceTest extends TestCase {
 		self::assertStringNotContainsString('public_page', self::source('Dashboard/DashboardLinks.php'));
 	}
 
+	public function testQuickEntryOpensTheFillInViewInsideTheApp(): void {
+		$links = self::source('Dashboard/DashboardLinks.php');
+		self::assertStringContainsString("'/fill'", $links);
+		self::assertStringNotContainsString('/f/\' . rawurlencode', $links, 'The public link has no Nextcloud header.');
+		self::assertStringContainsString('$this->links->fill(', self::source('Dashboard/PinnedFormsWidget.php'));
+	}
+
 	public function testTheWidgetsAreRegistered(): void {
 		$source = self::source('AppInfo/Application.php');
 		self::assertStringContainsString('registerDashboardWidget(RecentResponsesWidget::class)', $source);

@@ -37,12 +37,12 @@ class DashboardLinks {
 	}
 
 	/**
-	 * The form itself, by its custom address or its link token: `<app>/f/<address>`, the same address the sharing
-	 * screen gives. It is built from the app's own address, because asking the router for the public page by name
-	 * answered the site's front page.
+	 * The form itself, filled in inside the Forms app so the person stays in Nextcloud's own page
+	 * (docs/SCHEMA.md section 26.7). It is not the public link: asking the router for the public page by name
+	 * answered the site's front page, and the public page has no Nextcloud header anyway.
 	 */
-	public function form(string $address): string {
-		return rtrim($this->app(), '/') . '/f/' . rawurlencode($address);
+	public function fill(int $formId): string {
+		return $this->app() . '#/f/' . $formId . '/fill';
 	}
 
 	public function icon(): string {
