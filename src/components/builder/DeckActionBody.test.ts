@@ -89,6 +89,19 @@ describe('DeckActionBody', () => {
 		expect(wrapper.emitted('patch')).toEqual([[{ description: undefined }], [{ description: 'Needs: {all_fields}' }]])
 	})
 
+	it('adds the response link to the description once, after what is there', async () => {
+		const wrapper = mountBody({ boardId: 13, stackId: 58, description: 'Needs: {all_fields}' })
+		await flushPromises()
+		const button = wrapper.findAllComponents({ name: 'NcButton' }).find((b) => b.text() === 'Add link to response')
+		expect(button?.props('disabled')).toBe(false)
+		await button?.trigger('click')
+		expect(wrapper.emitted('patch')?.[0]).toEqual([{ description: 'Needs: {all_fields}\n\n{response_link}' }])
+		const already = mountBody({ boardId: 13, stackId: 58, description: 'Open {response_link}' })
+		await flushPromises()
+		const again = already.findAllComponents({ name: 'NcButton' }).find((b) => b.text() === 'Add link to response')
+		expect(again?.props('disabled')).toBe(true)
+	})
+
 	it('only offers a due date when the form has a date question', async () => {
 		const withDate = mountBody({ boardId: 13, stackId: 58 })
 		await flushPromises()

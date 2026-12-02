@@ -775,6 +775,9 @@ class DefinitionValidatorTest extends TestCase {
 		$this->assertSame(['action_text_invalid'], $this->codes($change($ok, 'description', '  ')));
 		// {all_fields} is for the description only, as in an email body.
 		$this->assertSame(['action_unknown_placeholder'], $this->codes($change($ok, 'title', '{all_fields}')));
+		// {response_link} is for the description only, and a title cannot hold it.
+		$this->assertSame([], $this->codes($change($ok, 'description', 'Open {response_link}')));
+		$this->assertSame(['action_unknown_placeholder'], $this->codes($change($ok, 'title', '{response_link}')));
 		// The due date must come from a date or date and time question.
 		$this->assertSame(['action_bad_deck_due'], $this->codes($change($ok, 'due', 'f_name')));
 		$this->assertSame(['action_bad_deck_due'], $this->codes($change($ok, 'due', 'f_ghost')));

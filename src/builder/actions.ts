@@ -178,8 +178,16 @@ export function errorActionIndex(path: string): number | null {
 
 /** In an email body, `{all_fields}` stands for every answer the respondent gave (docs/SCHEMA.md section 7.2). */
 export const ALL_FIELDS = 'all_fields'
+/** In a Deck card description, the address of the response's page. */
+export const RESPONSE_LINK = 'response_link'
 
 /** `text` with the list of all answers added on a line of its own at the end. */
+/** Adds the address of the response's page, for a Deck card description (docs/SCHEMA.md section 25). */
+export function withResponseLink(text: string): string {
+	const trimmed = text.replace(/\s+$/, '')
+	return (trimmed === '' ? '' : trimmed + '\n\n') + '{' + RESPONSE_LINK + '}'
+}
+
 export function withAllFields(text: string): string {
 	const trimmed = text.replace(/\s+$/, '')
 	return (trimmed === '' ? '' : trimmed + '\n\n') + '{' + ALL_FIELDS + '}'

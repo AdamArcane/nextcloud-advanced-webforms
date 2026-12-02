@@ -504,6 +504,10 @@ msgstr ""
 msgid "Add group"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:172
+msgid "Add link to response"
+msgstr ""
+
 #: src/components/builder/OptionsEditor.vue:99
 msgid "Add option"
 msgstr ""
@@ -1732,7 +1736,7 @@ msgstr ""
 msgid "Dropdown"
 msgstr ""
 
-#: src/components/builder/DeckActionBody.vue:173
+#: src/components/builder/DeckActionBody.vue:178
 msgid "Due date (optional)"
 msgstr ""
 
@@ -2602,7 +2606,7 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: src/components/builder/DeckActionBody.vue:181
+#: src/components/builder/DeckActionBody.vue:186
 msgid "Labels (optional)"
 msgstr ""
 
@@ -2682,7 +2686,7 @@ msgid "Left"
 msgstr ""
 
 #: src/components/builder/DeckActionBody.vue:159
-msgid "Left empty, the card lists every answer."
+msgid "Left empty, the card lists every answer and links to the response."
 msgstr ""
 
 #: src/importReport.ts:31
@@ -3082,7 +3086,7 @@ msgstr ""
 msgid "No deliveries match this filter."
 msgstr ""
 
-#: src/components/builder/DeckActionBody.vue:174
+#: src/components/builder/DeckActionBody.vue:179
 msgid "No due date"
 msgstr ""
 
@@ -3103,7 +3107,7 @@ msgstr ""
 msgid "No folder"
 msgstr ""
 
-#: src/components/builder/DeckActionBody.vue:182
+#: src/components/builder/DeckActionBody.vue:187
 msgid "No labels"
 msgstr ""
 

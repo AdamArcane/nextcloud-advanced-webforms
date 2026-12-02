@@ -13,6 +13,7 @@ use OCA\Webforms\Actions\Ports\AccountPort;
 use OCA\Webforms\Actions\Ports\DeckFailure;
 use OCA\Webforms\Actions\Ports\DeckPort;
 use OCA\Webforms\Actions\Ports\HttpPort;
+use OCA\Webforms\Actions\Ports\LinkPort;
 use OCA\Webforms\Actions\Ports\FilesFailure;
 use OCA\Webforms\Actions\Ports\MailPort;
 use OCA\Webforms\Actions\Ports\ResponseFilesPort;
@@ -41,6 +42,8 @@ final class ActionRunner {
 	/** What Deck takes for a card title, and a cap on a description. */
 	public const MAX_CARD_TITLE = 255;
 	public const MAX_CARD_DESCRIPTION = 10000;
+	/** Every answer, then where to read the response. */
+	public const DEFAULT_CARD_DESCRIPTION = '{' . Template::ALL_FIELDS . "}\n\n{" . Template::RESPONSE_LINK . '}';
 
 	public function __construct(
 		private readonly MailPort $mail,
@@ -50,6 +53,7 @@ final class ActionRunner {
 		private readonly ?TablesPort $tables = null,
 		private readonly ?ResponseFilesPort $files = null,
 		private readonly ?DeckPort $deck = null,
+		private readonly ?LinkPort $links = null,
 	) {
 	}
 
@@ -246,11 +250,11 @@ final class ActionRunner {
 		if ($title === '') {
 			$title = 'Response ' . $context->entryId;
 		}
-		$template = is_string($action['description'] ?? null) ? $action['description'] : '{' . Template::ALL_FIELDS . '}';
+		$template = is_string($action['description'] ?? null) ? $action['description'] : self::DEFAULT_CARD_DESCRIPTION;
 		$allFields = Template::usesAllFields($template, $context->fields)
 			? Template::answersAsText(Template::answers($context->fields, $context->data, $context->pages))
 			: null;
-		$description = mb_substr(Template::render($template, $context->fields, $context->data, Template::TEXT, $allFields), 0, self::MAX_CARD_DESCRIPTION);
+		$description = mb_substr(trim(Template::render($template, $context->fields, $context->data, Template::TEXT, $allFields, [Template::RESPONSE_LINK => $this->responseLink($context)])), 0, self::MAX_CARD_DESCRIPTION);
 
 		$due = null;
 		if (is_string($action['due'] ?? null) && is_string($context->data[$action['due']] ?? null)
@@ -264,6 +268,15 @@ final class ActionRunner {
 		} catch (DeckFailure $e) {
 			throw new ActionFailed($e->getMessage(), $e->retryable);
 		}
+	}
+
+	/**
+	 * The response's page as a Markdown link, because Deck shows a description as Markdown and its editor
+	 * leaves a bare address as plain text. Empty when no address can be built.
+	 */
+	private function responseLink(ActionContext $context): string {
+		$url = $this->links?->responseUrl($context->formId, $context->entryId) ?? '';
+		return $url === '' ? '' : '[Open the response](' . $url . ')';
 	}
 
 	/**
