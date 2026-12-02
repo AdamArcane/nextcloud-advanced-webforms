@@ -60,6 +60,15 @@ final class DashboardSourceTest extends TestCase {
 		}
 	}
 
+	public function testAPinHasNoStartingValuesBecauseAnEntityOnlyInsertsWhatChanged(): void {
+		// A property that starts as 'responses' and is then set to 'responses' is not marked changed, so it is
+		// left out of the INSERT and the column has no default: "Field 'target' doesn't have a default value".
+		$source = self::source('Db/Pin.php');
+		foreach (['userId', 'formId', 'target', 'position', 'createdAt'] as $property) {
+			self::assertMatchesRegularExpression('/protected \$' . $property . ';/', $source, $property . ' must start empty');
+		}
+	}
+
 	public function testTheWidgetsAreRegistered(): void {
 		$source = self::source('AppInfo/Application.php');
 		self::assertStringContainsString('registerDashboardWidget(RecentResponsesWidget::class)', $source);
