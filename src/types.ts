@@ -313,6 +313,17 @@ export type FormRole = 'owner' | 'editor' | 'reviewer'
 export interface Folder {
 	id: number
 	name: string
+	/** Its forms show in the Dashboard's Recent responses. On unless the person switched it off (section 26.3). */
+	dashboard?: boolean
+}
+
+/** What a click on a pinned form does on the Dashboard (docs/SCHEMA.md section 26.2). */
+export type PinTarget = 'responses' | 'form'
+
+/** The person's own pin of a form on their Dashboard. */
+export interface Pin {
+	target: PinTarget
+	position: number
 }
 
 /** A form as the owner API returns it. `draft` is only present on single-form calls. */
@@ -320,6 +331,8 @@ export interface OwnerForm {
 	id: number
 	/** The person's own folder it is in, null for none. Only the list of forms says. */
 	folderId?: number | null
+	/** The person's own pin of it on the Dashboard, null for none. Only the list of forms says. */
+	pin?: Pin | null
 	/** The person's role on it. Missing means they own it, as in answers from before sharing existed. */
 	role?: FormRole
 	/** Who owns it, for a form that was shared with the person. */

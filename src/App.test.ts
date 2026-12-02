@@ -9,7 +9,8 @@ import type { OwnerForm } from './types.ts'
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createFolder, deleteFolder, listFolders, setFormFolder } from './api/folders.ts'
+import { createFolder, deleteFolder, listFolders, setFolderDashboard, setFormFolder } from './api/folders.ts'
+import { orderPins, pinForm, unpinForm } from './api/pins.ts'
 import { duplicateForm, leaveForm, listForms } from './api/forms.ts'
 import { fetchUserPreferences, saveUserPreferences } from './api/settings.ts'
 import { showError } from '@nextcloud/dialogs'
@@ -39,6 +40,12 @@ vi.mock('./api/folders.ts', () => ({
 	renameFolder: vi.fn(),
 	deleteFolder: vi.fn(),
 	setFormFolder: vi.fn(),
+	setFolderDashboard: vi.fn(),
+}))
+vi.mock('./api/pins.ts', () => ({
+	pinForm: vi.fn(),
+	unpinForm: vi.fn(),
+	orderPins: vi.fn(),
 }))
 vi.mock('./api/settings.ts', () => ({
 	OPEN_POLICY: { canCreate: true },
@@ -372,14 +379,14 @@ describe('the menu of a form shared with the person', () => {
 		NcActionLink: { template: '<a><slot /></a>' },
 	}
 
-	it('offers a Reviewer nothing but filing it and leaving, and an editor the usual menu without the owner\'s own tools', async () => {
+	it('offers a Reviewer nothing but filing it, pinning it and leaving, and an editor the usual menu without the owner\'s own tools', async () => {
 		const wrapper = await mountTeam(stubs)
 		const rows = wrapper.findAll('li').filter((row) => row.text().includes('Shared'))
 		const labels = (row: (typeof rows)[number]) => row.findAll('button, a').map((el) => el.text())
 		const reviewer = rows.find((row) => row.text().startsWith('Shared 3'))!
-		expect(labels(reviewer)).toEqual(['Move to folder', 'Leave this form'])
+		expect(labels(reviewer)).toEqual(['Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Leave this form'])
 		const editor = rows.find((row) => row.text().startsWith('Shared 2'))!
-		expect(labels(editor)).toEqual(['Move to folder', 'Export draft', 'Export published version', 'Duplicate', 'Save as template', 'Archive', 'Leave this form'])
+		expect(labels(editor)).toEqual(['Move to folder', 'Pin to Dashboard', 'Pin to Dashboard as quick entry', 'Export draft', 'Export published version', 'Duplicate', 'Save as template', 'Archive', 'Leave this form'])
 	})
 
 	it('does not offer to leave a form that comes through a group', async () => {
@@ -568,6 +575,114 @@ describe('folders in the sidebar', () => {
 		const wrapper = await mountFolders(menus)
 		await press(row(wrapper, 'Form 1'), 'Duplicate')
 		expect(setFormFolder).toHaveBeenCalledWith(9, 7)
+		wrapper.unmount()
+	})
+})
+
+describe('pins and the dashboard (docs/SCHEMA.md section 26)', () => {
+	beforeEach(() => {
+		window.location.hash = ''
+		vi.mocked(listFolders).mockReset().mockResolvedValue([{ id: 7, name: 'Events', dashboard: true }])
+		vi.mocked(setFolderDashboard).mockReset().mockResolvedValue({ id: 7, name: 'Events', dashboard: false })
+		vi.mocked(pinForm).mockReset()
+		vi.mocked(unpinForm).mockReset().mockResolvedValue()
+		vi.mocked(orderPins).mockReset().mockResolvedValue()
+		vi.mocked(showError).mockClear()
+	})
+
+	const menus = {
+		NcAppNavigationItem: { props: ['name'], template: '<li><span>{{ name }}</span><slot name="actions" /><ul><slot /></ul></li>' },
+		NcActionButton: { template: '<button type="button" @click="$emit(\'click\')"><slot /></button>' },
+		NcActionLink: { template: '<a><slot /></a>' },
+	}
+	const row = (wrapper: Mounted, name: string) => wrapper.findAll('li').find((li) => li.find(':scope > span').exists() && li.find(':scope > span').text() === name)!
+	const press = async (from: ReturnType<typeof row>, label: string) => {
+		await from.findAll(':scope > button').find((button) => button.text() === label)!.trigger('click')
+		await flushPromises()
+	}
+	const labels = (from: ReturnType<typeof row>) => from.findAll(':scope > button').map((button) => button.text())
+
+	async function mountPins(pins: Record<number, { target: 'responses' | 'form', position: number }> = {}) {
+		vi.mocked(fetchUserPreferences).mockResolvedValue(ALL)
+		vi.mocked(listForms).mockResolvedValue([
+			{ ...form(1, FORM_STATUS_UNPUBLISHED, true, null), folderId: 7, pin: pins[1] ?? null },
+			{ ...form(2, FORM_STATUS_UNPUBLISHED, true, null), folderId: null, pin: pins[2] ?? null },
+		])
+		const wrapper = mount(App, { global: { stubs: { BuilderView: true, EntriesView: true, teleport: true, ...menus } } })
+		await flushPromises()
+		return wrapper
+	}
+	type Mounted = Awaited<ReturnType<typeof mountPins>>
+
+	it('pins a form to show its responses, and then offers to unpin it', async () => {
+		vi.mocked(pinForm).mockResolvedValue({ target: 'responses', position: 1 })
+		const wrapper = await mountPins()
+		await press(row(wrapper, 'Form 2'), 'Pin to Dashboard')
+		expect(pinForm).toHaveBeenCalledWith(2, 'responses')
+		expect(labels(row(wrapper, 'Form 2'))).toContain('Unpin from Dashboard')
+		expect(labels(row(wrapper, 'Form 2'))).not.toContain('Pin to Dashboard')
+		wrapper.unmount()
+	})
+
+	it('pins a form for quick entry', async () => {
+		vi.mocked(pinForm).mockResolvedValue({ target: 'form', position: 1 })
+		const wrapper = await mountPins()
+		await press(row(wrapper, 'Form 2'), 'Pin to Dashboard as quick entry')
+		expect(pinForm).toHaveBeenCalledWith(2, 'form')
+		expect(labels(row(wrapper, 'Form 2'))).toContain('Pin opens the responses')
+		wrapper.unmount()
+	})
+
+	it('changes what a pin opens', async () => {
+		vi.mocked(pinForm).mockResolvedValue({ target: 'form', position: 1 })
+		const wrapper = await mountPins({ 2: { target: 'responses', position: 1 } })
+		await press(row(wrapper, 'Form 2'), 'Pin opens the form')
+		expect(pinForm).toHaveBeenCalledWith(2, 'form')
+		wrapper.unmount()
+	})
+
+	it('puts the pin back and says so when the server refuses', async () => {
+		vi.mocked(pinForm).mockRejectedValue(new Error('no'))
+		const wrapper = await mountPins()
+		await press(row(wrapper, 'Form 2'), 'Pin to Dashboard')
+		expect(showError).toHaveBeenCalledWith('Could not pin the form.')
+		expect(labels(row(wrapper, 'Form 2'))).toContain('Pin to Dashboard')
+		wrapper.unmount()
+	})
+
+	it('unpins a form', async () => {
+		const wrapper = await mountPins({ 2: { target: 'responses', position: 1 } })
+		await press(row(wrapper, 'Form 2'), 'Unpin from Dashboard')
+		expect(unpinForm).toHaveBeenCalledWith(2)
+		expect(labels(row(wrapper, 'Form 2'))).toContain('Pin to Dashboard')
+		wrapper.unmount()
+	})
+
+	it('moves a pin and sends the whole order', async () => {
+		const wrapper = await mountPins({ 1: { target: 'responses', position: 1 }, 2: { target: 'form', position: 2 } })
+		expect(labels(row(wrapper, 'Form 1'))).not.toContain('Move pin up')
+		expect(labels(row(wrapper, 'Form 2'))).not.toContain('Move pin down')
+		await press(row(wrapper, 'Form 2'), 'Move pin up')
+		expect(orderPins).toHaveBeenCalledWith([2, 1])
+		expect(labels(row(wrapper, 'Form 1'))).not.toContain('Move pin down')
+		expect(labels(row(wrapper, 'Form 1'))).toContain('Move pin up')
+		wrapper.unmount()
+	})
+
+	it('hides a folder from the dashboard and offers to show it again', async () => {
+		const wrapper = await mountPins()
+		await press(row(wrapper, 'Events'), 'Hide from dashboard')
+		expect(setFolderDashboard).toHaveBeenCalledWith(7, false)
+		expect(labels(row(wrapper, 'Events'))).toContain('Show on dashboard')
+		wrapper.unmount()
+	})
+
+	it('puts the folder back when the change fails', async () => {
+		vi.mocked(setFolderDashboard).mockRejectedValue(new Error('no'))
+		const wrapper = await mountPins()
+		await press(row(wrapper, 'Events'), 'Hide from dashboard')
+		expect(showError).toHaveBeenCalledWith('Could not change the folder.')
+		expect(labels(row(wrapper, 'Events'))).toContain('Hide from dashboard')
 		wrapper.unmount()
 	})
 })

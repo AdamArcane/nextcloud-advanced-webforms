@@ -44,6 +44,7 @@ import { statusText } from './availability.ts'
 import { formSections, isShared } from './folders.ts'
 import type { FormSection } from './folders.ts'
 import { useFolders } from './useFolders.ts'
+import { usePins } from './usePins.ts'
 import { FORM_STATUS_PUBLISHED } from './types.ts'
 
 const forms = ref<OwnerForm[]>([])
@@ -75,9 +76,10 @@ function canEdit(form: OwnerForm): boolean {
 }
 
 const {
-	folders, loadFailed: foldersFailed, load: loadFolders, naming, moving, deleting, move: moveForm, pick: pickFolder,
+	folders, loadFailed: foldersFailed, load: loadFolders, setDashboard: setFolderDashboard, naming, moving, deleting, move: moveForm, pick: pickFolder,
 	newFolderForMoving, onSaved: onFolderSaved, confirmDelete: confirmDeleteFolder, dropTarget, dragStart, dragOver, dragLeave, drop, dragEnd,
 } = useFolders(forms)
+const { pin: pinForm, unpin: unpinForm, move: movePin, canMove: canMovePin } = usePins(forms)
 
 const sections = computed(() => formSections(activeForms.value, folders.value))
 
@@ -394,6 +396,7 @@ function hasNewerDraft(form: OwnerForm): boolean {
 						:class="{ 'af-nav--drop': dropTarget === section.key }"
 						:allow-collapse="true"
 						:counter-number="section.forms.length"
+						:details="section.folder?.dashboard === false ? t('webforms', 'Off dashboard') : undefined"
 						:force-display-actions="section.folder !== null && touchScreen"
 						@click="sectionOpen[section.key] = sectionOpen[section.key] === false"
 						@update:open="(value: boolean) => { sectionOpen[section.key] = value }"
@@ -409,6 +412,12 @@ function hasNewerDraft(form: OwnerForm): boolean {
 									<Icon :path="icons.edit" :inline="false" />
 								</template>
 								{{ t('webforms', 'Rename') }}
+							</NcActionButton>
+							<NcActionButton close-after-click @click="setFolderDashboard(section.folder, section.folder.dashboard === false)">
+								<template #icon>
+									<Icon :path="section.folder.dashboard === false ? icons.showOnDashboard : icons.hideFromDashboard" :inline="false" />
+								</template>
+								{{ section.folder.dashboard === false ? t('webforms', 'Show on dashboard') : t('webforms', 'Hide from dashboard') }}
 							</NcActionButton>
 							<NcActionButton close-after-click @click="deleting = section.folder">
 								<template #icon>
@@ -443,6 +452,46 @@ function hasNewerDraft(form: OwnerForm): boolean {
 								</template>
 								{{ t('webforms', 'Move to folder') }}
 							</NcActionButton>
+							<template v-if="form.pin == null">
+								<NcActionButton close-after-click @click="pinForm(form, 'responses')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Pin to Dashboard') }}
+								</NcActionButton>
+								<NcActionButton close-after-click @click="pinForm(form, 'form')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Pin to Dashboard as quick entry') }}
+								</NcActionButton>
+							</template>
+							<template v-else>
+								<NcActionButton close-after-click @click="unpinForm(form)">
+									<template #icon>
+										<Icon :path="icons.unpin" :inline="false" />
+									</template>
+									{{ t('webforms', 'Unpin from Dashboard') }}
+								</NcActionButton>
+								<NcActionButton close-after-click @click="pinForm(form, form.pin.target === 'form' ? 'responses' : 'form')">
+									<template #icon>
+										<Icon :path="icons.pin" :inline="false" />
+									</template>
+									{{ form.pin.target === 'form' ? t('webforms', 'Pin opens the responses') : t('webforms', 'Pin opens the form') }}
+								</NcActionButton>
+								<NcActionButton v-if="canMovePin(form, -1)" close-after-click @click="movePin(form, -1)">
+									<template #icon>
+										<Icon :path="icons.arrowUp" :inline="false" />
+									</template>
+									{{ t('webforms', 'Move pin up') }}
+								</NcActionButton>
+								<NcActionButton v-if="canMovePin(form, 1)" close-after-click @click="movePin(form, 1)">
+									<template #icon>
+										<Icon :path="icons.arrowDown" :inline="false" />
+									</template>
+									{{ t('webforms', 'Move pin down') }}
+								</NcActionButton>
+							</template>
 							<NcActionLink v-if="canEdit(form)"
 								:href="formExportUrl(form.id, 'draft')"
 								:download="''"
@@ -641,6 +690,7 @@ function hasNewerDraft(form: OwnerForm): boolean {
 				:responses-view="preferences.responsesView"
 				:responses-summary="preferences.responsesSummary"
 				:role="selectedForm?.role ?? 'owner'"
+				:address="selectedForm?.slug || selectedForm?.publicToken || null"
 				:waitlist="{ enabled: selectedForm?.availability?.waitsWhenFull === true, count: selectedForm?.availability?.waitlisted ?? 0 }"
 				@preference="savePreference"
 				@seen="onResponsesSeen(selectedId)" />

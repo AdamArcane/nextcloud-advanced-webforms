@@ -103,6 +103,9 @@ import {
 	mdiWeb,
 	mdiWebhook,
 	mdiTrayArrowUp,
+	mdiPinOutline,
+	mdiPinOffOutline,
+	mdiEyeOutline,
 } from '@mdi/js'
 
 export const icons = {
@@ -114,6 +117,11 @@ export const icons = {
 	folder: mdiFolderOutline,
 	newFolder: mdiFolderPlusOutline,
 	moveToFolder: mdiFolderMoveOutline,
+	pin: mdiPinOutline,
+	unpin: mdiPinOffOutline,
+	showOnDashboard: mdiEyeOutline,
+	hideFromDashboard: mdiEyeOffOutline,
+	link: mdiLinkVariant,
 	unlink: mdiLinkVariantOff,
 	alert: mdiAlertCircle,
 	arrowDown: mdiArrowDown,

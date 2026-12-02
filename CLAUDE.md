@@ -176,6 +176,17 @@ shipped in 0.7.2. Tried on a throwaway `nextcloud:35-apache` container: the upgr
 accounts, and in a browser creating, moving (menu and drag), renaming, deleting and the phone layout. Not yet
 tried on the dev instance, or by hand with a shared form in the browser.
 
+Dashboard widgets (docs/SCHEMA.md section 26): Recent responses and Pinned forms as Dashboard item widgets
+(`lib/Dashboard/`, `DashboardService`, `PinService`, and `DashboardRows` for the decisions that need no server).
+Pins are rows in `advforms_form_pins` and each folder has a `dashboard` switch (both in `Version001400`). The forms
+list carries each form's `pin`, the sidebar menus pin, unpin, reorder and switch folders (`usePins`, `useFolders`).
+Reviewers can now see a form's link and custom address, read only (section 22.1): `FormService::describe` keeps
+`publicToken` and `slug` for them and the responses page has a Link button. Unit and component tests pass (PHP 855,
+vitest 907). NOT run against a real Dashboard: the widget classes use the OCP interfaces `IAPIWidgetV2`,
+`IReloadableWidget`, `IButtonWidget`, `IIconWidget` and `WidgetItems` as they are remembered, with no OCP stubs to check
+them against, so try them on 34 and 35 first. The migration has not run either. The modal for quick entry is left
+for later (section 26.5).
+
 ## Gotchas
 
 - Field ids and option values match `^[a-z][a-z0-9_]{2,31}$` and are immutable;

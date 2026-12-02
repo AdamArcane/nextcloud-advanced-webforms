@@ -35,6 +35,7 @@ import DeliveryRow from './DeliveryRow.vue'
 import ResponseCard from './ResponseCard.vue'
 import ResponseFilters from './ResponseFilters.vue'
 import { CAN_MANAGE_RESPONSES } from './permissions.ts'
+import FormLinkDialog from './FormLinkDialog.vue'
 import ResponsePage from './ResponsePage.vue'
 import ResponseSummary from './ResponseSummary.vue'
 import ResponsesTable from './ResponsesTable.vue'
@@ -51,6 +52,8 @@ const props = withDefaults(defineProps<{
 	responsesSummary?: boolean
 	/** The person's role on the form. A Reviewer cannot delete responses or see the delivery log. */
 	role?: 'owner' | 'editor' | 'reviewer'
+	/** The form's custom address or link token. A Reviewer gets a button for it (docs/SCHEMA.md section 22.1). */
+	address?: string | null
 	/** The form keeps a waiting list, and how many responses are on it now. */
 	waitlist?: { enabled: boolean, count: number }
 }>(), {
@@ -59,9 +62,11 @@ const props = withDefaults(defineProps<{
 	responsesView: 'table',
 	responsesSummary: true,
 	role: 'owner',
+	address: null,
 	waitlist: () => ({ enabled: false, count: 0 }),
 })
 
+const linkOpen = ref(false)
 const canManage = props.role !== 'reviewer'
 provide(CAN_MANAGE_RESPONSES, canManage)
 
@@ -591,6 +596,12 @@ onMounted(() => {
 				</span>
 			</template>
 			<template #end>
+				<NcButton v-if="role === 'reviewer' && address" variant="secondary" @click="linkOpen = true">
+					<template #icon>
+						<Icon :path="icons.link" />
+					</template>
+					{{ t('webforms', 'Link') }}
+				</NcButton>
 				<NcActions :name="t('webforms', 'Download')"
 					:aria-label="t('webforms', 'Download responses')"
 					:disabled="grandTotal === 0 || tooManySelected"
@@ -615,6 +626,7 @@ onMounted(() => {
 				</NcActions>
 			</template>
 		</FormBar>
+		<FormLinkDialog v-if="role === 'reviewer' && address" v-model:open="linkOpen" :address="address" />
 
 		<div v-if="entryId !== null" class="af-entries__body">
 			<ResponsePage :form-id="formId"
