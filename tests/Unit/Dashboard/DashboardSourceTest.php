@@ -105,6 +105,16 @@ final class DashboardSourceTest extends TestCase {
 		self::assertStringContainsString('#000', $black, 'img/app.svg is the black icon.');
 	}
 
+	public function testTheHeaderIconClassHasAStyleBecauseAScriptWidgetsIconIsAClassNotAnImage(): void {
+		$css = file_get_contents(__DIR__ . '/../../../src/dashboard.css');
+		self::assertIsString($css);
+		self::assertStringContainsString('.icon-webforms', $css);
+		self::assertStringContainsString('no-repeat', $css, 'The Dashboard sizes the icon, and a background repeats unless told not to.');
+		self::assertStringContainsString('--background-invert-if-dark', $css);
+		self::assertStringContainsString("'icon-webforms'", self::source('Dashboard/RecentResponsesWidget.php'));
+		self::assertStringContainsString("'icon-webforms'", self::source('Dashboard/PinnedFormsWidget.php'));
+	}
+
 	public function testTheWidgetsAreRegistered(): void {
 		$source = self::source('AppInfo/Application.php');
 		self::assertStringContainsString('registerDashboardWidget(RecentResponsesWidget::class)', $source);

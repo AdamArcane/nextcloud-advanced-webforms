@@ -1,0 +1,16 @@
+/**
+ * SPDX-FileCopyrightText: 2026 ArcaneX
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/*
+ * The icon in the header of the Forms widgets (docs/SCHEMA.md section 26). A widget that draws its own rows is not an
+ * API widget, so the Dashboard shows its header icon as an element with the widget's icon class instead of an image.
+ * The icon is black, like the images the Dashboard inverts, and the same filter turns it white in the dark theme.
+ */
+.icon-webforms {
+	background-image: url('../img/app.svg');
+	background-repeat: no-repeat;
+	background-position: center;
+	filter: var(--background-invert-if-dark);
+}

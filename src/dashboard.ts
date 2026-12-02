@@ -5,6 +5,7 @@
 
 import { createApp } from 'vue'
 import DashboardWidget from './components/dashboard/DashboardWidget.vue'
+import './dashboard.css'
 
 // The two Forms widgets on the Dashboard (docs/SCHEMA.md section 26). They are registered by id, and the Dashboard
 // hands each one an element to draw into.

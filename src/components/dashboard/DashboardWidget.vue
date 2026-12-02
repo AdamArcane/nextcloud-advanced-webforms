@@ -92,6 +92,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.af-dw {
+	/* The Dashboard gives a script widget no height of its own: keep the rows inside the panel and scroll the rest. */
+	max-height: 440px;
+	overflow-y: auto;
+}
+
 .af-dw__state {
 	display: flex;
 	justify-content: center;
@@ -111,6 +117,7 @@ onBeforeUnmount(() => {
 	min-width: 0;
 	padding: 8px 12px;
 	border-radius: var(--border-radius-large);
+	line-height: 1.4;
 	color: var(--color-main-text);
 	text-decoration: none;
 }
@@ -128,7 +135,7 @@ onBeforeUnmount(() => {
 }
 
 .af-dw__title {
-	font-weight: bold;
+	color: var(--color-main-text);
 }
 
 .af-dw__subtitle {
