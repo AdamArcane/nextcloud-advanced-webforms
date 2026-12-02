@@ -10,4 +10,5 @@ export default createAppConfig({
 	main: resolve(join('src', 'main.ts')),
 	public: resolve(join('src', 'public.ts')),
 	admin: resolve(join('src', 'admin.ts')),
+	dashboard: resolve(join('src', 'dashboard.ts')),
 })

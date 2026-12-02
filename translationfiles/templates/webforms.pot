@@ -200,7 +200,7 @@ msgid_plural "%n new since your last visit"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:97
+#: src/dashboard/rows.ts:72
 msgid "%n response"
 msgid_plural "%n responses"
 msgstr[0] ""
@@ -1086,7 +1086,7 @@ msgstr ""
 
 #: src/availability.ts:43
 #: src/components/OverviewView.vue:36
-#: lib/Dashboard/PinnedFormsWidget.php:100
+#: src/dashboard/rows.ts:75
 msgid "Closed"
 msgstr ""
 
@@ -1248,6 +1248,10 @@ msgstr ""
 
 #: src/App.vue:613
 msgid "Could not leave the form."
+msgstr ""
+
+#: src/components/dashboard/DashboardWidget.vue:80
+msgid "Could not load"
 msgstr ""
 
 #: src/components/entries/EntriesView.vue:826
@@ -1695,7 +1699,7 @@ msgstr ""
 
 #: src/availability.ts:46
 #: src/components/builder/BuilderView.vue:563
-#: lib/Dashboard/PinnedFormsWidget.php:99
+#: src/dashboard/rows.ts:74
 msgid "Draft"
 msgstr ""
 
@@ -2023,7 +2027,7 @@ msgid "Fill from the link"
 msgstr ""
 
 #: src/App.vue:460
-#: lib/Dashboard/PinnedFormsWidget.php:98
+#: src/dashboard/rows.ts:73
 msgid "Fill in"
 msgstr ""
 
@@ -2202,7 +2206,7 @@ msgstr ""
 
 #: src/availability.ts:51
 #: src/components/builder/FieldProperties.vue:200
-#: lib/Dashboard/PinnedFormsWidget.php:101
+#: src/dashboard/rows.ts:76
 msgid "Full"
 msgstr ""
 
@@ -3015,7 +3019,7 @@ msgstr ""
 
 #: src/components/entries/ResponseCard.vue:101
 #: src/components/entries/ResponsesTable.vue:143
-#: lib/Dashboard/RecentResponsesWidget.php:81
+#: src/dashboard/rows.ts:60
 msgid "New"
 msgstr ""
 
@@ -3119,8 +3123,8 @@ msgstr ""
 msgid "No responses match"
 msgstr ""
 
+#: src/components/dashboard/DashboardWidget.vue:38
 #: src/components/entries/EntriesView.vue:689
-#: lib/Dashboard/RecentResponsesWidget.php:95
 msgid "No responses yet"
 msgstr ""
 
@@ -3185,7 +3189,7 @@ msgstr ""
 msgid "Not likely"
 msgstr ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:103
+#: src/dashboard/rows.ts:78
 msgid "Not open yet"
 msgstr ""
 
@@ -3238,7 +3242,7 @@ msgstr ""
 msgid "Nothing needs you right now."
 msgstr ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:88
+#: src/components/dashboard/DashboardWidget.vue:38
 msgid "Nothing pinned yet"
 msgstr ""
 
@@ -3364,8 +3368,8 @@ msgstr ""
 msgid "Only you see this. It is never sent to the person who filled in the form."
 msgstr ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:75
-#: lib/Dashboard/RecentResponsesWidget.php:72
+#: lib/Dashboard/PinnedFormsWidget.php:64
+#: lib/Dashboard/RecentResponsesWidget.php:64
 msgid "Open Forms"
 msgstr ""
 
@@ -3409,8 +3413,8 @@ msgstr ""
 msgid "Opens"
 msgstr ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:104
-msgid "Opens %s"
+#: src/dashboard/rows.ts:79
+msgid "Opens {date}"
 msgstr ""
 
 #: src/components/builder/OptionsEditor.vue:36
@@ -3630,7 +3634,7 @@ msgstr ""
 msgid "Pin to Dashboard as quick entry"
 msgstr ""
 
-#: lib/Dashboard/PinnedFormsWidget.php:44
+#: lib/Dashboard/PinnedFormsWidget.php:37
 msgid "Pinned forms"
 msgstr ""
 
@@ -3804,7 +3808,7 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: lib/Dashboard/RecentResponsesWidget.php:41
+#: lib/Dashboard/RecentResponsesWidget.php:37
 msgid "Recent form responses"
 msgstr ""
 
@@ -4969,6 +4973,10 @@ msgstr ""
 
 #: src/components/render/messages.ts:54
 msgid "The last date is too soon after the first date."
+msgstr ""
+
+#: src/components/dashboard/DashboardWidget.vue:81
+msgid "The list will be tried again shortly."
 msgstr ""
 
 #: src/entries/deliveryText.ts:73

@@ -75,11 +75,33 @@ final class DashboardSourceTest extends TestCase {
 		self::assertStringNotContainsString('public_page', self::source('Dashboard/DashboardLinks.php'));
 	}
 
-	public function testQuickEntryOpensTheFillInViewInsideTheApp(): void {
-		$links = self::source('Dashboard/DashboardLinks.php');
-		self::assertStringContainsString("'/fill'", $links);
-		self::assertStringNotContainsString('/f/\' . rawurlencode', $links, 'The public link has no Nextcloud header.');
-		self::assertStringContainsString('$this->links->fill(', self::source('Dashboard/PinnedFormsWidget.php'));
+	public function testTheWidgetsDrawTheirOwnRowsBecauseTheDashboardsItemListOpensANewTab(): void {
+		// The Dashboard's own item list (WidgetItem) hardcodes target="_blank" on every row, so the rows are drawn
+		// by the app's own script and are plain links in the same tab.
+		foreach (['Dashboard/RecentResponsesWidget.php', 'Dashboard/PinnedFormsWidget.php'] as $path) {
+			$source = self::source($path);
+			self::assertStringContainsString("Util::addScript(Application::APP_ID, Application::APP_ID . '-dashboard')", $source);
+			self::assertStringNotContainsString('WidgetItem', $source);
+			self::assertStringNotContainsString('IAPIWidget', $source);
+		}
+	}
+
+	public function testTheDataRoutesOnlyReadAndAreThePersonsOwn(): void {
+		$source = self::source('Controller/DashboardController.php');
+		self::assertSame(substr_count($source, "\t#[FrontpageRoute("), substr_count($source, "\t#[NoAdminRequired]"));
+		self::assertSame(2, substr_count($source, "#[FrontpageRoute(verb: 'GET'"));
+		self::assertStringNotContainsString("verb: 'POST'", $source);
+		self::assertStringNotContainsString("verb: 'PUT'", $source);
+		self::assertStringNotContainsString("verb: 'DELETE'", $source);
+		self::assertStringNotContainsString('PublicPage', $source);
+	}
+
+	public function testTheHeaderIconIsTheBlackOneBecauseTheDashboardInvertsItInTheDarkTheme(): void {
+		self::assertStringContainsString("'app.svg'", self::source('Dashboard/DashboardLinks.php'));
+		self::assertStringNotContainsString("'app-dark.svg'", self::source('Dashboard/DashboardLinks.php'));
+		$black = file_get_contents(__DIR__ . '/../../../img/app.svg');
+		self::assertIsString($black);
+		self::assertStringContainsString('#000', $black, 'img/app.svg is the black icon.');
 	}
 
 	public function testTheWidgetsAreRegistered(): void {

@@ -2445,13 +2445,23 @@ what: every row is something the person already has access to in the app (sectio
   add, remove and arrange widgets on their own. So there is one widget per list, not one widget with tabs. The
   ids are `webforms_recent_responses` and `webforms_pinned_forms`. A third, `webforms_recent_edits`, is left for
   later (section 26.5).
-- **Item widgets.** Each is an item list widget: the Dashboard draws the rows itself from `title`, `subtitle`,
-  `link` and an icon, so the app ships no front end code for them. A row has one link. That is why what a click
-  does is decided per widget, and for pins per pin (section 26.2). The interface to use (`IAPIWidgetV2`, with
-  `IReloadableWidget` for a refresh about once a minute) is to be checked against 34 and 35 when this is built.
-- **Text** is made on the server in the person's language and time zone, with Nextcloud's own date formatter.
-- **Empty.** A widget with nothing to show says so in its empty message (no responses yet, nothing pinned),
-  and offers a button to the app.
+- **Their own rows.** Each widget draws its own rows with a script of the app (`src/dashboard.ts`, loaded by the
+  widget's `load()` and registered with `OCA.Dashboard.register`), not with the Dashboard's item list. Decided
+  2026-12-02 after a first version used the item list (`IAPIWidgetV2`): the Dashboard hardcodes `target="_blank"` on
+  every row of that list, so every click opened a new tab, and a widget cannot change that. The widgets are therefore
+  plain `IWidget`s, and a row is a plain link with no target, so it opens in the same tab. A row has one link, so what
+  a click does is decided per widget, and for pins per pin (section 26.2).
+- **Where the rows come from.** The widget reads two routes of the app, `GET /api/v1/dashboard/recent-responses`
+  (`limit`, `since`) and `GET /api/v1/dashboard/pinned-forms` (`limit`), as the signed-in person. They only read,
+  they answer with `{rows: [...]}`, and they say what a row is and where it leads, never an answer (section 26.1).
+  They are the app's own routes and may change, like the builder's.
+- **Text and links** are made in the browser (`src/dashboard/rows.ts`): the words in the person's language with the
+  app's own translations, the time as a relative time, and the links as the app's own address with a hash route
+  (`#/f/<id>/responses/<entryId>`, `#/f/<id>/responses`, `#/f/<id>/fill`, `#/f/<id>`). Rows are read again every
+  60 seconds while the Dashboard is open and visible, and a refresh that fails keeps the rows already shown.
+- **Icon.** The header icon is `img/app.svg`, the black one. The Dashboard draws a widget's `icon_url` as an image
+  and inverts it in Nextcloud's dark theme, so a white icon turns black there.
+- **Empty.** A widget with nothing to show says so (no responses yet, nothing pinned), and has a button to the app.
 - **No server switch.** The widgets show only what the app already shows, so they need no policy setting
   (section 16). Which widgets a person's dashboard has is Nextcloud's to decide, not the app's.
 
@@ -2473,7 +2483,7 @@ The latest responses on every form the person can open, newest first.
   `submitted_at` then `id`, newest first, with a hard limit (the Dashboard asks for 7, the most this ever returns is
   50). It uses the existing `(form_id, submitted_at)` index. The list of form ids is cut into groups of 1000 for
   the database, and the results are merged. The seen moments come in one join, not one query per form.
-- **Polling.** `since` is a response id. Ids only grow (section 23.2), so it returns only responses with a larger id
+- **Polling.** `since` (a parameter of the route in section 26.4) is a response id. Ids only grow (section 23.2), so it returns only responses with a larger id
   and never repeats one. The item's `sinceId` is that id.
 - **Opening a row** marks nothing as seen. Only opening the Responses view does (section 20.1).
 
@@ -2540,6 +2550,8 @@ open, is `404`.
 | `DELETE /forms/{id}/pin` | unpin it |
 | `PUT /pins/order` `{formIds: [...]}` | set the order, a list of the person's pinned forms |
 | `PUT /folders/{folderId}` `{name?, dashboard?}` | rename a folder and/or switch it on the dashboard (at least one) |
+| `GET /dashboard/recent-responses` `?limit&since` | the rows of Recent responses (section 26.1) |
+| `GET /dashboard/pinned-forms` `?limit` | the rows of Pinned forms (section 26.2) |
 
 Errors are `422` with `pin_target_invalid`, `pin_limit` (more than 20) or `pin_order_invalid` (the list is not
 exactly the person's current pins). Each form in `GET /forms` carries the
@@ -2581,8 +2593,8 @@ caller's `pin`, which is `null` or `{target, position}`, and `GET /folders` carr
   from the archive brings its pin back; a pin is gone with its form and with its account.
 - **Links.** Every row links to an address that opens (the response page, the responses list, the fill-in view or
   the builder), and none of them contains a token for a form the person may not fill in.
-- Nothing here has been run against a real Dashboard on 34 or 35 yet. The item interface and the refresh are the
-  parts to try first.
+- The widgets' script is covered by component tests (rows are plain links with no `target`, empty and failed states,
+  the refresh) and by source tests (no `WidgetItem` or `IAPIWidget`, the routes only read).
 
 ### 26.7 Filling a form in inside the app
 

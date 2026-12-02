@@ -9,26 +9,22 @@ declare(strict_types=1);
 
 namespace OCA\Webforms\Dashboard;
 
-use OCA\Webforms\Service\DashboardService;
-use OCP\Dashboard\IAPIWidgetV2;
+use OCA\Webforms\AppInfo\Application;
 use OCP\Dashboard\IButtonWidget;
 use OCP\Dashboard\IIconWidget;
-use OCP\Dashboard\IReloadableWidget;
+use OCP\Dashboard\IWidget;
 use OCP\Dashboard\Model\WidgetButton;
-use OCP\Dashboard\Model\WidgetItem;
-use OCP\Dashboard\Model\WidgetItems;
-use OCP\IDateTimeFormatter;
 use OCP\IL10N;
+use OCP\Util;
 
 /**
- * The latest responses on every form the person can open (docs/SCHEMA.md section 26.1). A row names the form and
- * the time and opens that response. It never carries an answer or who gave it.
+ * The latest responses on every form the person can open (docs/SCHEMA.md section 26.1). The widget draws its own
+ * rows (src/dashboard.ts), because the Dashboard's own item list opens every link in a new tab. A row names the
+ * form and the time and opens that response, and never carries an answer or who gave it.
  */
-class RecentResponsesWidget implements IAPIWidgetV2, IIconWidget, IButtonWidget, IReloadableWidget {
+class RecentResponsesWidget implements IWidget, IIconWidget, IButtonWidget {
 	public function __construct(
 		private readonly IL10N $l,
-		private readonly IDateTimeFormatter $time,
-		private readonly DashboardService $service,
 		private readonly DashboardLinks $links,
 	) {
 	}
@@ -58,11 +54,7 @@ class RecentResponsesWidget implements IAPIWidgetV2, IIconWidget, IButtonWidget,
 	}
 
 	public function load(): void {
-		// Nothing to load: the Dashboard draws the rows itself.
-	}
-
-	public function getReloadInterval(): int {
-		return 60;
+		Util::addScript(Application::APP_ID, Application::APP_ID . '-dashboard');
 	}
 
 	/**
@@ -70,28 +62,5 @@ class RecentResponsesWidget implements IAPIWidgetV2, IIconWidget, IButtonWidget,
 	 */
 	public function getWidgetButtons(string $userId): array {
 		return [new WidgetButton(WidgetButton::TYPE_MORE, $this->links->app(), $this->l->t('Open Forms'))];
-	}
-
-	public function getItemsV2(string $userId, ?string $since = null, int $limit = 7): WidgetItems {
-		$rows = $this->service->recentResponses($userId, $since !== null && ctype_digit($since) ? (int)$since : null, $limit);
-		$items = [];
-		foreach ($rows as $row) {
-			$parts = [];
-			if ($row['isNew']) {
-				$parts[] = $this->l->t('New');
-			}
-			if ($row['waiting']) {
-				$parts[] = $this->l->t('Waiting list');
-			}
-			$parts[] = $this->time->formatTimeSpan($row['submittedAt'], null, $this->l);
-			$items[] = new WidgetItem(
-				$row['title'],
-				implode(' · ', $parts),
-				$this->links->response($row['formId'], $row['entryId']),
-				$this->links->icon(),
-				(string)$row['entryId'],
-			);
-		}
-		return new WidgetItems($items, $this->l->t('No responses yet'));
 	}
 }
