@@ -5,6 +5,29 @@
 
 # Changelog
 
+## 0.9.0 - 2026-12-02
+
+- **Fill in a form without leaving Nextcloud.** A published form's menu in the sidebar now has **Fill in**. It
+  opens the form inside the app, with Nextcloud's own header around it, instead of sending you to the public
+  page. It is the same form as the link, so required questions, a link password, login only forms, uploads and
+  saved progress all work as they do there, and responses are recorded in the same way. It is made for forms you
+  fill in often yourself, such as a lead or time log. A **Responses** button is at the top, and **Edit form** for
+  people who may edit.
+- **Add a card to Deck for each response.** A new after-submit action creates a card on a Nextcloud Deck board
+  every time someone sends the form. Pick the board and the list, give the card a title from the answers, and
+  optionally set a due date from a date question and add labels. The card's description lists every answer and
+  ends with a link that opens the response in the app, or you can write your own description and place the link
+  where you like. Cards are created as you, so you need to be able to edit the board, and only the form's owner
+  can add or change this action. It runs after the response is saved, like email and webhooks, so a card can take
+  up to a minute to appear, and a failure shows in the delivery log without affecting the person who sent the
+  form.
+- **Dashboard widgets.** Two widgets for the Nextcloud Dashboard. **Recent responses** lists the latest responses on
+  the forms you can open, with a mark on the new ones. It shows the form's title and when the response arrived,
+  never the answers, so it is safe on a shared screen. **Pinned forms** keeps the forms you use most one click
+  away, and each pin either opens the form's responses or opens it for quick entry as described above. Each
+  folder has a **Hide from dashboard** switch to keep its forms out of Recent responses. This adds a small
+  database change (one new table and one new column), which runs by itself when you update.
+
 ## 0.7.2 - 2026-11-28
 
 - **Folders.** Sort your list of forms into folders. Make one with **New folder** at the bottom of the sidebar,
