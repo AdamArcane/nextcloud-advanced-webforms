@@ -69,6 +69,12 @@ final class DashboardSourceTest extends TestCase {
 		}
 	}
 
+	public function testTheFormLinkIsNotAskedOfTheRouterByName(): void {
+		// 'webforms.public_page.show' made the router answer the site's front page on a real server, so a click on
+		// "Fill in" only reloaded the Dashboard.
+		self::assertStringNotContainsString('public_page', self::source('Dashboard/DashboardLinks.php'));
+	}
+
 	public function testTheWidgetsAreRegistered(): void {
 		$source = self::source('AppInfo/Application.php');
 		self::assertStringContainsString('registerDashboardWidget(RecentResponsesWidget::class)', $source);

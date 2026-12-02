@@ -36,9 +36,13 @@ class DashboardLinks {
 		return $this->app() . '#/f/' . $formId;
 	}
 
-	/** The form itself, by its custom address or its link token. */
+	/**
+	 * The form itself, by its custom address or its link token: `<app>/f/<address>`, the same address the sharing
+	 * screen gives. It is built from the app's own address, because asking the router for the public page by name
+	 * answered the site's front page.
+	 */
 	public function form(string $address): string {
-		return $this->urls->linkToRouteAbsolute('webforms.public_page.show', ['token' => $address]);
+		return rtrim($this->app(), '/') . '/f/' . rawurlencode($address);
 	}
 
 	public function icon(): string {
