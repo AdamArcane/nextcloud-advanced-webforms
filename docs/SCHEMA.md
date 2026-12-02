@@ -2524,8 +2524,8 @@ Each folder has a **Show on dashboard** switch, **on by default**. It decides on
 
 - **`advforms_form_pins`** (new): `id`, `user_id`, `form_id`, `target` (`responses` or `form`), `position`
   (integer), `created_at`. Unique on `(user_id, form_id)`, indexed on `user_id` and on `form_id`.
-- **`advforms_folders.dashboard`** (new): boolean, not null, default true. Both changes go into the still
-  unreleased `Version001300`, so there is no extra migration (RELEASING.md, one migration per release).
+- **`advforms_folders.dashboard`** (new): boolean, not null, default true. Both changes go into one new migration,
+  `Version001400` (RELEASING.md, one migration per release). `Version001300` shipped in 0.7.2 and stays as it is.
 - **Cleanup.** Deleting a form removes its pins. Deleting an account removes the person's pins. **Losing access to
   a form leaves the pin**, which the widget skips and the limit does not count, until the form is shared with
   them again. That is the same rule as folders (section 24.1), and it is the only one that holds when a person

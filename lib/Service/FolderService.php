@@ -36,7 +36,7 @@ class FolderService {
 	}
 
 	/**
-	 * @return list<array{id: int, name: string}> by name
+	 * @return list<array{id: int, name: string, dashboard: bool}> by name
 	 */
 	public function list(string $userId): array {
 		$result = array_map(self::present(...), $this->folders->findByUser($userId));
@@ -45,7 +45,7 @@ class FolderService {
 	}
 
 	/**
-	 * @return array{id: int, name: string}
+	 * @return array{id: int, name: string, dashboard: bool}
 	 * @throws ValidationException
 	 */
 	public function create(string $userId, string $name): array {
@@ -61,17 +61,37 @@ class FolderService {
 	}
 
 	/**
-	 * @return array{id: int, name: string}
+	 * @return array{id: int, name: string, dashboard: bool}
 	 * @throws NotFoundException
 	 * @throws ValidationException
 	 */
 	public function rename(string $userId, int $folderId, string $name): array {
+		return $this->update($userId, $folderId, $name, null);
+	}
+
+	/**
+	 * Rename a folder and/or switch it on or off the Dashboard's Recent responses (docs/SCHEMA.md section 26.3).
+	 * At least one of the two has to be given.
+	 *
+	 * @return array{id: int, name: string, dashboard: bool}
+	 * @throws NotFoundException
+	 * @throws ValidationException
+	 */
+	public function update(string $userId, int $folderId, ?string $name, ?bool $dashboard): array {
+		if ($name === null && $dashboard === null) {
+			throw new ValidationException([['code' => 'folder_nothing_to_change', 'path' => '']]);
+		}
 		$folder = $this->folders->findOwned($userId, $folderId);
-		$others = array_values(array_filter(
-			$this->folders->findByUser($userId),
-			static fn (Folder $other): bool => $other->getId() !== $folder->getId(),
-		));
-		$folder->setName(FolderName::resolve($name, self::names($others)));
+		if ($name !== null) {
+			$others = array_values(array_filter(
+				$this->folders->findByUser($userId),
+				static fn (Folder $other): bool => $other->getId() !== $folder->getId(),
+			));
+			$folder->setName(FolderName::resolve($name, self::names($others)));
+		}
+		if ($dashboard !== null) {
+			$folder->setDashboard($dashboard ? 1 : 0);
+		}
 		return self::present($this->folders->update($folder));
 	}
 
@@ -104,10 +124,10 @@ class FolderService {
 	}
 
 	/**
-	 * @return array{id: int, name: string}
+	 * @return array{id: int, name: string, dashboard: bool}
 	 */
 	private static function present(Folder $folder): array {
-		return ['id' => $folder->getId(), 'name' => $folder->getName()];
+		return ['id' => $folder->getId(), 'name' => $folder->getName(), 'dashboard' => $folder->onDashboard()];
 	}
 
 	/**

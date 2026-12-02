@@ -23,6 +23,8 @@ use OCA\Webforms\Actions\Ports\SecretPort;
 use OCA\Webforms\Actions\Ports\ResponseFilesPort;
 use OCA\Webforms\Actions\Ports\DeckPort;
 use OCA\Webforms\Actions\Ports\TablesPort;
+use OCA\Webforms\Dashboard\PinnedFormsWidget;
+use OCA\Webforms\Dashboard\RecentResponsesWidget;
 use OCA\Webforms\Db\UploadMapper;
 use OCA\Webforms\Listener\RegisterEntitiesListener;
 use OCA\Webforms\Listener\GroupDeletedListener;
@@ -89,6 +91,10 @@ class Application extends App implements IBootstrap {
 			$c->get(IConfig::class)->getSystemValueString('secret'),
 			$c->get(ReplayStore::class),
 		));
+
+		// Dashboard widgets (docs/SCHEMA.md section 26).
+		$context->registerDashboardWidget(RecentResponsesWidget::class);
+		$context->registerDashboardWidget(PinnedFormsWidget::class);
 
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerEventListener(GroupDeletedEvent::class, GroupDeletedListener::class);

@@ -64,6 +64,35 @@ class EntryMapper extends QBMapper {
 	}
 
 	/**
+	 * The latest responses across several forms, newest first (docs/SCHEMA.md section 26.1). `$sinceId` keeps
+	 * only responses with a larger id, so a poll never repeats one. The forms are read in groups for the
+	 * database and the groups merged, each group giving at most `$limit` rows.
+	 *
+	 * @param list<int> $formIds
+	 * @return list<Entry>
+	 * @throws Exception
+	 */
+	public function findRecent(array $formIds, ?int $sinceId, int $limit): array {
+		$entries = [];
+		foreach (array_chunk($formIds, 500) as $chunk) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('*')->from($this->getTableName())
+				->where($qb->expr()->in('form_id', $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)))
+				->orderBy('submitted_at', 'DESC')
+				->addOrderBy('id', 'DESC')
+				->setMaxResults($limit);
+			if ($sinceId !== null) {
+				$qb->andWhere($qb->expr()->gt('id', $qb->createNamedParameter($sinceId, IQueryBuilder::PARAM_INT)));
+			}
+			foreach ($this->findEntities($qb) as $entry) {
+				$entries[] = $entry;
+			}
+		}
+		usort($entries, static fn (Entry $a, Entry $b): int => $b->getSubmittedAt() <=> $a->getSubmittedAt() ?: $b->getId() <=> $a->getId());
+		return array_slice($entries, 0, $limit);
+	}
+
+	/**
 	 * Responses of a form inside a submitted range and from a kind of respondent, in the filter's order.
 	 * Free text and answer conditions are not decided here (see EntryFilter::needsScan).
 	 *

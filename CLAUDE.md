@@ -171,8 +171,8 @@ archived board failed as `deck_archived` and was not retried. Not tried on 34, o
 hand, or with a board shared with an editor or group (the rights check through shares and teams).
 
 Folders (docs/SCHEMA.md section 24): each person's own, one level, in the sidebar (`FolderService`,
-`src/folders.ts`, `src/useFolders.ts`). They never change access. The tables are in `Version001300`, still
-unreleased. Tried on a throwaway `nextcloud:35-apache` container: the upgrade migration, the API with two
+`src/folders.ts`, `src/useFolders.ts`). They never change access. The tables are in `Version001300`, which
+shipped in 0.7.2. Tried on a throwaway `nextcloud:35-apache` container: the upgrade migration, the API with two
 accounts, and in a browser creating, moving (menu and drag), renaming, deleting and the phone layout. Not yet
 tried on the dev instance, or by hand with a shared form in the browser.
 

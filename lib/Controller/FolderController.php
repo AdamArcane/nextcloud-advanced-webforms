@@ -51,8 +51,8 @@ class FolderController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'PUT', url: '/api/v1/folders/{folderId}', requirements: ['folderId' => '\d+'])]
-	public function rename(int $folderId, string $name = ''): JSONResponse {
-		return $this->guard(fn (): JSONResponse => new JSONResponse($this->service->rename($this->userId(), $folderId, $name)));
+	public function rename(int $folderId, ?string $name = null, ?bool $dashboard = null): JSONResponse {
+		return $this->guard(fn (): JSONResponse => new JSONResponse($this->service->update($this->userId(), $folderId, $name, $dashboard)));
 	}
 
 	#[NoAdminRequired]

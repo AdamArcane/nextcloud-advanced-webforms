@@ -158,8 +158,8 @@ does is stored in this app. Specified in SCHEMA.md section 26, so that is the so
   page. Covers every form the person can read, through `FormAccess`, with a hard row limit and an index on
   (form, created). It shows no answer content, because dashboards are often seen on shared screens.
 - **Folder filter.** Each folder has a "Show on dashboard" switch, on by default (opt out), a boolean column in the
-  still unreleased `Version001300`. Forms in no folder are always included. A shared form follows the folder the
-  person filed it in, or counts as unfiled. Folders stay a personal view and never change access.
+  new `Version001400` (`Version001300` shipped in 0.7.2). Forms in no folder are always included. A shared form
+  follows the folder the person filed it in, or counts as unfiled. Folders stay a personal view and never change access.
 - **Pinned forms (first).** A table of user, form, position and target, with the target chosen per pin:
   `responses` (default) or `form` for quick entry. A draft or closed form has no link to fill in, so its row falls
   back to responses or shows muted. Pins go with a deleted form or account. Losing access leaves the pin, hidden

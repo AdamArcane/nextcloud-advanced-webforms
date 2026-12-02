@@ -34,6 +34,7 @@ use OCA\Webforms\Forms\EntryFilter;
 use OCA\Webforms\Forms\EntrySummary;
 use OCA\Webforms\Db\FormMapper;
 use OCA\Webforms\Db\FolderFormMapper;
+use OCA\Webforms\Db\PinMapper;
 use OCA\Webforms\Db\FormSeenMapper;
 use OCA\Webforms\Db\FormShare;
 use OCA\Webforms\Db\FormShareMapper;
@@ -119,6 +120,7 @@ class FormService {
 		private readonly TemplateSettings $templateSettings,
 		private readonly FolderFormMapper $folderForms,
 		private readonly DeckPort $deck,
+		private readonly PinMapper $pins,
 	) {
 	}
 
@@ -151,6 +153,10 @@ class FormService {
 		$new = $ids === [] ? [] : $this->entries->countNewForUser($userId, $ids);
 		$seen = $this->seen->forForms($userId, $ids);
 		$folders = $this->folderForms->forForms($userId, $ids);
+		$pins = [];
+		foreach ($this->pins->findByUser($userId) as $pin) {
+			$pins[$pin->getFormId()] = ['target' => $pin->getTarget(), 'position' => $pin->getPosition()];
+		}
 		$names = [];
 		$result = [];
 		foreach ($access as ['form' => $form, 'role' => $role, 'direct' => $direct]) {
@@ -162,6 +168,8 @@ class FormService {
 			}
 			// The person's own folder for it (docs/SCHEMA.md section 24).
 			$data['folderId'] = $folders[$form->getId()] ?? null;
+			// Their own pin on the Dashboard, or null (docs/SCHEMA.md section 26).
+			$data['pin'] = $pins[$form->getId()] ?? null;
 			$result[] = $data;
 		}
 		return $result;
@@ -864,6 +872,7 @@ class FormService {
 		$this->shares->deleteByForm($form->getId());
 		$this->seen->deleteByForm($form->getId());
 		$this->folderForms->deleteByForm($form->getId());
+		$this->pins->deleteByForm($form->getId());
 		$this->forms->delete($form);
 	}
 
@@ -1435,8 +1444,9 @@ class FormService {
 			'responsesSeenAt' => $seenAt,
 		];
 		if (!$role->atLeast(Role::EDITOR)) {
-			// How the form is shared and reached is for those who may edit it.
-			unset($data['publicToken'], $data['slug'], $data['hasPassword'], $data['embed'], $data['embedOrigins']);
+			// How the form is shared is for those who may edit it. Where it is (its link and custom address) is
+			// public by design, so every role sees it, read only (docs/SCHEMA.md section 22.1).
+			unset($data['hasPassword'], $data['embed'], $data['embedOrigins']);
 		}
 		return $data;
 	}
