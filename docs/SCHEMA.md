@@ -998,6 +998,7 @@ unless it has `on` set to `waitlisted`.
   URL-encoded. First matching `message` or `redirect` wins (they share one slot).
 - `tables`: adds a row to a Nextcloud Tables table (section 15).
 - `files`: adds a line to a CSV file in the owner's Files (section 19).
+- `deck`: adds a card to a Nextcloud Deck board (section 25).
 
 ### 7.3 Webhook payload
 
@@ -2154,13 +2155,13 @@ same. Nobody is told by mail that a form was shared with them in this version (s
 
 ### 22.5 Where an editor stops: the owner's Files and Tables
 
-Uploads, a picture taken from Files, the Files action and the Tables action all reach into the owner's
-Files or the owner's Tables. If an editor could point one of them at a place only the owner may use, they
+Uploads, a picture taken from Files, the Files action, the Tables action and the Deck action all reach into
+the owner's Files, Tables or Deck boards. If an editor could point one of them at a place only the owner may use, they
 would be using the owner's access. So those are owner only.
 
 The **destination set** of a definition is: every file field whose `storage` is `files` (the default) with
   its `folder` and who may upload, every image block whose source is in Files, and every action of type
-`files` or `tables` as a whole, so an editor cannot change even its condition. It leaves out fields stored
+`files`, `tables` or `deck` as a whole, so an editor cannot change even its condition. It leaves out fields stored
 in the app (`storage: app`), pictures from a web address, and the other action types.
 
 - **An editor's save that changes the destination set** (a destination added, changed or removed) is
@@ -2169,7 +2170,7 @@ in the app (`storage: app`), pictures from a web address, and the other action t
   not part of it, although a file field with no folder uses one named after the title: that folder is
   always under the owner's `Webforms` folder.
 - **The builder** shows those controls as read only for an editor, with a line saying the owner sets them.
-  The Files and Tables actions are not offered to add. A file field an editor adds is kept in the app, and
+  The Files, Tables and Deck actions are not offered to add. A file field an editor adds is kept in the app, and
   a field that is kept in the owner's Files cannot be deleted by an editor. An editor who needs a new
   one asks the owner. If a save is refused anyway, the builder says why.
 - **Publishing** still checks every destination for the owner (section 19 and `FormService`), as now.
@@ -2372,3 +2373,56 @@ A bad name is `422` with the code `folder_name_invalid`, `folder_name_taken` or,
 
 Folders shared with other people, folders inside folders, and folders in the read-only API (section 23),
 in exports and in backups.
+
+## 25. Deck action (DECISION)
+
+Decided 2026-12-02. An action of type `deck` adds a card to a Nextcloud Deck board for each matching response, so
+a form can feed a pipeline kept in Deck (leads, requests, applications). It is modelled on the Tables action
+(section 15): a copy made after the response is stored, never the place responses live.
+
+```json
+{ "id": "act_lead", "type": "deck", "boardId": 13, "stackId": 58,
+  "title": "{company}", "description": "{all_fields}", "due": "f_followup", "labels": [4, 7] }
+```
+
+- `boardId` and `stackId` are Deck's own ids (positive integers). The list must belong to the board
+  (`deck_bad_stack`).
+- `title` is one line of text with `{field_id}` placeholders, as an email subject is: newlines become spaces. It
+  is cut to 255 characters. When it comes out empty the card is titled `Response <entry id>`, so a response is
+  never lost for want of a title.
+- `description` (optional) is plain text with `{field_id}` placeholders and `{all_fields}`, written as in an email
+  body (section 7.2). When left out it is `{all_fields}`. It is cut to 10 000 characters. Deck shows a
+  description as Markdown, so an answer a person typed may show as formatting, but never as raw HTML.
+- `due` (optional) is the id of a `date` or `datetime` field. The card gets that day as its due date. An empty
+  answer gives no due date.
+- `labels` (optional) is up to 10 label ids of the board. A label deleted from the board after publishing is
+  left off the card, not a failure.
+- Not included: assignees, comments, attachments, the response's status and its private note (section 20.3
+  holds for every action). Uploaded files appear in the description by file name only.
+- It runs like email and webhook (section 7.4): queued after the response is stored, retried with backoff,
+  shown in the delivery log, and never able to fail a submission. A card is created once per delivery attempt
+  that succeeds, and a delivery is not retried after it succeeded.
+- **Permissions.** The card is created as the form owner, through Deck's own services, so Deck decides what is
+  allowed. At publish the owner must be able to edit the board, the board must not be archived, the list must
+  belong to it and each label must exist (`deck_unavailable`, `deck_not_allowed`, `deck_board_missing`,
+  `deck_bad_stack`, `deck_label_missing`). The same is checked again on every run. If the owner loses access
+  later the delivery fails as `deck_forbidden` and is not retried.
+- **Failures.** Deck being off is `deck_unavailable` and is retried, as is an unexpected error (`deck_error`).
+  A board or list that is gone (`deck_not_found`), an archived board (`deck_archived`), no permission
+  (`deck_forbidden`) and Deck refusing the values (`deck_rejected`) are not retried.
+- **A copy.** Deleting a response, or the form, does not delete the card, and editing the card changes nothing in
+  the response. Cards made by an action are not listed on the response, by decision: the delivery log shows
+  that one was made.
+- **Owner only.** Like Files and Tables, it reaches into the owner's access, so an editor cannot add, change or
+  remove one (section 22.5), and it is part of the destination set. A transfer to a new owner checks it for them
+  (section 22.7). Administrators can switch the type off with the other action types (section 16).
+- **Risk.** Deck has no public PHP interface for other apps to write cards. The app calls Deck's internal
+  services behind `DeckPort`, so a change in Deck fails visibly in the delivery log and nothing else. Those
+  services act for the signed-in account and there is none in a background job, so the adapter tells them to act
+  as the owner for the length of one call and then clears it.
+- Endpoints for the builder, read as the signed-in user (so only boards Deck lets them edit): `GET
+  /api/v1/deck/boards` gives `{available, boards: [{id, title, color}]}` (archived boards left out), and `GET
+  /api/v1/deck/boards/{id}` gives `{stacks: [{id, title}], labels: [{id, title, color}]}`.
+
+Left out on purpose: updating or moving an existing card from a later response, one card per answer of a
+repeating field, assigning people, and creating the board from a form (Deck boards are better started in Deck).

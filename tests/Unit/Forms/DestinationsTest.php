@@ -30,6 +30,7 @@ final class DestinationsTest extends TestCase {
 				['id' => 'a_mail', 'type' => 'email', 'to' => 'x@example.com'],
 				['id' => 'a_csv', 'type' => 'files', 'path' => 'Hiring/answers.csv'],
 				['id' => 'a_tab', 'type' => 'tables', 'tableId' => 5],
+				['id' => 'a_deck', 'type' => 'deck', 'boardId' => 13, 'stackId' => 58, 'title' => 'x'],
 			],
 		];
 	}
@@ -38,7 +39,7 @@ final class DestinationsTest extends TestCase {
 		$definition = self::definition();
 		$definition['fields']['logo']['src'] = 'Pictures/logo.png';
 		$set = Destinations::of($definition);
-		self::assertSame(['actions.a_csv', 'actions.a_tab', 'fields.cv', 'fields.logo'], $this->sorted(array_keys($set)));
+		self::assertSame(['actions.a_csv', 'actions.a_deck', 'actions.a_tab', 'fields.cv', 'fields.logo'], $this->sorted(array_keys($set)));
 	}
 
 	public function testAFileFieldKeptInTheAppIsNotADestination(): void {

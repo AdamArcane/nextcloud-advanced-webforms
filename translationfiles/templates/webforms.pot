@@ -27,7 +27,7 @@ msgid_plural "{count} answers to {question} were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/components/builder/ActionCard.vue:91
+#: src/components/builder/ActionCard.vue:99
 msgid "{count} column filled"
 msgid_plural "{count} columns filled"
 msgstr[0] ""
@@ -292,12 +292,16 @@ msgstr ""
 msgid "A group of conditions is empty or nested too deeply."
 msgstr ""
 
-#: src/builder/errors.ts:118
+#: src/builder/errors.ts:136
 msgid "A hidden value is never shown, so a rule cannot show, hide or require it."
 msgstr ""
 
 #: src/components/builder/LogicPanel.vue:80
 msgid "A hidden value is never shown, so rules cannot act on it. Other fields can use it in their rules."
+msgstr ""
+
+#: src/builder/errors.ts:128
+msgid "A label no longer exists on the board. Remove it."
 msgstr ""
 
 #: src/builder/fieldTypeNames.ts:76
@@ -356,7 +360,7 @@ msgstr ""
 msgid "A response to %s was moved off the waiting list"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:465
+#: src/components/builder/ActionCard.vue:482
 msgid "A secret is set"
 msgstr ""
 
@@ -419,7 +423,7 @@ msgstr ""
 msgid "Account to transfer the form to"
 msgstr ""
 
-#: src/entries/deliveryText.ts:25
+#: src/entries/deliveryText.ts:26
 msgid "Action"
 msgstr ""
 
@@ -429,6 +433,10 @@ msgstr ""
 
 #: src/components/builder/FormProperties.vue:142
 msgid "Add ?field_id=value to the form link to fill a field when it opens, for example to track where people came from. Each field shows its parameter."
+msgstr ""
+
+#: src/builder/labels.ts:50
+msgid "Add a card to Deck"
 msgstr ""
 
 #: src/components/builder/FieldProperties.vue:817
@@ -456,7 +464,8 @@ msgstr ""
 msgid "Add a status"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:423
+#: src/components/builder/ActionCard.vue:433
+#: src/components/builder/DeckActionBody.vue:167
 msgid "Add all answers"
 msgstr ""
 
@@ -531,7 +540,7 @@ msgid "Add your own fields from scratch."
 msgstr ""
 
 #: src/builder/fieldTypeNames.ts:33
-#: src/components/builder/ActionCard.vue:329
+#: src/components/builder/ActionCard.vue:339
 msgid "Address"
 msgstr ""
 
@@ -543,7 +552,7 @@ msgstr ""
 msgid "Adds a last step that lists what was entered, with a button to change each page, and the Send button moves there. A long summary scrolls inside its own box."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:425
+#: src/components/builder/ActionCard.vue:435
 msgid "Adds an answer to the end of the body. \"All answers\" adds {placeholder}, which becomes a list of every question the person answered, with its label."
 msgstr ""
 
@@ -657,7 +666,7 @@ msgstr ""
 msgid "An answer does not fit its column. Choose a different answer or column."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:311
+#: src/components/builder/ActionCard.vue:321
 msgid "An earlier message or redirect always applies, so this one is never shown. Give the earlier one a condition, or move this one up."
 msgstr ""
 
@@ -841,7 +850,11 @@ msgstr ""
 msgid "Blue"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:415
+#: src/components/builder/DeckActionBody.vue:121
+msgid "Board"
+msgstr ""
+
+#: src/components/builder/ActionCard.vue:425
 msgid "Body"
 msgstr ""
 
@@ -865,7 +878,7 @@ msgstr ""
 msgid "Buttons and highlights"
 msgstr ""
 
-#: src/builder/labels.ts:50
+#: src/builder/labels.ts:51
 msgid "Call a webhook"
 msgstr ""
 
@@ -887,9 +900,21 @@ msgstr ""
 msgid "Canvas width"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:158
+msgid "Card description (optional)"
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:152
+msgid "Card title"
+msgstr ""
+
 #: src/components/SettingsDialog.vue:119
 #: src/components/entries/EntriesView.vue:750
 msgid "Cards"
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:148
+msgid "Cards are added as you, at the end of the list, so you need to be allowed to edit the board. Each response becomes one card."
 msgstr ""
 
 #: src/components/builder/FieldProperties.vue:159
@@ -1025,7 +1050,7 @@ msgstr ""
 msgid "Choose which answer goes in at least one column."
 msgstr ""
 
-#: src/builder/errors.ts:124
+#: src/builder/errors.ts:142
 msgid "Choose which kinds of files this field accepts."
 msgstr ""
 
@@ -1102,7 +1127,7 @@ msgstr ""
 msgid "Comparison"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:292
+#: src/components/builder/ActionCard.vue:302
 #: src/components/builder/FieldCard.vue:87
 msgid "Conditional"
 msgstr ""
@@ -1146,7 +1171,7 @@ msgstr ""
 msgid "Copy of {title}"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:455
+#: src/components/builder/ActionCard.vue:472
 msgid "Copy this secret now. It will not be shown again."
 msgstr ""
 
@@ -1168,7 +1193,7 @@ msgstr ""
 msgid "Could not change who the form is shared with. Please try again."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:462
+#: src/components/builder/ActionCard.vue:479
 msgid "Could not create a secret. Try again."
 msgstr ""
 
@@ -1221,6 +1246,10 @@ msgstr ""
 msgid "Could not load or update the deliveries."
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:135
+msgid "Could not load that board. Try again later."
+msgstr ""
+
 #: src/components/entries/EntriesView.vue:854
 msgid "Could not load the deliveries."
 msgstr ""
@@ -1253,6 +1282,10 @@ msgstr ""
 
 #: src/components/builder/CollaboratorsPanel.vue:205
 msgid "Could not load who the form is shared with."
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:113
+msgid "Could not load your Deck boards. Try again later."
 msgstr ""
 
 #: src/App.vue:545
@@ -1336,6 +1369,10 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
+#: src/builder/labels.ts:62
+msgid "Create a card on a Nextcloud Deck board for each response."
+msgstr ""
+
 #: src/AdminApp.vue:109
 msgid "Create a site in the provider's dashboard to get the keys:"
 msgstr ""
@@ -1413,6 +1450,18 @@ msgstr ""
 msgid "Days to keep a response"
 msgstr ""
 
+#: src/entries/deliveryText.ts:25
+msgid "Deck"
+msgstr ""
+
+#: src/entries/deliveryText.ts:57
+msgid "Deck could not add the card. It will be tried again."
+msgstr ""
+
+#: src/entries/deliveryText.ts:56
+msgid "Deck did not accept the card."
+msgstr ""
+
 #: src/components/builder/DefaultValueEditor.vue:114
 msgid "Default colour"
 msgstr ""
@@ -1445,7 +1494,7 @@ msgstr ""
 msgid "Delete {n} responses?"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:510
+#: src/components/builder/ActionCard.vue:527
 msgid "Delete action"
 msgstr ""
 
@@ -1657,6 +1706,10 @@ msgstr ""
 msgid "Dropdown"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:173
+msgid "Due date (optional)"
+msgstr ""
+
 #: src/App.vue:468
 msgid "Duplicate"
 msgstr ""
@@ -1679,7 +1732,7 @@ msgstr ""
 msgid "Each form becomes a new draft. Nothing in the Forms app is changed, and nothing here is overwritten."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:452
+#: src/components/builder/ActionCard.vue:469
 msgid "Each request is signed so the receiver can check it came from this form. The signature is in the X-Webforms-Signature header."
 msgstr ""
 
@@ -1735,7 +1788,7 @@ msgstr ""
 msgid "Email settings saved"
 msgstr ""
 
-#: src/builder/labels.ts:58
+#: src/builder/labels.ts:59
 msgid "Email you, or the respondent, a copy of the answers."
 msgstr ""
 
@@ -2010,7 +2063,7 @@ msgstr ""
 msgid "Form closed"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:255
+#: src/components/builder/ActionCard.vue:265
 msgid "Form field · the answer given"
 msgstr ""
 
@@ -2146,11 +2199,11 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:467
+#: src/components/builder/ActionCard.vue:484
 msgid "Generate a new secret"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:467
+#: src/components/builder/ActionCard.vue:484
 msgid "Generate a secret"
 msgstr ""
 
@@ -2289,7 +2342,7 @@ msgstr ""
 msgid "I agree that my details may be used to organize this event."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:458
+#: src/components/builder/ActionCard.vue:475
 msgid "I have copied it"
 msgstr ""
 
@@ -2433,7 +2486,7 @@ msgstr ""
 msgid "It may have been deleted."
 msgstr ""
 
-#: src/builder/labels.ts:60
+#: src/builder/labels.ts:61
 msgid "Keep a spreadsheet of every response in your Files."
 msgstr ""
 
@@ -2506,6 +2559,10 @@ msgstr ""
 
 #: src/components/builder/FormProperties.vue:114
 msgid "Labels"
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:181
+msgid "Labels (optional)"
 msgstr ""
 
 #: src/components/admin/StatusAdmin.vue:151
@@ -2583,6 +2640,10 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:159
+msgid "Left empty, the card lists every answer."
+msgstr ""
+
 #: src/importReport.ts:31
 msgid "Left out because a form holds at most 100 fields: {question}."
 msgstr ""
@@ -2624,12 +2685,17 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:140
+msgid "List"
+msgstr ""
+
 #: src/components/builder/TablesActionBody.vue:212
 msgid "Loading columns…"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:122
+#: src/components/builder/DeckActionBody.vue:141
 #: src/components/builder/TablesActionBody.vue:165
-#: src/components/entries/EntriesView.vue:809
 msgid "Loading…"
 msgstr ""
 
@@ -2694,11 +2760,11 @@ msgstr ""
 msgid "Maximum number of responses"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:164
+#: src/components/builder/ActionCard.vue:174
 msgid "Me (the form owner)"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:320
+#: src/components/builder/ActionCard.vue:330
 #: src/templates/catalog.ts:26
 msgid "Message"
 msgstr ""
@@ -2760,11 +2826,11 @@ msgstr ""
 msgid "Most responses a form accepts"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:501
+#: src/components/builder/ActionCard.vue:518
 msgid "Move action down"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:496
+#: src/components/builder/ActionCard.vue:513
 msgid "Move action up"
 msgstr ""
 
@@ -2837,11 +2903,11 @@ msgstr ""
 msgid "Must be ticked"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:330
+#: src/components/builder/ActionCard.vue:340
 msgid "Must start with https://. Answers can be added after the address, for example ?name=…"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:446
+#: src/components/builder/ActionCard.vue:463
 msgid "Must start with https://. Nextcloud blocks addresses on private networks unless an administrator allows them."
 msgstr ""
 
@@ -2889,7 +2955,7 @@ msgstr ""
 msgid "Needs attention"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:293
+#: src/components/builder/ActionCard.vue:303
 msgid "Never used"
 msgstr ""
 
@@ -2961,6 +3027,10 @@ msgstr ""
 msgid "No deliveries match this filter."
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:174
+msgid "No due date"
+msgstr ""
+
 #: src/components/admin/PolicyAdmin.vue:186
 msgid "No existing responses are older than this."
 msgstr ""
@@ -2976,6 +3046,10 @@ msgstr ""
 
 #: src/components/MoveToFolderDialog.vue:32
 msgid "No folder"
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:182
+msgid "No labels"
 msgstr ""
 
 #: src/components/builder/FormProperties.vue:377
@@ -3146,7 +3220,7 @@ msgstr ""
 msgid "One of the limits is not valid."
 msgstr ""
 
-#: src/builder/errors.ts:120
+#: src/builder/errors.ts:138
 msgid "One of the upload settings is not valid."
 msgstr ""
 
@@ -3186,8 +3260,8 @@ msgstr ""
 msgid "Only the name. The sender address stays the one set in Nextcloud's email server settings."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:300
-msgid "Only the owner of this form can change this action, because it uses the owner's Files or Tables."
+#: src/components/builder/ActionCard.vue:310
+msgid "Only the owner of this form can change this action, because it uses the owner's Files, Tables or Deck."
 msgstr ""
 
 #: src/components/builder/BuilderView.vue:637
@@ -3206,7 +3280,7 @@ msgstr ""
 msgid "Only the waiting list"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:482
+#: src/components/builder/ActionCard.vue:499
 msgid "Only when the answers match"
 msgstr ""
 
@@ -3390,6 +3464,14 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:122
+msgid "Pick a board"
+msgstr ""
+
+#: src/components/builder/ActionCard.vue:89
+msgid "Pick a board and a list"
+msgstr ""
+
 #: src/builder/fieldTypeNames.ts:66
 msgid "Pick a colour"
 msgstr ""
@@ -3398,7 +3480,7 @@ msgstr ""
 msgid "Pick a day"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:89
+#: src/components/builder/ActionCard.vue:97
 #: src/components/builder/TablesActionBody.vue:165
 msgid "Pick a table"
 msgstr ""
@@ -3407,7 +3489,7 @@ msgstr ""
 msgid "Pick a time"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:339
+#: src/components/builder/ActionCard.vue:349
 msgid "Pick an email field or type an address"
 msgstr ""
 
@@ -3431,11 +3513,19 @@ msgstr ""
 msgid "Pick one, all options visible"
 msgstr ""
 
+#: src/builder/errors.ts:112
+msgid "Pick the Deck board and list that should get the cards."
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:141
+msgid "Pick the list new cards go in"
+msgstr ""
+
 #: src/builder/errors.ts:90
 msgid "Pick the Tables table that should get the rows."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:370
+#: src/components/builder/ActionCard.vue:380
 msgid "Pick who receives it, or type an address and press Enter."
 msgstr ""
 
@@ -3501,7 +3591,7 @@ msgstr ""
 msgid "Programs, scripts and web pages are never accepted."
 msgstr ""
 
-#: src/builder/errors.ts:126
+#: src/builder/errors.ts:144
 msgid "Programs, scripts and web pages can never be uploaded."
 msgstr ""
 
@@ -3668,7 +3758,7 @@ msgstr ""
 msgid "Remove password"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:409
+#: src/components/builder/ActionCard.vue:419
 msgid "Remove sender name"
 msgstr ""
 
@@ -3689,7 +3779,7 @@ msgstr ""
 msgid "Renaming a status renames it on every response that has it. Deleting one takes it off those responses."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:375
+#: src/components/builder/ActionCard.vue:385
 msgid "Reply to (optional)"
 msgstr ""
 
@@ -3850,7 +3940,7 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: src/builder/labels.ts:59
+#: src/builder/labels.ts:60
 msgid "Save each response as a row in a Nextcloud Tables table."
 msgstr ""
 
@@ -3990,15 +4080,15 @@ msgstr ""
 msgid "Send RSVP"
 msgstr ""
 
-#: src/builder/labels.ts:61
+#: src/builder/labels.ts:63
 msgid "Send the answers to another system, such as n8n or Zapier."
 msgstr ""
 
-#: src/builder/labels.ts:57
+#: src/builder/labels.ts:58
 msgid "Send the respondent to another page after they send the form."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:338
+#: src/components/builder/ActionCard.vue:348
 msgid "Send to"
 msgstr ""
 
@@ -4010,7 +4100,7 @@ msgstr ""
 msgid "Sender name"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:402
+#: src/components/builder/ActionCard.vue:412
 msgid "Sender name (optional)"
 msgstr ""
 
@@ -4024,15 +4114,15 @@ msgstr ""
 msgid "Sent by"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:361
+#: src/components/builder/ActionCard.vue:371
 msgid "Sent to the address the respondent typed. To limit abuse, at most 30 such emails are sent per hour for this form."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:364
+#: src/components/builder/ActionCard.vue:374
 msgid "Sent to the email address on your Nextcloud account. If you change it, forms follow automatically."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:367
+#: src/components/builder/ActionCard.vue:377
 msgid "Sent to the Nextcloud account the respondent is signed in with. Use it on forms that require login; otherwise anonymous responses are skipped."
 msgstr ""
 
@@ -4044,11 +4134,11 @@ msgstr ""
 msgid "Sent with webhooks and used in exports. It follows the label until you change it yourself. Rules, actions and layout follow if you change it."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:223
+#: src/components/builder/ActionCard.vue:233
 msgid "Server default"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:220
+#: src/components/builder/ActionCard.vue:230
 msgid "Server sender address"
 msgstr ""
 
@@ -4202,7 +4292,7 @@ msgstr ""
 msgid "Shown to everyone who can create forms. A template is a copy of one of your own forms as it is now: later changes to the form do not change it. Webhook secrets are never copied."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:291
+#: src/components/builder/ActionCard.vue:301
 msgid "Shown to respondent"
 msgstr ""
 
@@ -4252,7 +4342,7 @@ msgstr ""
 msgid "Signed-in users"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:450
+#: src/components/builder/ActionCard.vue:467
 msgid "Signing secret"
 msgstr ""
 
@@ -4301,11 +4391,11 @@ msgstr ""
 msgid "Something is broken"
 msgstr ""
 
-#: src/entries/deliveryText.ts:46
+#: src/entries/deliveryText.ts:47
 msgid "Something other than a file is in the way of the CSV file path."
 msgstr ""
 
-#: src/entries/deliveryText.ts:54
+#: src/entries/deliveryText.ts:62
 msgid "Something unexpected went wrong. Check the Nextcloud log."
 msgstr ""
 
@@ -4413,7 +4503,7 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:412
+#: src/components/builder/ActionCard.vue:422
 #: src/templates/catalog.ts:25
 msgid "Subject"
 msgstr ""
@@ -4539,7 +4629,7 @@ msgstr ""
 msgid "Text to agree to"
 msgstr ""
 
-#: src/builder/labels.ts:56
+#: src/builder/labels.ts:57
 msgid "Thank the respondent on the page after they send the form."
 msgstr ""
 
@@ -4549,6 +4639,14 @@ msgstr ""
 
 #: src/components/builder/CollaboratorsPanel.vue:109
 msgid "That account or group no longer exists."
+msgstr ""
+
+#: src/builder/errors.ts:124
+msgid "That Deck board is archived. Pick another board."
+msgstr ""
+
+#: src/builder/errors.ts:122
+msgid "That Deck board no longer exists."
 msgstr ""
 
 #: src/components/entries/EntriesView.vue:865
@@ -4563,7 +4661,11 @@ msgstr ""
 msgid "That is too many responses to delete at once. Narrow the filter, or select fewer."
 msgstr ""
 
-#: src/entries/deliveryText.ts:40
+#: src/builder/errors.ts:126
+msgid "That list is not on the board any more. Pick a list."
+msgstr ""
+
+#: src/entries/deliveryText.ts:41
 msgid "That Nextcloud account has no email address set."
 msgstr ""
 
@@ -4587,11 +4689,11 @@ msgstr ""
 msgid "The administrator does not allow forms to set their own reply-to address or sender name. Remove it to publish."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:397
+#: src/components/builder/ActionCard.vue:407
 msgid "The administrator only lets forms reply to an email field."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:406
+#: src/components/builder/ActionCard.vue:416
 msgid "The administrator sets the sender name. Clear this to publish."
 msgstr ""
 
@@ -4620,20 +4722,44 @@ msgstr ""
 msgid "The confirmation email was not copied. Add an email action to the draft."
 msgstr ""
 
-#: src/entries/deliveryText.ts:47
+#: src/entries/deliveryText.ts:48
 msgid "The CSV file is larger than 20 MB. Choose a new file in the action."
 msgstr ""
 
-#: src/entries/deliveryText.ts:50
+#: src/entries/deliveryText.ts:51
 msgid "The CSV file path is not valid."
 msgstr ""
 
-#: src/entries/deliveryText.ts:48
+#: src/entries/deliveryText.ts:49
 msgid "The CSV file was in use. It will be tried again."
 msgstr ""
 
 #: src/components/render/messages.ts:56
 msgid "The dates are too far apart."
+msgstr ""
+
+#: src/entries/deliveryText.ts:58
+msgid "The Deck action is not set up correctly."
+msgstr ""
+
+#: src/builder/errors.ts:118
+msgid "The Deck app is not available on this server."
+msgstr ""
+
+#: src/entries/deliveryText.ts:52
+msgid "The Deck app is not available on this server. It will be tried again."
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:116
+msgid "The Deck app is not installed or not enabled on this server, so this action cannot run. Ask an administrator to enable it."
+msgstr ""
+
+#: src/entries/deliveryText.ts:55
+msgid "The Deck board is archived. Restore it or choose another board."
+msgstr ""
+
+#: src/entries/deliveryText.ts:53
+msgid "The Deck board or list no longer exists. Choose another in the action."
 msgstr ""
 
 #: src/builder/errors.ts:30
@@ -4656,7 +4782,11 @@ msgstr ""
 msgid "The draft has problems that you need to fix before you can publish it."
 msgstr ""
 
-#: src/entries/deliveryText.ts:51
+#: src/builder/errors.ts:114
+msgid "The due date must come from a date question."
+msgstr ""
+
+#: src/entries/deliveryText.ts:59
 msgid "The email has no valid recipient set."
 msgstr ""
 
@@ -4716,6 +4846,10 @@ msgstr ""
 msgid "The help text is too long."
 msgstr ""
 
+#: src/builder/errors.ts:116
+msgid "The labels are not valid. Choose up to 10 labels of the board."
+msgstr ""
+
 #: src/components/render/messages.ts:52
 msgid "The last date cannot be before the first date."
 msgstr ""
@@ -4724,7 +4858,7 @@ msgstr ""
 msgid "The last date is too soon after the first date."
 msgstr ""
 
-#: src/entries/deliveryText.ts:65
+#: src/entries/deliveryText.ts:73
 msgid "The mail server refused it:{detail}"
 msgstr ""
 
@@ -4764,7 +4898,7 @@ msgstr ""
 msgid "The placeholder is too long."
 msgstr ""
 
-#: src/entries/deliveryText.ts:59
+#: src/entries/deliveryText.ts:67
 msgid "The receiver answered with HTTP {status}."
 msgstr ""
 
@@ -4772,23 +4906,23 @@ msgstr ""
 msgid "The reply-to address is not a valid email address or email field."
 msgstr ""
 
-#: src/entries/deliveryText.ts:62
+#: src/entries/deliveryText.ts:70
 msgid "The request could not be made:{detail}"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:83
+#: src/components/builder/ActionCard.vue:84
 msgid "the respondent"
 msgstr ""
 
-#: src/entries/deliveryText.ts:39
+#: src/entries/deliveryText.ts:40
 msgid "The respondent did not give a usable email address."
 msgstr ""
 
-#: src/entries/deliveryText.ts:41
+#: src/entries/deliveryText.ts:42
 msgid "The respondent was not signed in, so there is no account to email."
 msgstr ""
 
-#: src/entries/deliveryText.ts:53
+#: src/entries/deliveryText.ts:61
 msgid "The response was deleted before this could be sent."
 msgstr ""
 
@@ -4820,15 +4954,15 @@ msgstr ""
 msgid "The signature is too large. Please draw it again, smaller."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:81
+#: src/components/builder/ActionCard.vue:82
 msgid "the signed-in respondent"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:165
+#: src/components/builder/ActionCard.vue:175
 msgid "The signed-in respondent"
 msgstr ""
 
-#: src/builder/errors.ts:114
+#: src/builder/errors.ts:132
 msgid "The signing secret is not valid. Generate a new one."
 msgstr ""
 
@@ -4869,7 +5003,7 @@ msgstr ""
 msgid "The templates people can start a new form from. Hide starter templates you do not want, and add templates of your own for everyone."
 msgstr ""
 
-#: src/builder/errors.ts:112
+#: src/builder/errors.ts:130
 msgid "The text uses a field that does not exist."
 msgstr ""
 
@@ -4877,19 +5011,19 @@ msgstr ""
 msgid "The upload did not work. Please try again."
 msgstr ""
 
-#: src/builder/errors.ts:122
+#: src/builder/errors.ts:140
 msgid "The upload folder is not valid. Use a folder path like Documents/Applications."
 msgstr ""
 
-#: src/entries/deliveryText.ts:44
+#: src/entries/deliveryText.ts:45
 msgid "The webhook address is not valid."
 msgstr ""
 
-#: src/entries/deliveryText.ts:43
+#: src/entries/deliveryText.ts:44
 msgid "The webhook has no signing secret. Generate a new one in the Actions tab."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:254
+#: src/components/builder/ActionCard.vue:264
 msgid "Their account email"
 msgstr ""
 
@@ -4905,7 +5039,7 @@ msgstr ""
 msgid "These groups no longer exist: {names}"
 msgstr ""
 
-#: src/entries/deliveryText.ts:52
+#: src/entries/deliveryText.ts:60
 msgid "This action was removed from the form."
 msgstr ""
 
@@ -4953,7 +5087,7 @@ msgstr ""
 msgid "This file is empty."
 msgstr ""
 
-#: src/builder/errors.ts:134
+#: src/builder/errors.ts:152
 msgid "This file is not an Advanced Webforms export."
 msgstr ""
 
@@ -4965,7 +5099,7 @@ msgstr ""
 msgid "This file name is not valid."
 msgstr ""
 
-#: src/builder/errors.ts:136
+#: src/builder/errors.ts:154
 msgid "This file was made by a newer version of Advanced Webforms. Update the app to import it."
 msgstr ""
 
@@ -4973,7 +5107,7 @@ msgstr ""
 msgid "This form has no choice, yes/no or number questions to count."
 msgstr ""
 
-#: src/builder/errors.ts:138
+#: src/builder/errors.ts:156
 msgid "This form has not been published yet."
 msgstr ""
 
@@ -4986,7 +5120,7 @@ msgstr ""
 msgid "This form has the most fields it can have."
 msgstr ""
 
-#: src/builder/errors.ts:116
+#: src/builder/errors.ts:134
 msgid "This form has too many actions."
 msgstr ""
 
@@ -5028,7 +5162,7 @@ msgstr ""
 msgid "This form is published. After you publish again, webhooks, exports and links that fill this field use the new ID. Responses already received keep the old one."
 msgstr ""
 
-#: src/builder/errors.ts:140
+#: src/builder/errors.ts:158
 msgid "This form is too large."
 msgstr ""
 
@@ -5052,7 +5186,7 @@ msgstr ""
 msgid "This form was closed when the previous owner's account was deleted, because the places it saves to in Files and Tables are not yet set up for you. Check them, then publish to open it again."
 msgstr ""
 
-#: src/builder/errors.ts:142
+#: src/builder/errors.ts:160
 msgid "This is not valid ({code})."
 msgstr ""
 
@@ -5060,11 +5194,11 @@ msgstr ""
 msgid "This is the parameter with the new ID. It works once you change the ID."
 msgstr ""
 
-#: src/entries/deliveryText.ts:55
+#: src/entries/deliveryText.ts:63
 msgid "This kind of action is not supported."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:308
+#: src/components/builder/ActionCard.vue:318
 msgid "This kind of action is switched off on this server, so it will not run and the form cannot be published with it. Remove it."
 msgstr ""
 
@@ -5177,7 +5311,7 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:104
+#: src/components/builder/ActionCard.vue:113
 msgid "To {to}: {subject}"
 msgstr ""
 
@@ -5189,7 +5323,7 @@ msgstr ""
 msgid "Too many attempts. Wait a minute and try again."
 msgstr ""
 
-#: src/entries/deliveryText.ts:42
+#: src/entries/deliveryText.ts:43
 msgid "Too many emails to respondents were sent for this form in the last hour."
 msgstr ""
 
@@ -5326,7 +5460,7 @@ msgstr ""
 msgid "Use their version"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:256
+#: src/components/builder/ActionCard.vue:266
 msgid "Use this address"
 msgstr ""
 
@@ -5338,7 +5472,7 @@ msgstr ""
 msgid "Used when an email action sets no reply-to address of its own."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:314
+#: src/components/builder/ActionCard.vue:324
 msgid "Uses answers that no longer exist: {names}"
 msgstr ""
 
@@ -5408,7 +5542,7 @@ msgstr ""
 msgid "Webhook"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:445
+#: src/components/builder/ActionCard.vue:462
 msgid "Webhook address"
 msgstr ""
 
@@ -5526,7 +5660,7 @@ msgstr ""
 msgid "With several \"show\" rules the field appears when any of them matches. A \"hide\" rule always wins."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:471
+#: src/components/builder/ActionCard.vue:488
 msgid "Without a secret the request is sent unsigned."
 msgstr ""
 
@@ -5564,7 +5698,7 @@ msgstr ""
 msgid "Yes, I will be there"
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:78
+#: src/components/builder/ActionCard.vue:79
 msgid "you"
 msgstr ""
 
@@ -5576,6 +5710,10 @@ msgstr ""
 msgid "You already have a folder with this name."
 msgstr ""
 
+#: src/builder/errors.ts:120
+msgid "You are not allowed to add cards to that board."
+msgstr ""
+
 #: src/builder/errors.ts:100
 msgid "You are not allowed to add rows to that table."
 msgstr ""
@@ -5584,7 +5722,7 @@ msgstr ""
 msgid "You are not allowed to create forms on this server. Ask an administrator."
 msgstr ""
 
-#: src/builder/errors.ts:130
+#: src/builder/errors.ts:148
 msgid "You are not allowed to let anyone upload into your files. Limit this field to signed-in users, or keep the files in the app."
 msgstr ""
 
@@ -5596,8 +5734,16 @@ msgstr ""
 msgid "You are on the waiting list."
 msgstr ""
 
-#: src/entries/deliveryText.ts:45
+#: src/entries/deliveryText.ts:54
+msgid "You can no longer add cards to that Deck board."
+msgstr ""
+
+#: src/entries/deliveryText.ts:46
 msgid "You can no longer change the CSV file or create it in that folder."
+msgstr ""
+
+#: src/components/builder/DeckActionBody.vue:132
+msgid "You cannot add cards to the board this action points at (it may have been deleted, archived or unshared). Pick another board."
 msgstr ""
 
 #: src/components/builder/TablesActionBody.vue:175
@@ -5612,7 +5758,7 @@ msgstr ""
 msgid "You cannot create forms on this server. Ask an administrator to add you to a group that can."
 msgstr ""
 
-#: src/builder/errors.ts:128
+#: src/builder/errors.ts:146
 msgid "You cannot save files to this folder. Choose a folder you can write to."
 msgstr ""
 
@@ -5624,6 +5770,10 @@ msgstr ""
 msgid "You have as many folders as you can have. Delete one first."
 msgstr ""
 
+#: src/components/builder/DeckActionBody.vue:129
+msgid "You have no Deck boards you can add cards to. Create one in the Deck app first."
+msgstr ""
+
 #: src/components/ImportDialog.vue:165
 msgid "You have no forms in the Forms app on this server."
 msgstr ""
@@ -5632,7 +5782,7 @@ msgstr ""
 msgid "You have no Tables tables you can add rows to. Create one in the Tables app first."
 msgstr ""
 
-#: src/builder/errors.ts:132
+#: src/builder/errors.ts:150
 msgid "You have reached the limit of saved templates. Delete one first."
 msgstr ""
 
@@ -5648,7 +5798,7 @@ msgstr ""
 msgid "You will no longer see {title} or its responses. The owner can share it with you again."
 msgstr ""
 
-#: src/components/builder/ActionCard.vue:253
+#: src/components/builder/ActionCard.vue:263
 msgid "Your account email"
 msgstr ""
 
@@ -5680,7 +5830,7 @@ msgstr ""
 msgid "Your Files"
 msgstr ""
 
-#: src/entries/deliveryText.ts:49
+#: src/entries/deliveryText.ts:50
 msgid "Your Files storage is full."
 msgstr ""
 

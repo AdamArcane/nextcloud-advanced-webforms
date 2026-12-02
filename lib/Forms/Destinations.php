@@ -17,7 +17,7 @@ use OCA\Webforms\Rules\FieldType;
  * access they do not have.
  *
  * The set is: a file field kept in Files (its folder and who may upload), a picture taken from Files,
- * and every action of type files or tables as a whole. Fields kept in the app, pictures from a web address
+ * and every action of type files, tables or deck as a whole. Fields kept in the app, pictures from a web address
  * and the other action types are not in it, so an editor may change those freely.
  */
 final class Destinations {
@@ -41,7 +41,7 @@ final class Destinations {
 		}
 		$actions = is_array($definition['actions'] ?? null) ? $definition['actions'] : [];
 		foreach ($actions as $index => $action) {
-			if (is_array($action) && in_array($action['type'] ?? null, ['files', 'tables'], true)) {
+			if (is_array($action) && in_array($action['type'] ?? null, ['files', 'tables', 'deck'], true)) {
 				$set['actions.' . (is_string($action['id'] ?? null) ? $action['id'] : $index)] = self::canonical($action);
 			}
 		}
@@ -49,8 +49,8 @@ final class Destinations {
 	}
 
 	/**
-	 * The definition without the Files and Tables actions that point nowhere yet: no table chosen, or no file
-	 * path. They reach into nobody's Files or Tables, so checking them for a new owner (docs/SCHEMA.md section
+	 * The definition without the Files, Tables and Deck actions that point nowhere yet: no table chosen, no file
+	 * path, or no board. They reach into nobody's Files or Tables, so checking them for a new owner (docs/SCHEMA.md section
 	 * 22.7) would blame that person for something unfinished. Other actions keep their position in the list.
 	 *
 	 * @param array<string, mixed> $definition
@@ -68,6 +68,7 @@ final class Destinations {
 			$finished = match ($type) {
 				'tables' => is_int($action['tableId'] ?? null) && $action['tableId'] > 0,
 				'files' => is_string($action['path'] ?? null) && trim($action['path']) !== '',
+				'deck' => is_int($action['boardId'] ?? null) && $action['boardId'] > 0,
 				default => true,
 			};
 			if (!$finished) {

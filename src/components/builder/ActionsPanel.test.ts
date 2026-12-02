@@ -94,7 +94,7 @@ describe('ActionsPanel', () => {
 	it('invites you to add the first action', () => {
 		const wrapper = mountPanel(emptyDefinition('T'))
 		expect(wrapper.text()).toContain('No actions yet')
-		expect(menu(wrapper).props('types')).toEqual(['message', 'redirect', 'email', 'webhook', 'tables', 'files'])
+		expect(menu(wrapper).props('types')).toEqual(['message', 'redirect', 'email', 'webhook', 'tables', 'files', 'deck'])
 		expect(menu(wrapper).props('disabled')).toBe(false)
 	})
 

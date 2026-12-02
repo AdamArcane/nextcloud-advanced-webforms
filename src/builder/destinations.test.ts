@@ -24,16 +24,17 @@ describe('what reaches into the owner\'s Files and Tables', () => {
 		expect(isDestinationField(undefined)).toBe(false)
 	})
 
-	it('counts the files and tables actions and no others', () => {
+	it('counts the files, tables and deck actions and no others', () => {
 		expect(isDestinationAction({ type: 'files' })).toBe(true)
 		expect(isDestinationAction({ type: 'tables' })).toBe(true)
+		expect(isDestinationAction({ type: 'deck' })).toBe(true)
 		for (const type of ['email', 'webhook', 'message', 'redirect'] as const) {
 			expect(isDestinationAction({ type })).toBe(false)
 		}
 	})
 
 	it('leaves an editor the action types that stay inside the form', () => {
-		const all = ['message', 'redirect', 'email', 'webhook', 'tables', 'files']
+		const all = ['message', 'redirect', 'email', 'webhook', 'tables', 'files', 'deck']
 		expect(editorActionTypes(undefined, all)).toEqual(['message', 'redirect', 'email', 'webhook'])
 		expect(editorActionTypes(['email', 'files'], all)).toEqual(['email'])
 	})

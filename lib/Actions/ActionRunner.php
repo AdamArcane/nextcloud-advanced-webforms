@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace OCA\Webforms\Actions;
 
 use OCA\Webforms\Actions\Ports\AccountPort;
+use OCA\Webforms\Actions\Ports\DeckFailure;
+use OCA\Webforms\Actions\Ports\DeckPort;
 use OCA\Webforms\Actions\Ports\HttpPort;
 use OCA\Webforms\Actions\Ports\FilesFailure;
 use OCA\Webforms\Actions\Ports\MailPort;
@@ -21,7 +23,7 @@ use OCA\Webforms\Forms\CsvExporter;
 use OCA\Webforms\Rules\FieldType;
 
 /**
- * Runs one queued `email`, `webhook`, `tables` or `files` action (docs/SCHEMA.md sections 7.2, 15
+ * Runs one queued `email`, `webhook`, `tables`, `files` or `deck` action (docs/SCHEMA.md sections 7.2, 15
  * and 19). It only decides and builds; the mailer, HTTP client, secret store and file access are
  * passed in, so the behaviour can be tested without a Nextcloud server.
  */
@@ -36,6 +38,9 @@ final class ActionRunner {
 
 	/** A response file larger than this is not read again: the owner starts a new one. */
 	public const MAX_RESPONSE_FILE_BYTES = 20 * 1024 * 1024;
+	/** What Deck takes for a card title, and a cap on a description. */
+	public const MAX_CARD_TITLE = 255;
+	public const MAX_CARD_DESCRIPTION = 10000;
 
 	public function __construct(
 		private readonly MailPort $mail,
@@ -44,6 +49,7 @@ final class ActionRunner {
 		private readonly AccountPort $accounts,
 		private readonly ?TablesPort $tables = null,
 		private readonly ?ResponseFilesPort $files = null,
+		private readonly ?DeckPort $deck = null,
 	) {
 	}
 
@@ -58,6 +64,7 @@ final class ActionRunner {
 			'webhook' => $this->webhook($action, $context),
 			'tables' => $this->tables($action, $context),
 			'files' => $this->files($action, $context),
+			'deck' => $this->deck($action, $context),
 			default => throw new ActionFailed('unsupported_action', false),
 		};
 	}
@@ -214,6 +221,47 @@ final class ActionRunner {
 			}
 			$this->tables->addRow($tableId, $values, $context->ownerId);
 		} catch (TablesFailure $e) {
+			throw new ActionFailed($e->getMessage(), $e->retryable);
+		}
+	}
+
+	/**
+	 * Adds a card to a Nextcloud Deck board as the form owner (docs/SCHEMA.md section 25). The title never
+	 * comes out empty, so a response is not lost for want of one.
+	 *
+	 * @param array<string, mixed> $action
+	 */
+	private function deck(array $action, ActionContext $context): void {
+		if ($this->deck === null || !$this->deck->isAvailable()) {
+			// Deck may be enabled later, so keep trying.
+			throw new ActionFailed('deck_unavailable', true);
+		}
+		$boardId = $action['boardId'] ?? null;
+		$stackId = $action['stackId'] ?? null;
+		if (!is_int($boardId) || !is_int($stackId) || $boardId < 1 || $stackId < 1 || !is_string($action['title'] ?? null) || $context->ownerId === '') {
+			throw new ActionFailed('deck_bad_action', false);
+		}
+
+		$title = mb_substr(trim(Template::render($action['title'], $context->fields, $context->data, Template::SUBJECT)), 0, self::MAX_CARD_TITLE);
+		if ($title === '') {
+			$title = 'Response ' . $context->entryId;
+		}
+		$template = is_string($action['description'] ?? null) ? $action['description'] : '{' . Template::ALL_FIELDS . '}';
+		$allFields = Template::usesAllFields($template, $context->fields)
+			? Template::answersAsText(Template::answers($context->fields, $context->data, $context->pages))
+			: null;
+		$description = mb_substr(Template::render($template, $context->fields, $context->data, Template::TEXT, $allFields), 0, self::MAX_CARD_DESCRIPTION);
+
+		$due = null;
+		if (is_string($action['due'] ?? null) && is_string($context->data[$action['due']] ?? null)
+			&& preg_match('/^(\d{4}-\d{2}-\d{2})(?:T.*)?$/D', $context->data[$action['due']], $match) === 1) {
+			$due = $match[1];
+		}
+		$labels = array_values(array_filter(is_array($action['labels'] ?? null) ? $action['labels'] : [], 'is_int'));
+
+		try {
+			$this->deck->addCard($boardId, $stackId, $title, $description, $due, $labels, $context->ownerId);
+		} catch (DeckFailure $e) {
 			throw new ActionFailed($e->getMessage(), $e->retryable);
 		}
 	}

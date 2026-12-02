@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace OCA\Webforms\Service;
 
 use OCA\Webforms\Actions\Adapter\NextcloudSecrets;
+use OCA\Webforms\Actions\Ports\DeckFailure;
+use OCA\Webforms\Actions\Ports\DeckPort;
 use OCA\Webforms\Actions\Ports\TablesFailure;
 use OCA\Webforms\Actions\CsvFile;
 use OCA\Webforms\Actions\Ports\ResponseFilesPort;
@@ -116,6 +118,7 @@ class FormService {
 		private readonly TemplateCatalog $catalog,
 		private readonly TemplateSettings $templateSettings,
 		private readonly FolderFormMapper $folderForms,
+		private readonly DeckPort $deck,
 	) {
 	}
 
@@ -631,7 +634,7 @@ class FormService {
 		}
 		$errors = [];
 		foreach ($definitions as $definition) {
-			foreach (array_merge($this->uploadPermissionErrors($asOwner, $definition), $this->imageErrors($asOwner, $definition), $this->responseFileErrors($asOwner, $definition), $this->tablesErrors($asOwner, $definition)) as $error) {
+			foreach (array_merge($this->uploadPermissionErrors($asOwner, $definition), $this->imageErrors($asOwner, $definition), $this->responseFileErrors($asOwner, $definition), $this->tablesErrors($asOwner, $definition), $this->deckErrors($asOwner, $definition)) as $error) {
 				$errors[$error['code'] . '|' . $error['path']] = $error;
 			}
 		}
@@ -677,7 +680,7 @@ class FormService {
 		$this->refuseIfArchived($form);
 		$draft = $form->getDraftDefinition();
 
-		$errors = array_merge($this->validator->validate($draft), $this->uploadPermissionErrors($form, $draft), $this->imageErrors($form, $draft), $this->responseFileErrors($form, $draft), $this->tablesErrors($form, $draft), $this->policy->actionErrors($draft));
+		$errors = array_merge($this->validator->validate($draft), $this->uploadPermissionErrors($form, $draft), $this->imageErrors($form, $draft), $this->responseFileErrors($form, $draft), $this->tablesErrors($form, $draft), $this->deckErrors($form, $draft), $this->policy->actionErrors($draft));
 		if ($errors !== []) {
 			throw new ValidationException($errors);
 		}
@@ -1277,6 +1280,48 @@ class FormService {
 				$sourceType = is_string($source) && in_array($source, TablesValue::META, true) ? $source : (is_array($fields[$source] ?? null) ? FieldType::valueType($fields[$source]) : '');
 				if (!TablesValue::compatible($sourceType, $column)) {
 					$errors[] = ['code' => 'tables_type_mismatch', 'path' => $path . '.map.' . $columnId];
+				}
+			}
+		}
+		return $errors;
+	}
+
+	/**
+	 * What only Deck can tell: the board exists and is not archived, the owner may edit it, the list belongs to
+	 * it and each label exists. Checked at publish and again on every run (docs/SCHEMA.md section 25).
+	 *
+	 * @param array<string, mixed> $definition
+	 * @return list<array<string, mixed>>
+	 */
+	private function deckErrors(Form $form, array $definition): array {
+		$errors = [];
+		foreach (is_array($definition['actions'] ?? null) ? $definition['actions'] : [] as $index => $action) {
+			if (!is_array($action) || ($action['type'] ?? null) !== 'deck' || !is_int($action['boardId'] ?? null) || !is_int($action['stackId'] ?? null)) {
+				continue;
+			}
+			$path = 'actions[' . $index . ']';
+			if (!$this->deck->isAvailable()) {
+				$errors[] = ['code' => 'deck_unavailable', 'path' => $path];
+				continue;
+			}
+			try {
+				$board = $this->deck->board($action['boardId'], $form->getOwnerId());
+			} catch (DeckFailure $e) {
+				// A board the owner cannot reach and one that is gone look the same, as Deck itself does.
+				$errors[] = ['code' => match ($e->reason) {
+					'deck_forbidden' => 'deck_not_allowed',
+					'deck_not_found' => 'deck_board_missing',
+					default => $e->reason,
+				}, 'path' => $path . '.boardId'];
+				continue;
+			}
+			if (!in_array($action['stackId'], array_column($board['stacks'], 'id'), true)) {
+				$errors[] = ['code' => 'deck_bad_stack', 'path' => $path . '.stackId'];
+			}
+			$known = array_column($board['labels'], 'id');
+			foreach (is_array($action['labels'] ?? null) ? $action['labels'] : [] as $i => $label) {
+				if (!in_array($label, $known, true)) {
+					$errors[] = ['code' => 'deck_label_missing', 'path' => $path . '.labels[' . $i . ']'];
 				}
 			}
 		}

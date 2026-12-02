@@ -108,6 +108,24 @@ export function describeError(code: string): string {
 			return t('webforms', 'Add some questions to the form first, there is nothing to store yet.')
 		case 'tables_forbidden':
 			return t('webforms', 'You are not allowed to use that table.')
+		case 'action_bad_deck_target':
+			return t('webforms', 'Pick the Deck board and list that should get the cards.')
+		case 'action_bad_deck_due':
+			return t('webforms', 'The due date must come from a date question.')
+		case 'action_bad_deck_labels':
+			return t('webforms', 'The labels are not valid. Choose up to 10 labels of the board.')
+		case 'deck_unavailable':
+			return t('webforms', 'The Deck app is not available on this server.')
+		case 'deck_not_allowed':
+			return t('webforms', 'You are not allowed to add cards to that board.')
+		case 'deck_board_missing':
+			return t('webforms', 'That Deck board no longer exists.')
+		case 'deck_archived':
+			return t('webforms', 'That Deck board is archived. Pick another board.')
+		case 'deck_bad_stack':
+			return t('webforms', 'That list is not on the board any more. Pick a list.')
+		case 'deck_label_missing':
+			return t('webforms', 'A label no longer exists on the board. Remove it.')
 		case 'action_unknown_placeholder':
 			return t('webforms', 'The text uses a field that does not exist.')
 		case 'action_bad_secret':
