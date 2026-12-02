@@ -2069,7 +2069,8 @@ they belong to (section 22.3).
 | Delete responses, single or bulk | no | yes | yes |
 | See the form definition and edit the draft | no | yes | yes |
 | Publish, unpublish, close, reopen, archive, restore | no | yes | yes |
-| Link, custom address, QR code, embedding, link password (section 18) | no | yes | yes |
+| See the link, custom address and QR code, read only (section 18) | yes | yes | yes |
+| Change the link, custom address, embedding or link password (section 18) | no | yes | yes |
 | Export the draft or the published version, duplicate the form (section 13.2) | no | yes | yes |
 | See the delivery log and retry a delivery | no | yes | yes |
 | Change a destination in the owner's Files or Tables (section 22.5) | no | no | yes |
@@ -2080,6 +2081,13 @@ they belong to (section 22.3).
 
 - A **Reviewer never sees the form's workings**: the builder, the settings and the exports are closed to
   them, and opening `#/f/<id>` takes them to the responses.
+- **One exception: the address.** A Reviewer can see where the form is, its link, custom address and QR code
+  (section 18.1 and 18.2), read only, because that address is public by design: anyone who has it can fill in the
+  form, and every rule about who may submit is enforced on the server whoever knows it. The link password, the
+  embedding settings and every way of changing any of them stay closed. The address comes from the form's own
+  columns, not from its definition, so the reading copy below is unchanged. The responses page offers it as a
+  **Link** button (copy, QR code), and a form that is not published yet has none to show. The read-only API
+  (section 23) still leaves the link out whatever the role, until someone asks for it there.
 - **The responses calls hand out definitions today.** The list, one response and the summary return the
   whole definition of each version a response was submitted against, so the page can show answers under
   their questions ([FormService.php](../lib/Service/FormService.php) `listEntries`, `getEntry`). That includes
@@ -2426,3 +2434,151 @@ a form can feed a pipeline kept in Deck (leads, requests, applications). It is m
 
 Left out on purpose: updating or moving an existing card from a later response, one card per answer of a
 repeating field, assigning people, and creating the board from a form (Deck boards are better started in Deck).
+
+## 26. Dashboard widgets (DECISION)
+
+Decided 2026-12-02. Widgets for the Nextcloud Dashboard, so a person sees new responses and reaches the forms they
+use most without opening the app. Nothing here is part of a form definition, and none of it changes who can see
+what: every row is something the person already has access to in the app (section 22).
+
+- **Separate widgets.** A widget is one class registered when the app starts, and the Dashboard lets each person
+  add, remove and arrange widgets on their own. So there is one widget per list, not one widget with tabs. The
+  ids are `webforms_recent_responses` and `webforms_pinned_forms`. A third, `webforms_recent_edits`, is left for
+  later (section 26.5).
+- **Item widgets.** Each is an item list widget: the Dashboard draws the rows itself from `title`, `subtitle`,
+  `link` and an icon, so the app ships no front end code for them. A row has one link. That is why what a click
+  does is decided per widget, and for pins per pin (section 26.2). The interface to use (`IAPIWidgetV2`, with
+  `IReloadableWidget` for a refresh about once a minute) is to be checked against 34 and 35 when this is built.
+- **Text** is made on the server in the person's language and time zone, with Nextcloud's own date formatter.
+- **Empty.** A widget with nothing to show says so in its empty message (no responses yet, nothing pinned),
+  and offers a button to the app.
+- **No server switch.** The widgets show only what the app already shows, so they need no policy setting
+  (section 16). Which widgets a person's dashboard has is Nextcloud's to decide, not the app's.
+
+### 26.1 Recent responses
+
+The latest responses on every form the person can open, newest first.
+
+- **Which forms.** Every form the person has a role on, as `FormAccess` works it out (section 22.3), at Reviewer or
+  above, so owned forms and forms shared with them directly or through a group. Archived forms are left out.
+  Folders narrow it (section 26.3).
+- **A row.** `title` is the form's title. `subtitle` is when the response was submitted, with a **New** mark when
+  it is later than the person's own seen moment for that form (section 22.2, `advforms_form_seen`, the same
+  moment the forms list counts against in section 20.1), and **Waiting list** when it is on the waiting list
+  (section 3.2). `link` is the page for that response, `#/f/<id>/responses/<entryId>` (section 20.4).
+- **No answers.** A row never carries an answer, the respondent's name or account, the status or the private note.
+  Dashboards are often seen on a shared screen, and answers can be sensitive. The form title and the time are all
+  that leaves the app.
+- **The query.** Entries whose `form_id` is one of the person's accessible, unarchived forms, ordered by
+  `submitted_at` then `id`, newest first, with a hard limit (the Dashboard asks for 7, the most this ever returns is
+  50). It uses the existing `(form_id, submitted_at)` index. The list of form ids is cut into groups of 1000 for
+  the database, and the results are merged. The seen moments come in one join, not one query per form.
+- **Polling.** `since` is a response id. Ids only grow (section 23.2), so it returns only responses with a larger id
+  and never repeats one. The item's `sinceId` is that id.
+- **Opening a row** marks nothing as seen. Only opening the Responses view does (section 20.1).
+
+### 26.2 Pinned forms
+
+The forms the person chose to keep close, in the order they chose.
+
+- **A pin** belongs to one person and one form, and says what a click does, its **target**:
+  - `responses` (default): the form's responses, `#/f/<id>/responses`. The subtitle is how many are new for the
+    person, or the number of responses when none are.
+  - `form`: **quick entry**. It opens the form itself, the same address the sharing screen gives (the link or the
+    custom address, section 18.1), in a new tab. The subtitle is **Fill in**.
+- **Who may pin.** Any role, Reviewer included, with either target, as with folders (section 24). Every role may
+  see the form's link (section 22.1), so quick entry needs no exception.
+- **A password stays secret.** On a form with a link password (section 18.5) quick entry opens the password
+  question like any visitor's click. A Reviewer who is meant to fill in such a form has to be given the password
+  by the owner, since it is never shown to them.
+- **A form that cannot be filled in right now** never gives a dead link. The row decides, with the same
+  `Availability` the public page uses (`lib/Forms/Availability.php`):
+  - draft (it has no link yet): opens the builder for an Editor or the owner, and the responses for a Reviewer,
+    who cannot open the builder. The subtitle is **Draft**;
+  - closed, not open yet, or full with no waiting list: opens the responses, subtitle says why (**Closed**,
+    **Opens <date>**, **Full**);
+  - a form that is full but keeps a waiting list is open for filling in, as it is for anyone.
+- **Archived forms** are left out and their pins stay, so restoring the form brings the pin back.
+- **No folder filter.** A pin is already a choice, so the switch in section 26.3 does not apply to it.
+- **Limit and order.** A person has up to 20 pins. They are ordered by `position`, and the widget shows as many as
+  the Dashboard asks for. Moving a pin up or down uses buttons in the app (the same as the builder's move buttons),
+  not dragging.
+- **The count.** New counts for every `responses` pin come from one grouped query joined to the seen moments, the
+  same count the forms list uses (section 20.1).
+
+### 26.3 Folders and the dashboard
+
+Each folder has a **Show on dashboard** switch, **on by default**. It decides only what **Recent responses** lists.
+
+- A form in a folder that is switched off is left out of Recent responses.
+- **A form in no folder is always included.** Otherwise a new form would vanish from the widget without anyone
+  deciding that.
+- A shared form follows the folder the person has filed it in (section 24), or counts as unfiled.
+- Folders stay a personal view of the list and never change access, so this only narrows what the person could
+  already see.
+- It is in the folder's menu in the sidebar, worded as what it will do: **Hide from dashboard** or **Show on
+  dashboard**. A folder that is hidden also says so beside its name.
+- A folder that is deleted stops excluding anything: its forms are unfiled again (section 24).
+
+### 26.4 Data and API
+
+- **`advforms_form_pins`** (new): `id`, `user_id`, `form_id`, `target` (`responses` or `form`), `position`
+  (integer), `created_at`. Unique on `(user_id, form_id)`, indexed on `user_id` and on `form_id`.
+- **`advforms_folders.dashboard`** (new): boolean, not null, default true. Both changes go into the still
+  unreleased `Version001300`, so there is no extra migration (RELEASING.md, one migration per release).
+- **Cleanup.** Deleting a form removes its pins. Deleting an account removes the person's pins. **Losing access to
+  a form leaves the pin**, which the widget skips and the limit does not count, until the form is shared with
+  them again. That is the same rule as folders (section 24.1), and it is the only one that holds when a person
+  leaves a group, which nothing in the app is told about. Handing a form to another owner changes nobody's pins.
+
+The app's own routes under `/apps/webforms/api/v1/`. Someone else's pin or folder, or a form the person cannot
+open, is `404`.
+
+| Route | Does |
+| --- | --- |
+| `PUT /forms/{id}/pin` `{target}` | pin a form, or change the target of an existing pin. New pins go last |
+| `DELETE /forms/{id}/pin` | unpin it |
+| `PUT /pins/order` `{formIds: [...]}` | set the order, a list of the person's pinned forms |
+| `PUT /folders/{folderId}` `{name?, dashboard?}` | rename a folder and/or switch it on the dashboard (at least one) |
+
+Errors are `422` with `pin_target_invalid`, `pin_limit` (more than 20) or `pin_order_invalid` (the list is not
+exactly the person's current pins). Each form in `GET /forms` carries the
+caller's `pin`, which is `null` or `{target, position}`, and `GET /folders` carries `dashboard` on each folder.
+
+### 26.5 Left out on purpose
+
+- **Recently edited forms** (`webforms_recent_edits`): rows for the builder, for owners and editors only. The
+  forms list already sorts by last change, so it waits until the first two are used.
+- **Answers, names or statuses in a row,** and a setting to show them. A server policy to turn it on is the way, if
+  anyone asks.
+- **A filter inside the widget.** The Dashboard gives a widget no settings of its own, and widgets cannot be made
+  per folder, so the choice lives in the folder (section 26.3).
+- **Pinned forms in the sidebar or the Nextcloud top menu.** The menu is shared with every app, and every entry in it
+  is built on every page load.
+- **Marking responses as seen from the Dashboard** (section 26.1), and pins shared between people.
+- **Quick entry in a modal** (later, Pinned forms only). A row of an item widget is a plain link, so a modal needs
+  a custom widget: the app registers its own script with the Dashboard, draws the rows itself and opens the form's
+  renderer (`FormRenderer.vue`) in a modal, lazy loaded on the first click. It must use the normal public routes
+  as the signed-in person, not the embed routes, which are always anonymous (section 18.3) and would break login
+  only forms and one response per person. A successful submit would refresh the widget. It needs a decision on
+  the password question, uploads and the redirect action inside a modal (a redirect would leave the Dashboard or
+  become a confirmation message), and it ties the app to Dashboard internals on 34 and 35, which the item widget
+  does not. Nothing in the data model or the routes of this section changes if it is added later, and Recent
+  responses never needs it.
+
+### 26.6 Tests
+
+- **Access.** Each route is in `tests/Unit/Access/PermissionTableTest.php` (section 22.1 gets the rows "Pin a
+  form to their own dashboard" for all three roles and "Pin it as quick entry" for Editor and Owner). A person with
+  no role gets `404`, never `403`. A form that stops being shared disappears from both widgets.
+- **Recent responses.** Newest first; forms the person cannot open are absent; archived forms are absent; a
+  switched off folder excludes its forms and an unfiled form is never excluded; the New mark follows the person's own
+  seen moment and not the owner's; `since` never repeats or skips a response; a row contains no answer, name,
+  status or note (a test builds a response with every kind of field and checks the whole item).
+- **Pinned forms.** Order and limit; a Reviewer may pin either target; a draft form's pin opens the builder for an
+  Editor and the responses for a Reviewer; a draft, closed, not yet open and full form each give the right link and subtitle; a form restored
+  from the archive brings its pin back; a pin is gone with its form and with its account.
+- **Links.** Every row links to an address that opens (the response page, the responses list, the form's link or
+  the builder), and none of them contains a token for a form the person may not fill in.
+- Nothing here has been run against a real Dashboard on 34 or 35 yet. The item interface and the refresh are the
+  parts to try first.
