@@ -81,6 +81,7 @@ final class DashboardSourceTest extends TestCase {
 		foreach (['Dashboard/RecentResponsesWidget.php', 'Dashboard/PinnedFormsWidget.php'] as $path) {
 			$source = self::source($path);
 			self::assertStringContainsString("Util::addScript(Application::APP_ID, Application::APP_ID . '-dashboard')", $source);
+			self::assertStringContainsString("Util::addStyle(Application::APP_ID, Application::APP_ID . '-dashboard')", $source);
 			self::assertStringNotContainsString('WidgetItem', $source);
 			self::assertStringNotContainsString('IAPIWidget', $source);
 		}
