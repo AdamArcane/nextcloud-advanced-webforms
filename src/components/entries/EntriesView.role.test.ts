@@ -26,6 +26,7 @@ vi.mock('../../api/forms.ts', () => ({
 	markEntriesSeen: vi.fn().mockResolvedValue(null),
 	fetchEntrySummary: vi.fn().mockResolvedValue({ total: 0, truncated: false, timeline: { unit: 'day', buckets: [] }, fields: [] }),
 	exportUrl: (id: number) => '/export/' + id,
+	publicFormUrl: (token: string) => 'https://cloud.test/apps/webforms/f/' + token,
 }))
 
 const version: VersionDefinition = {
@@ -37,8 +38,8 @@ function entry(id: number): EntryRecord {
 	return { id, versionId: 1, userId: null, submittedAt: 1794700000 + id, data: { f_name: 'Ada' } }
 }
 
-function mountView(role: 'owner' | 'editor' | 'reviewer', responsesView: 'table' | 'cards') {
-	return mount(EntriesView, { props: { formId: 7, title: 'Inquiry', responsesView, role }, attachTo: document.body })
+function mountView(role: 'owner' | 'editor' | 'reviewer', responsesView: 'table' | 'cards', address: string | null = null) {
+	return mount(EntriesView, { props: { formId: 7, title: 'Inquiry', responsesView, role, address }, attachTo: document.body })
 }
 
 beforeEach(() => {
@@ -102,5 +103,32 @@ describe('the same screen for people who may manage responses', () => {
 		await wrapper.findAll('tbody input[type="checkbox"]')[0].setValue(true)
 		expect(wrapper.find('.af-entries__bulk').findAll('button').some((button) => button.text() === 'Delete')).toBe(true)
 		wrapper.unmount()
+	})
+})
+
+describe('the link a Reviewer may see (docs/SCHEMA.md section 22.1)', () => {
+	const linkButton = (wrapper: ReturnType<typeof mountView>) => wrapper.findAll('button').find((button) => button.text() === 'Link')
+
+	it('offers a Reviewer a read only Link button that shows the address', async () => {
+		const wrapper = mountView('reviewer', 'cards', 'tok123')
+		await flushPromises()
+		await linkButton(wrapper)!.trigger('click')
+		await flushPromises()
+		const field = document.body.querySelector<HTMLInputElement>('input[readonly]')
+		expect(field?.value).toBe('https://cloud.test/apps/webforms/f/tok123')
+		expect(document.body.textContent).toContain('Copy link')
+		expect(document.body.querySelector('img[src^="data:image/svg+xml"]')).not.toBeNull()
+		wrapper.unmount()
+	})
+
+	it('has no Link button for an editor, who has the sharing area, or when the form has no address yet', async () => {
+		const editor = mountView('editor', 'cards', 'tok123')
+		await flushPromises()
+		expect(linkButton(editor)).toBeUndefined()
+		editor.unmount()
+		const draft = mountView('reviewer', 'cards', null)
+		await flushPromises()
+		expect(linkButton(draft)).toBeUndefined()
+		draft.unmount()
 	})
 })

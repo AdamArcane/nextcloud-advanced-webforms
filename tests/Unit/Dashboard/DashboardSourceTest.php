@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * SPDX-FileCopyrightText: 2026 ArcaneX
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+namespace OCA\Webforms\Tests\Unit\Dashboard;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * The Dashboard widgets show a form's title and a time, never an answer (docs/SCHEMA.md section 26.1). Their
+ * classes need a Nextcloud server to load, so this reads their source.
+ */
+final class DashboardSourceTest extends TestCase {
+	private static function source(string $path): string {
+		$source = file_get_contents(__DIR__ . '/../../../lib/' . $path);
+		self::assertIsString($source);
+		return $source;
+	}
+
+	public function testTheServiceNeverReadsAnswersARespondentOrANote(): void {
+		$source = self::source('Service/DashboardService.php');
+		foreach (['getData', 'getUserId()', 'getNote', 'getStatus()', 'getDraft'] as $forbidden) {
+			// Entry::getStatus is the response's status, so it may not be read here. The form's status is read as
+			// $form->getStatus(), which is a different call.
+			if ($forbidden === 'getStatus()') {
+				self::assertStringNotContainsString('$entry->getStatus()', $source);
+				continue;
+			}
+			if ($forbidden === 'getUserId()') {
+				self::assertStringNotContainsString('$entry->getUserId()', $source);
+				continue;
+			}
+			self::assertStringNotContainsString($forbidden, $source, 'DashboardService must not read ' . $forbidden);
+		}
+	}
+
+	public function testTheServiceOnlyReads(): void {
+		$source = self::source('Service/DashboardService.php');
+		foreach (['->insert(', '->update(', '->delete', '->set(', '->mark', '->save'] as $write) {
+			self::assertStringNotContainsString($write, $source, 'DashboardService must not call ' . $write);
+		}
+	}
+
+	public function testBothListsComeFromTheFormsThePersonCanOpen(): void {
+		$source = self::source('Service/DashboardService.php');
+		self::assertSame(2, substr_count($source, '$this->access->accessible('), 'Recent responses and Pinned forms each start from FormAccess.');
+		self::assertStringNotContainsString('findByOwner', $source);
+	}
+
+	public function testTheWidgetsAreNotGivenAnAnswerToShow(): void {
+		foreach (['Dashboard/RecentResponsesWidget.php', 'Dashboard/PinnedFormsWidget.php'] as $path) {
+			$source = self::source($path);
+			self::assertStringNotContainsString('getDataArray', $source);
+			self::assertStringNotContainsString('answers', $source);
+		}
+	}
+
+	public function testAPinHasNoStartingValuesBecauseAnEntityOnlyInsertsWhatChanged(): void {
+		// A property that starts as 'responses' and is then set to 'responses' is not marked changed, so it is
+		// left out of the INSERT and the column has no default: "Field 'target' doesn't have a default value".
+		$source = self::source('Db/Pin.php');
+		foreach (['userId', 'formId', 'target', 'position', 'createdAt'] as $property) {
+			self::assertMatchesRegularExpression('/protected \$' . $property . ';/', $source, $property . ' must start empty');
+		}
+	}
+
+	public function testTheFormLinkIsNotAskedOfTheRouterByName(): void {
+		// 'webforms.public_page.show' made the router answer the site's front page on a real server, so a click on
+		// "Fill in" only reloaded the Dashboard.
+		self::assertStringNotContainsString('public_page', self::source('Dashboard/DashboardLinks.php'));
+	}
+
+	public function testQuickEntryOpensTheFillInViewInsideTheApp(): void {
+		$links = self::source('Dashboard/DashboardLinks.php');
+		self::assertStringContainsString("'/fill'", $links);
+		self::assertStringNotContainsString('/f/\' . rawurlencode', $links, 'The public link has no Nextcloud header.');
+		self::assertStringContainsString('$this->links->fill(', self::source('Dashboard/PinnedFormsWidget.php'));
+	}
+
+	public function testTheWidgetsAreRegistered(): void {
+		$source = self::source('AppInfo/Application.php');
+		self::assertStringContainsString('registerDashboardWidget(RecentResponsesWidget::class)', $source);
+		self::assertStringContainsString('registerDashboardWidget(PinnedFormsWidget::class)', $source);
+	}
+
+	public function testEveryPinRouteIsThePersonsOwn(): void {
+		$source = self::source('Controller/PinController.php');
+		// Count the attribute lines, not the comment that mentions one.
+		self::assertSame(substr_count($source, "\t#[FrontpageRoute("), substr_count($source, "\t#[NoAdminRequired]"));
+		self::assertStringNotContainsString('PublicAccess', $source);
+	}
+}

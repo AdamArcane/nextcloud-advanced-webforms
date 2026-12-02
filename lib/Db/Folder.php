@@ -20,15 +20,24 @@ use OCP\AppFramework\Db\Entity;
  * @method void setName(string $name)
  * @method int getCreatedAt()
  * @method void setCreatedAt(int $createdAt)
+ * @method int getDashboard()
+ * @method void setDashboard(int $dashboard)
  */
 class Folder extends Entity {
 	protected $userId;
 	protected $name;
 	protected $createdAt;
+	/** 1 when its forms show in the Recent responses widget (docs/SCHEMA.md section 26.3), 0 when the person opted out. */
+	protected $dashboard = 1;
 
 	public function __construct() {
 		$this->addType('userId', 'string');
 		$this->addType('name', 'string');
 		$this->addType('createdAt', 'integer');
+		$this->addType('dashboard', 'integer');
+	}
+
+	public function onDashboard(): bool {
+		return $this->getDashboard() === 1;
 	}
 }

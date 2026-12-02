@@ -13,6 +13,7 @@ use OCA\Webforms\Db\EntryMapper;
 use OCA\Webforms\Db\FolderFormMapper;
 use OCA\Webforms\Db\FolderMapper;
 use OCA\Webforms\Db\FormMapper;
+use OCA\Webforms\Db\PinMapper;
 use OCA\Webforms\Db\FormSeenMapper;
 use OCA\Webforms\Db\FormTemplateMapper;
 use OCA\Webforms\Db\FormShare;
@@ -42,6 +43,7 @@ class UserDeletedListener implements IEventListener {
 		private readonly FormTemplateMapper $templates,
 		private readonly FolderMapper $folders,
 		private readonly FolderFormMapper $folderForms,
+		private readonly PinMapper $pins,
 		private readonly LoggerInterface $logger,
 	) {
 	}
@@ -64,6 +66,7 @@ class UserDeletedListener implements IEventListener {
 			// Their saved templates are theirs alone, so they go with them.
 			$this->templates->deleteByOwner($userId);
 			$this->folderForms->deleteByUser($userId);
+			$this->pins->deleteByUser($userId);
 			$this->folders->deleteByUser($userId);
 			$this->entries->anonymizeUser($userId);
 		} catch (\Throwable $e) {

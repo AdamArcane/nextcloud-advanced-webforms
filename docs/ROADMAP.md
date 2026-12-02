@@ -122,7 +122,7 @@ Specified in SCHEMA.md section 23. For tools such as n8n that poll for new respo
 ## Quizzes and scoring (planned, on hold)
 
 Planned 2026-11-20, not started. It would reverse the "calculations" non-goal in SCHEMA.md section 1, so the
-first step is a new SCHEMA.md section (25) with shared scoring fixtures that PHP and TypeScript both pass.
+first step is a new SCHEMA.md section (27) with shared scoring fixtures that PHP and TypeScript both pass.
 
 - **Shape.** Quiz mode is a form setting (`settings.quiz`) plus per-question scoring, not a new field type.
   Pages, rules, actions and the responses view are reused.
@@ -152,20 +152,26 @@ first step is a new SCHEMA.md section (25) with shared scoring fixtures that PHP
 
 Decided 2026-12-02. A Nextcloud Dashboard widget is one class per widget, fixed at app boot, and gives each row a
 single link. So these are separate widgets the person adds and arranges themselves, and the choice of what a click
-does is stored in this app. Needs its own SCHEMA.md section before any code.
+does is stored in this app. Specified in SCHEMA.md section 26, so that is the source of truth.
 
 - **Recent responses (first).** Form title and time, new ones highlighted, each row linking to the single response
   page. Covers every form the person can read, through `FormAccess`, with a hard row limit and an index on
   (form, created). It shows no answer content, because dashboards are often seen on shared screens.
 - **Folder filter.** Each folder has a "Show on dashboard" switch, on by default (opt out), a boolean column in the
-  still unreleased `Version001300`. Forms in no folder are always included. A shared form follows the folder the
-  person filed it in, or counts as unfiled. Folders stay a personal view and never change access.
+  new `Version001400` (`Version001300` shipped in 0.7.2). Forms in no folder are always included. A shared form
+  follows the folder the person filed it in, or counts as unfiled. Folders stay a personal view and never change access.
 - **Pinned forms (first).** A table of user, form, position and target, with the target chosen per pin:
   `responses` (default) or `form` for quick entry. A draft or closed form has no link to fill in, so its row falls
-  back to responses or shows muted. Pins are removed when a share is revoked, a form is deleted, ownership moves or
-  an account is deleted. Pins are not filtered by folder: a pin is already a choice.
+  back to responses or shows muted. Pins go with a deleted form or account. Losing access leaves the pin, hidden
+  until the form is shared again (the folders rule, because leaving a group tells the app nothing). Pins are not
+  filtered by folder: a pin is already a choice.
 - **Recently edited (later, optional).** Rows link to the builder, for owners and editors only. The forms list
   already sorts by last change, so this waits until the first two are in use.
+- **Quick entry** opens the form inside the Forms app (`#/f/<id>/fill`, SCHEMA.md section 26.7), so the person
+  stays in Nextcloud's own page.
+- **Later: quick entry in a modal.** Pinned forms would become a custom widget that opens the form's renderer in a
+  modal on the Dashboard. Not planned now: the in-app page already keeps the person in Nextcloud, and the plain item
+  widget is more stable across 34 and 35. Details and open questions are in SCHEMA.md section 26.5.
 - **Rules.** Reuse the owner API's access checks. Any new public `FormService` method gets a row in
   `PermissionTableTest`. Reviewers see only what they already see.
 - **Branch.** `feature/dashboard-widgets` from `dev`, after the Deck action is merged.

@@ -4,6 +4,7 @@
  */
 
 import { createApp } from 'vue'
+import './publicPage.css'
 import { setEmbedded } from './embedded.ts'
 import PublicApp from './PublicApp.vue'
 
