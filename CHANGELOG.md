@@ -5,6 +5,12 @@
 
 # Changelog
 
+## 0.9.1 - 2026-12-04
+
+- **An embedded form tells your website when a response was sent.** After the server accepts it, the form posts a
+  `webforms:submitted` message to the page around it, so the website can count submissions, for example in its
+  analytics. The message carries no answers.
+
 ## 0.9.0 - 2026-12-02
 
 - **Fill in a form without leaving Nextcloud.** A published form's menu in the sidebar now has **Fill in**. It
