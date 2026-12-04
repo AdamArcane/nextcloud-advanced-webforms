@@ -1790,6 +1790,10 @@ leading `*.` for subdomains (`embed_origins_invalid` otherwise). An empty list a
   `<iframe>` of a fixed height (HTML only, the form scrolls inside it), or the same with a short
   script. The embedded page posts `{ type: "webforms:height", height }` to its parent whenever its
   height changes, and the script sets the frame's height from messages that come from that frame.
+- **Submitted.** After the server accepts a response, the embedded page posts
+  `{ type: "webforms:submitted" }` to its parent, before any redirect. It carries no answers and no
+  entry id. The surrounding website can use it to count the submission, and should check that the message
+  comes from this server's origin.
 - **Look.** The embedded page has a transparent background, so the website shows around the form, and
   it is as tall as the form instead of pinned to the window. It always uses the light theme and the
   light colour scheme: the form cannot see how the website looks, and a browser paints a solid backdrop
