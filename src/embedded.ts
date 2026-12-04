@@ -36,6 +36,18 @@ export function leaveTo(address: string): void {
 /** The message an embedded form sends to the page around it whenever its height changes. */
 export const HEIGHT_MESSAGE = 'webforms:height'
 
+/** The message an embedded form sends to the page around it after a response has been accepted. */
+export const SUBMITTED_MESSAGE = 'webforms:submitted'
+
+/** Tell the page around the frame that a response was sent, for example so it can count it. */
+export function reportSubmitted(): void {
+	if (!embedded || window.parent === window) {
+		return
+	}
+	// No answers and no entry id: the form does not know which site frames it.
+	window.parent.postMessage({ type: SUBMITTED_MESSAGE }, '*')
+}
+
 /** Keep the page around the frame told about the form's height, so its script can fit the frame. */
 export function reportHeight(element: HTMLElement): () => void {
 	if (!embedded || window.parent === window || typeof ResizeObserver === 'undefined') {

@@ -13,7 +13,7 @@ vi.mock('@nextcloud/axios', () => ({ default: { get, post }, isAxiosError: () =>
 vi.mock('@nextcloud/router', () => ({ generateUrl: (path: string) => '/index.php' + path }))
 
 import { fetchPublicForm, submitPublicForm, uploadPublicFile } from './api/public.ts'
-import { isEmbedded, setEmbedded } from './embedded.ts'
+import { isEmbedded, reportSubmitted, setEmbedded, SUBMITTED_MESSAGE } from './embedded.ts'
 
 afterEach(() => {
 	setEmbedded(false)
@@ -46,5 +46,20 @@ describe('the embedded form', () => {
 		expect(get.mock.calls[0][0]).toBe('/index.php/apps/webforms/api/v1/public/contact/embed')
 		expect(post.mock.calls[0][0]).toBe('/index.php/apps/webforms/api/v1/public/contact/embed/submit')
 		expect(post.mock.calls[1][0]).toBe('/index.php/apps/webforms/api/v1/public/contact/embed/upload')
+	})
+})
+
+describe('telling the surrounding page about a response', () => {
+	afterEach(() => vi.unstubAllGlobals())
+
+	it('posts only the message type, and only from inside a frame', () => {
+		const postMessage = vi.fn()
+		vi.spyOn(window, 'parent', 'get').mockReturnValue({ postMessage } as unknown as Window)
+		reportSubmitted()
+		expect(postMessage).not.toHaveBeenCalled()
+		setEmbedded(true)
+		reportSubmitted()
+		expect(postMessage).toHaveBeenCalledWith({ type: SUBMITTED_MESSAGE }, '*')
+		vi.restoreAllMocks()
 	})
 })

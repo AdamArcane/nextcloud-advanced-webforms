@@ -13,7 +13,7 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { ApiError, submitPublicForm } from '../../api/public.ts'
 import { renderedLabelPosition } from '../../layout/labelPosition.ts'
 import { progressColorStyle, progressLabel, progressStyle, submitAlign, submitButtonStyle } from '../../design.ts'
-import { leaveTo } from '../../embedded.ts'
+import { leaveTo, reportSubmitted } from '../../embedded.ts'
 import { ownerImageUrl, publicImageUrl } from '../../images.ts'
 import { visiblePages } from '../../layout/visibleLayout.ts'
 import { evaluateRules } from '../../rules/engine.ts'
@@ -402,6 +402,7 @@ async function onSubmit() {
 		keeping = false
 		forgetProgress()
 		done.value = { message: result.message ?? t('webforms', 'Thank you. Your response has been sent.') }
+		reportSubmitted()
 		if (result.redirect?.startsWith('https://')) {
 			leaveTo(result.redirect)
 		}
