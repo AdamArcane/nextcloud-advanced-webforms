@@ -48,6 +48,25 @@ after-submit action (see the decision below). The work here makes that model com
    same pattern (Talk, Calendar) once there is a clear use.
 7. **Deck action.** Built (SCHEMA.md section 25): a card on a Deck board for each response. Open follow-ups:
    assignees, adding a comment to an existing card, and showing the card that was made on the response.
+8. **Update an existing response.** Asked for by a user (a scan code or link that checks a shared
+   resource, such as a room key or a tub on a shelf, in or out). It happens in our own responses first,
+   and the Tables action follows when it is configured. A form in update mode points at an existing
+   response instead of creating one:
+   - the link carries the response id and a secret token for that response (never the bare id, which
+     would let anyone edit any response), plus any prefilled fields;
+   - a submission applies its fields to that response: respondent answers, hidden fields, `@respondent`
+     and `@submitted`, a constant value (a fixed value such as `Checked out`) and a way to clear a field;
+   - published versions and responses stay immutable, so each update is a history entry on the response
+     (who, when, what changed), which also gives the audit trail for "who had the key";
+   - rules can read the response's current values, so "location required only on check-in" is a normal
+     rule;
+   - the Tables action updates the remembered row instead of adding one (item 4), and Files and the other
+     actions get the same choice to run on an update.
+
+   Open questions: whether update mode requires a signed-in respondent and who may update (the link
+   alone, the owner's editors, a group); how it relates to letting respondents edit their own response
+   later, which should be designed together; and whether the response's status (SCHEMA.md section 20)
+   covers the simple in and out case without field changes.
 
 ## Sharing
 
