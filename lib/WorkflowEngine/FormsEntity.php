@@ -55,7 +55,7 @@ class FormsEntity implements IEntity, IDisplayText, IUrl, IIcon, IContextPortati
 	}
 
 	public function getIcon(): string {
-		return $this->urls->imagePath('webforms', 'app.svg');
+		return $this->urls->imagePath('webforms', 'app-black.svg');
 	}
 
 	public function getEvents(): array {

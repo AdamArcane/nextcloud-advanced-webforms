@@ -180,7 +180,7 @@ Dashboard widgets (docs/SCHEMA.md section 26): Recent responses and Pinned forms
 (`src/dashboard.ts`, `DashboardWidget.vue`, `src/dashboard/rows.ts`) from `DashboardController`'s two read routes,
 not with the Dashboard's item list, because that list hardcodes `target="_blank"` on every row. The widget classes in
 `lib/Dashboard/` are plain `IWidget`s whose `load()` adds the `webforms-dashboard` script, and their header icon is the
-black `img/app.svg` (the Dashboard inverts it in the dark theme). `DashboardService` and `PinService` hold the logic and
+black `img/app-black.svg` (the Dashboard inverts it in the dark theme). `DashboardService` and `PinService` hold the logic and
 `DashboardRows` the decisions that need no server. Pins are rows in `advforms_form_pins` and each folder has a
 `dashboard` switch (both in `Version001400`). The forms list carries each form's `pin`, and the sidebar menus pin,
 unpin, reorder and switch folders (`usePins`, `useFolders`). Quick entry opens `#/f/<id>/fill` (`FillView.vue`, which

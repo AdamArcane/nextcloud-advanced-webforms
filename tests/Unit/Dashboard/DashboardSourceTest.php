@@ -98,11 +98,11 @@ final class DashboardSourceTest extends TestCase {
 	}
 
 	public function testTheHeaderIconIsTheBlackOneBecauseTheDashboardInvertsItInTheDarkTheme(): void {
-		self::assertStringContainsString("'app.svg'", self::source('Dashboard/DashboardLinks.php'));
-		self::assertStringNotContainsString("'app-dark.svg'", self::source('Dashboard/DashboardLinks.php'));
-		$black = file_get_contents(__DIR__ . '/../../../img/app.svg');
+		self::assertStringContainsString("'app-black.svg'", self::source('Dashboard/DashboardLinks.php'));
+		self::assertStringNotContainsString("'app.svg'", self::source('Dashboard/DashboardLinks.php'));
+		$black = file_get_contents(__DIR__ . '/../../../img/app-black.svg');
 		self::assertIsString($black);
-		self::assertStringContainsString('#000', $black, 'img/app.svg is the black icon.');
+		self::assertStringContainsString('#000', $black, 'img/app-black.svg is the black icon.');
 	}
 
 	public function testTheHeaderIconClassHasAStyleBecauseAScriptWidgetsIconIsAClassNotAnImage(): void {
