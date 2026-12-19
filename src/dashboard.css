@@ -9,7 +9,7 @@
  * The icon is black, like the images the Dashboard inverts, and the same filter turns it white in the dark theme.
  */
 .icon-webforms {
-	background-image: url('../img/app.svg');
+	background-image: url('../img/app-black.svg');
 	background-repeat: no-repeat;
 	background-position: center;
 	filter: var(--background-invert-if-dark);
