@@ -108,6 +108,27 @@ Administrators find the server-wide settings under **Administration settings, We
 Emails and webhooks need Nextcloud cron to be working. Forms and responses are stored in the
 Nextcloud database, and uploaded files in the form owner's Files or in the app's own storage.
 
+Links that are written by background jobs, such as `{response_link}` on a Deck card, use the server
+address in `overwrite.cli.url`. If they point at `localhost`, set it to your public address:
+
+```bash
+occ config:system:set overwrite.cli.url --value=https://cloud.example.com
+```
+
+### Server-wide webhooks
+
+To send events from every form to Windmill, n8n or another receiver, enable Nextcloud's Webhook
+Listeners app and register the event through its API, as an administrator:
+
+```bash
+curl -u admin -H "OCS-APIRequest: true" -H "Content-Type: application/json" \
+  https://cloud.example.com/ocs/v2.php/apps/webhook_listeners/api/v1/webhooks \
+  -d '{"httpMethod":"POST","uri":"https://receiver.example.com/hook","event":"OCA\\Webforms\\Event\\EntryCreatedEvent"}'
+```
+
+The other event names are listed in [docs/SCHEMA.md](docs/SCHEMA.md) section 14. The event dropdown of
+the Orchestration Gateway app has a fixed list, so Webforms events do not appear in it.
+
 ## Documentation
 
 - [docs/SCHEMA.md](docs/SCHEMA.md): the form definition format, rules semantics, action pipeline,
