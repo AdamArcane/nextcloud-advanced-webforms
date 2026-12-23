@@ -27,9 +27,9 @@ class DashboardLinks {
 
 	/**
 	 * The header icon. The Dashboard draws it as an image and inverts it in the dark theme, so it has to be the black
-	 * one: `app.svg` is black and `app-dark.svg` is white, and a white one turned black on a dark Dashboard.
+	 * one: `app-black.svg` is black and `app.svg` (the menu icon, which Nextcloud draws on a dark circle) is white, and a white one turned black on a dark Dashboard.
 	 */
 	public function icon(): string {
-		return $this->urls->getAbsoluteURL($this->urls->imagePath('webforms', 'app.svg'));
+		return $this->urls->getAbsoluteURL($this->urls->imagePath('webforms', 'app-black.svg'));
 	}
 }

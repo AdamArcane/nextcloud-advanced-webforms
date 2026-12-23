@@ -2473,7 +2473,7 @@ what: every row is something the person already has access to in the app (sectio
   app's own translations, the time as a relative time, and the links as the app's own address with a hash route
   (`#/f/<id>/responses/<entryId>`, `#/f/<id>/responses`, `#/f/<id>/fill`, `#/f/<id>`). Rows are read again every
   60 seconds while the Dashboard is open and visible, and a refresh that fails keeps the rows already shown.
-- **Icon.** The header icon is `img/app.svg`, the black one. The Dashboard draws a widget's `icon_url` as an image
+- **Icon.** The header icon is `img/app-black.svg`, the black one. The Dashboard draws a widget's `icon_url` as an image
   and inverts it in Nextcloud's dark theme, so a white icon turns black there.
 - **Empty.** A widget with nothing to show says so (no responses yet, nothing pinned), and has a button to the app.
 - **No server switch.** The widgets show only what the app already shows, so they need no policy setting
