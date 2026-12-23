@@ -1,0 +1,4310 @@
+# SPDX-FileCopyrightText: 2026 ArcaneX
+# SPDX-License-Identifier: AGPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: Advanced Webforms\n"
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "({n} on the waiting list)"
+msgstr "({n} auf der Warteliste)"
+
+msgid "(signature)"
+msgstr "(Unterschrift)"
+
+msgid "{count} answer"
+msgid_plural "{count} answers"
+msgstr[0] "{count} Antwort"
+msgstr[1] "{count} Antworten"
+
+msgid "{count} answer to {question} was not imported."
+msgid_plural "{count} answers to {question} were not imported."
+msgstr[0] "{count} Antwort auf {question} wurde nicht importiert."
+msgstr[1] "{count} Antworten auf {question} wurden nicht importiert."
+
+msgid "{count} column filled"
+msgid_plural "{count} columns filled"
+msgstr[0] "{count} Spalte ausgefüllt"
+msgstr[1] "{count} Spalten ausgefüllt"
+
+msgid "{count} existing responses are older than this and will be deleted."
+msgstr "{count} vorhandene Antworten sind älter als dieser Zeitraum und werden gelöscht."
+
+msgid "{count} field"
+msgid_plural "{count} fields"
+msgstr[0] "{count} Feld"
+msgstr[1] "{count} Felder"
+
+msgid "{count} file uploaded to {question} stays in the Forms app and was not copied."
+msgid_plural "{count} files uploaded to {question} stay in the Forms app and were not copied."
+msgstr[0] "{count} zu {question} hochgeladene Datei verbleibt in der Forms-App und wurde nicht kopiert."
+msgstr[1] "{count} zu {question} hochgeladene Dateien verbleiben in der Forms-App und wurden nicht kopiert."
+
+msgid "{count} form of yours, with or without its responses."
+msgid_plural "{count} forms of yours, with or without their responses."
+msgstr[0] "{count} eigenes Formular, mit oder ohne Antworten."
+msgstr[1] "{count} deiner Formulare, mit oder ohne Antworten."
+
+msgid "{count} optional question skipped."
+msgid_plural "{count} optional questions skipped."
+msgstr[0] "{count} optionale Frage übersprungen."
+msgstr[1] "{count} optionale Fragen übersprungen."
+
+msgid "{count} place left"
+msgid_plural "{count} places left"
+msgstr[0] "{count} Platz frei"
+msgstr[1] "{count} Plätze frei"
+
+msgid "{count} response"
+msgid_plural "{count} responses"
+msgstr[0] "{count} Antwort"
+msgstr[1] "{count} Antworten"
+
+msgid "{count} response on the waiting list."
+msgid_plural "{count} responses on the waiting list."
+msgstr[0] "{count} Antwort auf der Warteliste."
+msgstr[1] "{count} Antworten auf der Warteliste."
+
+msgid "{done} of {all} responses"
+msgstr "{done} von {all} Antworten"
+
+msgid "{label} (copy)"
+msgstr "{label} (Kopie)"
+
+msgid "{n} columns"
+msgstr "{n} Spalten"
+
+msgid "{n} emails or webhooks could not be sent."
+msgstr "{n} E-Mails oder Webhooks konnten nicht gesendet werden."
+
+msgid "{n} matching responses"
+msgstr "{n} passende Antworten"
+
+msgid "{n} of {all} responses"
+msgstr "{n} von {all} Antworten"
+
+msgid "{n} responses"
+msgstr "{n} Antworten"
+
+msgid "{n} selected"
+msgstr "{n} ausgewählt"
+
+msgid "{n} selected responses"
+msgstr "{n} ausgewählte Antworten"
+
+msgid "{name} becomes the owner. You stay on as an editor, but you can no longer manage who it is shared with, delete it, or change where files and Tables rows go. Only they can give it back."
+msgstr "{name} übernimmt das Formular. Du kannst es weiterhin bearbeiten, aber nicht mehr die Freigaben verwalten, das Formular löschen oder die Speicherorte für Dateien und Tabellenzeilen ändern. Nur diese Person kann es zurückübertragen."
+
+msgid "{name} cannot own forms."
+msgstr "{name} kann keine Formulare besitzen."
+
+msgid "{name} changed this form at {when}. Your changes are not saved yet."
+msgstr "{name} hat dieses Formular um {when} geändert. Deine Änderungen sind noch nicht gespeichert."
+
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "{question} allowed an \"other\" answer. That has no equivalent, so those answers are not imported."
+msgstr "{question} erlaubte die Antwort „Sonstiges“. Dafür gibt es keine Entsprechung, daher werden diese Antworten nicht importiert."
+
+msgid "{question} checked the answer against a pattern. That has no equivalent, so it is a plain text field."
+msgstr "{question} prüfte die Antwort anhand eines Musters. Dafür gibt es keine Entsprechung, daher wird ein einfaches Textfeld verwendet."
+
+msgid "{question} has no options and was left out."
+msgstr "{question} hat keine Optionen und wurde ausgelassen."
+
+msgid "{question} has too many options and was left out."
+msgstr "{question} hat zu viele Optionen und wurde ausgelassen."
+
+msgid "{question} is of a type that has no equivalent and was left out."
+msgstr "{question} hat einen Feldtyp ohne Entsprechung und wurde ausgelassen."
+
+msgid "{question} shuffled its options. That has no equivalent."
+msgstr "{question} zeigte die Optionen in zufälliger Reihenfolge an. Dafür gibt es keine Entsprechung."
+
+msgid "{question} was kept, but its uploaded files stay in the Forms app and are not copied."
+msgstr "{question} wurde übernommen, aber die hochgeladenen Dateien verbleiben in der Forms-App und werden nicht kopiert."
+
+msgid "{question} was only shown after a certain answer. It is now always shown and not required."
+msgstr "{question} wurde nur nach einer bestimmten Antwort angezeigt. Die Frage wird jetzt immer angezeigt und ist optional."
+
+msgid "{responses} of {count} response."
+msgid_plural "{responses} of {count} responses."
+msgstr[0] "{responses} von {count} Antwort."
+msgstr[1] "{responses} von {count} Antworten."
+
+msgid "{title} template"
+msgstr "Vorlage {title}"
+
+msgid "%1$s submitted %2$s"
+msgstr "%1$s hat %2$s gesendet"
+
+msgid "%n field"
+msgid_plural "%n fields"
+msgstr[0] "%n Feld"
+msgstr[1] "%n Felder"
+
+msgid "%n new response"
+msgid_plural "%n new responses"
+msgstr[0] "%n neue Antwort"
+msgstr[1] "%n neue Antworten"
+
+msgid "%n new since your last visit"
+msgid_plural "%n new since your last visit"
+msgstr[0] "%n neu seit deinem letzten Besuch"
+msgstr[1] "%n neu seit deinem letzten Besuch"
+
+msgid "%n response"
+msgid_plural "%n responses"
+msgstr[0] "%n Antwort"
+msgstr[1] "%n Antworten"
+
+msgid "%n response has a status you deleted. Saving takes the status off it."
+msgid_plural "%n responses have a status you deleted. Saving takes the status off them."
+msgstr[0] "%n Antwort hat einen von dir gelöschten Status. Beim Speichern wird der Status entfernt."
+msgstr[1] "%n Antworten haben einen von dir gelöschten Status. Beim Speichern wird der Status entfernt."
+
+msgid "%n star"
+msgid_plural "%n stars"
+msgstr[0] "%n Stern"
+msgstr[1] "%n Sterne"
+
+msgid "%s was closed"
+msgstr "%s wurde geschlossen"
+
+msgid "%s was published"
+msgstr "%s wurde veröffentlicht"
+
+msgid "%s was reopened"
+msgstr "%s wurde wieder geöffnet"
+
+msgid "%s was unpublished"
+msgstr "Veröffentlichung von %s wurde aufgehoben"
+
+msgid "$"
+msgstr "$"
+
+msgid "1 means the last date must be after the first. 0 allows the same day."
+msgstr "1 bedeutet, dass das Enddatum nach dem Startdatum liegen muss. 0 erlaubt denselben Tag."
+
+msgid "A condition needs a valid value to compare against."
+msgstr "Eine Bedingung benötigt einen gültigen Vergleichswert."
+
+msgid "A condition reads a field that has no answer."
+msgstr "Eine Bedingung verwendet ein Feld ohne Antwort."
+
+msgid "A condition uses a comparison this field does not support."
+msgstr "Eine Bedingung verwendet einen Vergleich, den dieses Feld nicht unterstützt."
+
+msgid "A condition uses a field that no longer exists."
+msgstr "Eine Bedingung verwendet ein Feld, das nicht mehr vorhanden ist."
+
+msgid "A day and a time in one answer"
+msgstr "Datum und Uhrzeit in einer Antwort"
+
+msgid "A default that is the same as the recipient is left out, since replies would only come back to where the email went."
+msgstr "Ein Standardwert, der mit dem Empfänger übereinstimmt, wird ausgelassen, da Antworten sonst an die ursprüngliche Empfängeradresse zurückgehen würden."
+
+msgid "A first and a last day"
+msgstr "Start- und Enddatum"
+
+msgid "A form can have up to {max} actions."
+msgstr "Ein Formular kann bis zu {max} Aktionen enthalten."
+
+msgid "A form that reaches this shows its closed message. Two people sending at the same moment can go one over."
+msgstr "Ein Formular, das diese Grenze erreicht, zeigt die Meldung für geschlossene Formulare an. Wenn zwei Personen gleichzeitig absenden, kann die Grenze um eine Antwort überschritten werden."
+
+msgid "A form you exported from Advanced Webforms, or one from a backup."
+msgstr "Ein aus Advanced Webforms exportiertes Formular oder eines aus einer Sicherung."
+
+msgid "A grid of numbers has no equivalent, so {question} was left out."
+msgstr "Für ein Zahlenraster gibt es keine Entsprechung, daher wurde {question} ausgelassen."
+
+msgid "A grid: one choice per question"
+msgstr "Raster: eine Auswahl pro Frage"
+
+msgid "A group lets you mix 'all' and 'any' conditions"
+msgstr "In einer Gruppe kannst du UND- und ODER-Bedingungen kombinieren."
+
+msgid "A group of conditions is empty or nested too deeply."
+msgstr "Eine Bedingungsgruppe ist leer oder zu tief verschachtelt."
+
+msgid "A hidden value is never shown, so a rule cannot show, hide or require it."
+msgstr "Ein versteckter Wert wird nie angezeigt. Daher kann eine Regel ihn weder ein- noch ausblenden oder als Pflichtfeld festlegen."
+
+msgid "A hidden value is never shown, so rules cannot act on it. Other fields can use it in their rules."
+msgstr "Ein versteckter Wert wird nie angezeigt. Regeln können daher nicht auf ihn angewendet werden. Andere Felder können ihn in ihren Regeln verwenden."
+
+msgid "A label no longer exists on the board. Remove it."
+msgstr "Ein Schlagwort ist auf dem Board nicht mehr vorhanden. Entferne es."
+
+msgid "A line between sections"
+msgstr "Eine Trennlinie zwischen Abschnitten"
+
+msgid "A list replaces the options above. It is copied into this field, so you can still edit it."
+msgstr "Eine Liste ersetzt die obigen Optionen. Sie wird in dieses Feld kopiert und kann dort weiter bearbeitet werden."
+
+msgid "A mapped column no longer exists in the table."
+msgstr "Eine zugeordnete Spalte ist in der Tabelle nicht mehr vorhanden."
+
+msgid "A message or a longer answer"
+msgstr "Eine Nachricht oder eine längere Antwort"
+
+msgid "A name or a short answer"
+msgstr "Ein Name oder eine kurze Antwort"
+
+msgid "A note can be up to {max} characters."
+msgstr "Eine Notiz darf bis zu {max} Zeichen enthalten."
+
+msgid "A number on a line, such as 0 to 10"
+msgstr "Eine Zahl auf einer Skala, beispielsweise von 0 bis 10"
+
+msgid "A picture from your Files or a web address"
+msgstr "Ein Bild aus deinen Dateien oder eine Webadresse"
+
+msgid "A picture in your Files, or the address of one on another site, starting with https://."
+msgstr "Ein Bild aus deinen Dateien oder die Adresse eines Bildes auf einer anderen Website, beginnend mit https://."
+
+msgid "A published field used this ID before it was deleted, so it cannot be used again."
+msgstr "Ein veröffentlichtes Feld verwendete diese ID vor seiner Löschung. Sie kann daher nicht erneut verwendet werden."
+
+msgid "A rating, what worked and what did not."
+msgstr "Eine Bewertung: Was hat funktioniert und was nicht?"
+
+msgid "A respondent can see and change this value in the link or the page. Do not use it for anything that must not be faked."
+msgstr "Teilnehmende können diesen Wert im Link oder auf der Seite sehen und ändern. Verwende ihn nicht für Angaben, die nicht manipulierbar sein dürfen."
+
+msgid "A response to %s was deleted"
+msgstr "Eine Antwort auf %s wurde gelöscht"
+
+msgid "A response to %s was moved off the waiting list"
+msgstr "Eine Antwort auf %s wurde von der Warteliste genommen"
+
+msgid "A secret is set"
+msgstr "Ein Geheimschlüssel ist festgelegt"
+
+msgid "A server can have up to {max} statuses."
+msgstr "Ein Server kann bis zu {max} Status enthalten."
+
+msgid "A short address that is easy to read out or print. It comes after {base}"
+msgstr "Eine kurze Adresse, die sich leicht vorlesen oder ausdrucken lässt. Sie folgt auf {base}"
+
+msgid "A single yes or no"
+msgstr "Eine einzelne Ja-/Nein-Antwort"
+
+msgid "A small calculation the browser does in the background. Nothing is shown, no account is needed, and no data leaves your server."
+msgstr "Eine kleine Berechnung, die der Browser im Hintergrund ausführt. Es wird nichts angezeigt, kein Konto ist erforderlich und keine Daten verlassen deinen Server."
+
+msgid "A time range has no equivalent, so {question} was left out."
+msgstr "Für einen Uhrzeitbereich gibt es keine Entsprechung, daher wurde {question} ausgelassen."
+
+msgid "A title for a section"
+msgstr "Eine Überschrift für einen Abschnitt"
+
+msgid "A web address, checked to be one"
+msgstr "Eine Webadresse mit Gültigkeitsprüfung"
+
+msgid "Above"
+msgstr "Oberhalb"
+
+msgid "above the field"
+msgstr "oberhalb des Feldes"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour of new forms"
+msgstr "Akzentfarbe neuer Formulare"
+
+msgid "Accepted types"
+msgstr "Zulässige Typen"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Account to transfer the form to"
+msgstr "Konto, an das das Formular übertragen werden soll"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Add ?field_id=value to the form link to fill a field when it opens, for example to track where people came from. Each field shows its parameter."
+msgstr "Füge ?field_id=value zum Formularlink hinzu, um beim Öffnen ein Feld vorauszufüllen, etwa um die Herkunft der Teilnehmenden zu erfassen. Jedes Feld zeigt seinen Parameter an."
+
+msgid "Add a card to Deck"
+msgstr "Karte zu Deck hinzufügen"
+
+msgid "Add a field beside this one"
+msgstr "Feld neben diesem Feld hinzufügen"
+
+msgid "Add a field here"
+msgstr "Feld hier hinzufügen"
+
+msgid "Add a line to a CSV file"
+msgstr "Zeile zu einer CSV-Datei hinzufügen"
+
+msgid "Add a person or group"
+msgstr "Person oder Gruppe hinzufügen"
+
+msgid "Add a row to Tables"
+msgstr "Zeile zu Tables hinzufügen"
+
+msgid "Add a status"
+msgstr "Status hinzufügen"
+
+msgid "Add all answers"
+msgstr "Alle Antworten hinzufügen"
+
+msgid "Add an action"
+msgstr "Aktion hinzufügen"
+
+msgid "Add another input field first. Rules react to the answers in other fields."
+msgstr "Füge zuerst ein weiteres Eingabefeld hinzu. Regeln reagieren auf Antworten in anderen Feldern."
+
+msgid "Add at least one option."
+msgstr "Füge mindestens eine Option hinzu."
+
+msgid "Add condition"
+msgstr "Bedingung hinzufügen"
+
+msgid "Add field"
+msgstr "Feld hinzufügen"
+
+msgid "Add from one of your forms"
+msgstr "Aus einem deiner Formulare hinzufügen"
+
+msgid "Add group"
+msgstr "Gruppe hinzufügen"
+
+msgid "Add link to response"
+msgstr "Link zur Antwort hinzufügen"
+
+msgid "Add option"
+msgstr "Option hinzufügen"
+
+msgid "Add page"
+msgstr "Seite hinzufügen"
+
+msgid "Add rule"
+msgstr "Regel hinzufügen"
+
+msgid "Add some questions to the form first, there is nothing to store yet."
+msgstr "Füge zuerst Fragen zum Formular hinzu. Es gibt noch nichts zu speichern."
+
+msgid "Add some questions to the form first."
+msgstr "Füge zuerst Fragen zum Formular hinzu."
+
+msgid "Add some text."
+msgstr "Füge Text hinzu."
+
+msgid "Add template"
+msgstr "Vorlage hinzufügen"
+
+msgid "Add this to the form link to fill the field when it opens. It is the field ID above."
+msgstr "Füge dies zum Formularlink hinzu, um das Feld beim Öffnen vorauszufüllen. Es entspricht der Feld-ID oben."
+
+msgid "Add your first field. You can put several fields side by side later."
+msgstr "Füge dein erstes Feld hinzu. Später kannst du mehrere Felder nebeneinander anordnen."
+
+msgid "Add your own fields from scratch."
+msgstr "Eigene Felder von Grund auf hinzufügen"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Address line 2"
+msgstr "Adresszusatz"
+
+msgid "Adds a last step that lists what was entered, with a button to change each page, and the Send button moves there. A long summary scrolls inside its own box."
+msgstr "Fügt einen letzten Schritt hinzu, der alle Eingaben auflistet und für jede Seite eine Schaltfläche zum Ändern bietet. Die Schaltfläche „Senden“ wird dorthin verschoben. Eine lange Zusammenfassung lässt sich in einem eigenen Bereich scrollen."
+
+msgid "Adds an answer to the end of the body. \"All answers\" adds {placeholder}, which becomes a list of every question the person answered, with its label."
+msgstr "Fügt eine Antwort am Ende des Nachrichtentextes hinzu. „Alle Antworten“ fügt {placeholder} hinzu. Dieser Platzhalter wird durch eine Liste aller beantworteten Fragen mit ihrer Beschriftung ersetzt."
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "Advanced Webforms"
+msgstr "Advanced Webforms"
+
+msgid "Advanced Webforms settings"
+msgstr "Einstellungen für Advanced Webforms"
+
+msgid "After someone sends the form"
+msgstr "Nach dem Absenden des Formulars"
+
+msgid "After the closing time the form shows the message when closed."
+msgstr "Nach dem Schließzeitpunkt zeigt das Formular die Meldung für geschlossene Formulare an."
+
+msgid "Afternoon"
+msgstr "Nachmittag"
+
+msgid "Agree to a text, with links"
+msgstr "Einem Text mit Links zustimmen"
+
+msgid "Alignment"
+msgstr "Ausrichtung"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All {n} matching responses are selected"
+msgstr "Alle {n} passenden Antworten sind ausgewählt"
+
+msgid "All {n} responses"
+msgstr "Alle {n} Antworten"
+
+msgid "All forms"
+msgstr "Alle Formulare"
+
+msgid "All responses"
+msgstr "Alle Antworten"
+
+msgid "Allergies"
+msgstr "Allergien"
+
+msgid "Allow more than one response per person"
+msgstr "Mehrere Antworten pro Person zulassen"
+
+msgid "Allow other websites to show this form in a frame"
+msgstr "Anderen Websites erlauben, dieses Formular in einem Frame anzuzeigen"
+
+msgid "Allow read-only API access"
+msgstr "Schreibgeschützten API-Zugriff erlauben"
+
+msgid "Allow several answers in a row"
+msgstr "Mehrere Antworten in einer Zeile zulassen"
+
+msgid "Allowed actions"
+msgstr "Zulässige Aktionen"
+
+msgid "Allowed websites"
+msgstr "Zulässige Websites"
+
+msgid "Allowed websites (one per line)"
+msgstr "Zulässige Websites (eine pro Zeile)"
+
+msgid "Also applies to: {fields}"
+msgstr "Gilt auch für: {fields}"
+
+msgid "Also import the responses"
+msgstr "Auch die Antworten importieren"
+
+msgid "Always above the field."
+msgstr "Immer oberhalb des Feldes."
+
+msgid "An administrator has switched off every kind of action on this server."
+msgstr "Die Administration hat alle Aktionsarten auf diesem Server deaktiviert."
+
+msgid "An answer does not fit its column. Choose a different answer or column."
+msgstr "Eine Antwort passt nicht zu ihrer Spalte. Wähle eine andere Antwort oder Spalte."
+
+msgid "An earlier message or redirect always applies, so this one is never shown. Give the earlier one a condition, or move this one up."
+msgstr "Eine frühere Meldung oder Weiterleitung gilt immer, sodass diese nie angezeigt wird. Lege für die frühere Aktion eine Bedingung fest oder verschiebe diese Aktion nach oben."
+
+msgid "An editor builds and publishes the form and works with its responses. A reviewer can only read responses, sort them with statuses and notes, and download them."
+msgstr "Bearbeiter erstellen und veröffentlichen das Formular und bearbeiten dessen Antworten. Prüfer können Antworten nur lesen, mit Status und Notizen versehen und herunterladen."
+
+msgid "An email action's own reply-to and sender name win over the defaults above."
+msgstr "Die für eine E-Mail-Aktion festgelegte Antwortadresse und der Absendername haben Vorrang vor den obigen Standardwerten."
+
+msgid "and"
+msgstr "und"
+
+msgid "Anonymous"
+msgstr "Anonym"
+
+msgid "Another field already uses this ID."
+msgstr "Ein anderes Feld verwendet bereits diese ID."
+
+msgid "Another form already uses this address."
+msgstr "Ein anderes Formular verwendet bereits diese Adresse."
+
+msgid "Answer"
+msgstr "Antwort"
+
+msgid "Answers (the columns)"
+msgstr "Antworten (die Spalten)"
+
+msgid "Answers are kept in the browser as they are typed, for up to 30 days, and come back when the form is opened again on the same device. A line under the buttons tells people so. Nothing reaches you until the form is sent. Uploaded files are not kept. Leave this off for forms that are filled in on shared computers."
+msgstr "Antworten werden bei der Eingabe bis zu 30 Tage im Browser gespeichert und beim erneuten Öffnen des Formulars auf demselben Gerät wiederhergestellt. Ein Hinweis unter den Schaltflächen informiert darüber. Bis zum Absenden erhältst du keine Daten. Hochgeladene Dateien werden nicht gespeichert. Deaktiviere diese Funktion bei Formularen, die auf gemeinsam genutzten Computern ausgefüllt werden."
+
+msgid "Any"
+msgstr "Beliebig"
+
+msgid "any moment now"
+msgstr "jeden Moment"
+
+msgid "Anyone"
+msgstr "Alle Personen"
+
+msgid "Anyone who guesses a custom address can open the form, unlike the random link."
+msgstr "Anders als beim zufälligen Link kann jeder, der die benutzerdefinierte Adresse errät, das Formular öffnen."
+
+msgid "Anyone who guesses this address can open the form. The original link keeps working too. If you change or remove the address, links and QR codes that use it stop working."
+msgstr "Jeder, der diese Adresse errät, kann das Formular öffnen. Der ursprüngliche Link funktioniert weiterhin. Wenn du die Adresse änderst oder entfernst, funktionieren die zugehörigen Links und QR-Codes nicht mehr."
+
+msgid "Anyone who opens the link or the custom address is asked for a password first. Enter a new one to change it. Everyone who already got in is asked again."
+msgstr "Wer den Link oder die benutzerdefinierte Adresse öffnet, muss zuerst ein Passwort eingeben. Gib ein neues Passwort ein, um es zu ändern. Personen, die bereits Zugriff hatten, werden erneut danach gefragt."
+
+msgid "Anything else we should know?"
+msgstr "Gibt es noch etwas, das wir wissen sollten?"
+
+msgid "API"
+msgstr "API"
+
+msgid "App only"
+msgstr "Nur App"
+
+msgid "Applies to forms you create from now on."
+msgstr "Gilt für Formulare, die du ab jetzt erstellst."
+
+msgid "Applies to people who are not logged in. Form owners can turn the check off for a single form. Every form also has a hidden trap field, a minimum fill time and a rate limit."
+msgstr "Gilt für nicht angemeldete Personen. Eigentümer können die Prüfung für einzelne Formulare deaktivieren. Jedes Formular enthält außerdem ein verstecktes Fangfeld, eine Mindest-Ausfüllzeit und eine Begrenzung der Anfragen."
+
+msgid "Archive"
+msgstr "Archivieren"
+
+msgid "Archive form"
+msgstr "Formular archivieren"
+
+msgid "Archived"
+msgstr "Archiviert"
+
+msgid "Archives (zip, 7z)"
+msgstr "Archive (zip, 7z)"
+
+msgid "Ask for a password before the form opens. It applies to the link and to the custom address."
+msgstr "Vor dem Öffnen des Formulars ein Passwort abfragen. Dies gilt für den Link und die benutzerdefinierte Adresse."
+
+msgid "Ask people to pass the spam check"
+msgstr "Spam-Prüfung verlangen"
+
+msgid "Attach files to the response"
+msgstr "Dateien an die Antwort anhängen"
+
+msgid "Attempt {n}"
+msgstr "Versuch {n}"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Australian states"
+msgstr "Australische Bundesstaaten"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Average"
+msgstr "Durchschnitt"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Bar"
+msgstr "Balken"
+
+msgid "Basic markdown works: bold, italic, lists and links."
+msgstr "Einfaches Markdown wird unterstützt: fett, kursiv, Listen und Links."
+
+msgid "Basics"
+msgstr "Grundlagen"
+
+msgid "Beside"
+msgstr "Daneben"
+
+msgid "beside the field"
+msgstr "neben dem Feld"
+
+msgid "Billing"
+msgstr "Rechnungsstellung"
+
+msgid "Blank form"
+msgstr "Leeres Formular"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Board"
+msgstr "Board"
+
+msgid "Body"
+msgstr "Nachrichtentext"
+
+msgid "Build forms with conditional fields and flexible layouts. Responses stay on your server."
+msgstr "Erstelle Formulare mit bedingten Feldern und flexiblen Layouts. Antworten bleiben auf deinem Server."
+
+msgid "Built-in (recommended)"
+msgstr "Integriert (empfohlen)"
+
+msgid "busiest day: {n}"
+msgstr "stärkster Tag: {n}"
+
+msgid "busiest month: {n}"
+msgstr "stärkster Monat: {n}"
+
+msgid "Buttons and highlights"
+msgstr "Schaltflächen und Hervorhebungen"
+
+msgid "Call a webhook"
+msgstr "Webhook aufrufen"
+
+msgid "Canadian provinces"
+msgstr "Kanadische Provinzen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cannot be filled by a form"
+msgstr "Kann nicht durch ein Formular ausgefüllt werden"
+
+msgid "Canvas width"
+msgstr "Breite des Arbeitsbereichs"
+
+msgid "Card description (optional)"
+msgstr "Kartenbeschreibung (optional)"
+
+msgid "Card title"
+msgstr "Kartentitel"
+
+msgid "Cards"
+msgstr "Karten"
+
+msgid "Cards are added as you, at the end of the list, so you need to be allowed to edit the board. Each response becomes one card."
+msgstr "Karten werden in deinem Namen am Ende der Liste hinzugefügt. Du benötigst daher Bearbeitungsrechte für das Board. Aus jeder Antwort entsteht eine Karte."
+
+msgid "Center"
+msgstr "Zentriert"
+
+msgid "Change ID"
+msgstr "ID ändern"
+
+msgid "Change password"
+msgstr "Passwort ändern"
+
+msgid "Checkbox"
+msgstr "Kontrollkästchen"
+
+msgid "Checked to be a phone number"
+msgstr "Prüfung auf gültige Telefonnummer"
+
+msgid "Checked to be an email address"
+msgstr "Prüfung auf gültige E-Mail-Adresse"
+
+msgid "Checking that you are not a bot…"
+msgstr "Es wird geprüft, ob du kein Bot bist …"
+
+msgid "Choice"
+msgstr "Auswahl"
+
+msgid "Choices"
+msgstr "Auswahlmöglichkeiten"
+
+msgid "Choices are matched by their label or value. Separate several with commas."
+msgstr "Auswahlmöglichkeiten werden anhand ihrer Beschriftung oder ihres Wertes zugeordnet. Trenne mehrere durch Kommas."
+
+msgid "Choose"
+msgstr "Auswählen"
+
+msgid "Choose {name}"
+msgstr "{name} auswählen"
+
+msgid "Choose a file"
+msgstr "Datei auswählen"
+
+msgid "Choose a folder for the CSV file"
+msgstr "Ordner für die CSV-Datei auswählen"
+
+msgid "Choose a folder for the uploaded files"
+msgstr "Ordner für die hochgeladenen Dateien auswählen"
+
+msgid "Choose a form"
+msgstr "Formular auswählen"
+
+msgid "Choose a picture"
+msgstr "Bild auswählen"
+
+msgid "Choose a picture from your Files (PNG, JPEG, GIF or WebP), or give an address that starts with https://."
+msgstr "Wähle ein Bild aus deinen Dateien (PNG, JPEG, GIF oder WebP) oder gib eine mit https:// beginnende Adresse an."
+
+msgid "Choose a valid colour."
+msgstr "Wähle eine gültige Farbe."
+
+msgid "Choose an answer for at least one column. Answers that are empty are left out, and columns marked * are required by Tables."
+msgstr "Wähle für mindestens eine Spalte eine Antwort aus. Leere Antworten werden ausgelassen. Mit * markierte Spalten sind in Tables Pflichtfelder."
+
+msgid "Choose at least"
+msgstr "Mindestens auswählen"
+
+msgid "Choose at most"
+msgstr "Höchstens auswählen"
+
+msgid "Choose columns"
+msgstr "Spalten auswählen"
+
+msgid "Choose files"
+msgstr "Dateien auswählen"
+
+msgid "Choose folder"
+msgstr "Ordner auswählen"
+
+msgid "Choose from Files"
+msgstr "Aus Dateien auswählen"
+
+msgid "Choose one of the available options."
+msgstr "Wähle eine der verfügbaren Optionen."
+
+msgid "Choose this folder"
+msgstr "Diesen Ordner auswählen"
+
+msgid "Choose what happens next. Background actions run after the response is saved, so a slow mail server or website never holds up the respondent."
+msgstr "Lege fest, was als Nächstes geschieht. Hintergrundaktionen werden nach dem Speichern der Antwort ausgeführt, damit ein langsamer Mailserver oder eine langsame Website Teilnehmende nicht aufhält."
+
+msgid "Choose what to show"
+msgstr "Anzuzeigende Inhalte auswählen"
+
+msgid "Choose which answer goes in at least one column."
+msgstr "Wähle für mindestens eine Spalte die zugehörige Antwort aus."
+
+msgid "Choose which kinds of files this field accepts."
+msgstr "Wähle die Dateitypen aus, die dieses Feld akzeptiert."
+
+msgid "Choose who should receive this email."
+msgstr "Wähle aus, wer diese E-Mail erhalten soll."
+
+msgid "City"
+msgstr "Ort"
+
+msgid "Clear"
+msgstr "Leeren"
+
+msgid "Clear filters"
+msgstr "Filter zurücksetzen"
+
+msgid "Clear selection"
+msgstr "Auswahl aufheben"
+
+msgid "Closed"
+msgstr "Geschlossen"
+
+msgid "Closes"
+msgstr "Schließt"
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Collaborators"
+msgstr "Mitwirkende"
+
+msgid "Collect attendee details and consent."
+msgstr "Teilnehmerdaten und Einwilligungen erfassen."
+
+msgid "Colour"
+msgstr "Farbe"
+
+msgid "Colour of status {n}"
+msgstr "Farbe von Status {n}"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Comment (optional)"
+msgstr "Kommentar (optional)"
+
+msgid "Comparison"
+msgstr "Vergleich"
+
+msgid "Conditional"
+msgstr "Bedingt"
+
+msgid "Consent"
+msgstr "Einwilligung"
+
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+msgid "Contact us"
+msgstr "Kontakt aufnehmen"
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copy code"
+msgstr "Code kopieren"
+
+msgid "Copy link"
+msgstr "Link kopieren"
+
+msgid "Copy of {title}"
+msgstr "Kopie von {title}"
+
+msgid "Copy this secret now. It will not be shown again."
+msgstr "Kopiere diesen Geheimschlüssel jetzt. Er wird nicht erneut angezeigt."
+
+msgid "Could not change the archive state. Try again."
+msgstr "Archivierungsstatus konnte nicht geändert werden. Versuche es erneut."
+
+msgid "Could not change the folder."
+msgstr "Ordner konnte nicht geändert werden."
+
+msgid "Could not change the status of the responses."
+msgstr "Status der Antworten konnte nicht geändert werden."
+
+msgid "Could not change the status."
+msgstr "Status konnte nicht geändert werden."
+
+msgid "Could not change who the form is shared with. Please try again."
+msgstr "Freigaben des Formulars konnten nicht geändert werden. Bitte versuche es erneut."
+
+msgid "Could not create a secret. Try again."
+msgstr "Geheimschlüssel konnte nicht erstellt werden. Versuche es erneut."
+
+msgid "Could not create the form."
+msgstr "Formular konnte nicht erstellt werden."
+
+msgid "Could not create the table. Try again."
+msgstr "Tabelle konnte nicht erstellt werden. Versuche es erneut."
+
+msgid "Could not delete the folder."
+msgstr "Ordner konnte nicht gelöscht werden."
+
+msgid "Could not delete the response."
+msgstr "Antwort konnte nicht gelöscht werden."
+
+msgid "Could not delete the responses."
+msgstr "Antworten konnten nicht gelöscht werden."
+
+msgid "Could not delete the template."
+msgstr "Vorlage konnte nicht gelöscht werden."
+
+msgid "Could not duplicate the form."
+msgstr "Formular konnte nicht dupliziert werden."
+
+msgid "Could not import the form."
+msgstr "Formular konnte nicht importiert werden."
+
+msgid "Could not import this form."
+msgstr "Dieses Formular konnte nicht importiert werden."
+
+msgid "Could not leave the form."
+msgstr "Formular konnte nicht verlassen werden."
+
+msgid "Could not load"
+msgstr "Laden fehlgeschlagen"
+
+msgid "Could not load more responses."
+msgstr "Weitere Antworten konnten nicht geladen werden."
+
+msgid "Could not load or update the deliveries."
+msgstr "Zustellungen konnten nicht geladen oder aktualisiert werden."
+
+msgid "Could not load that board. Try again later."
+msgstr "Dieses Board konnte nicht geladen werden. Versuche es später erneut."
+
+msgid "Could not load the deliveries."
+msgstr "Zustellungen konnten nicht geladen werden."
+
+msgid "Could not load the response."
+msgstr "Antwort konnte nicht geladen werden."
+
+msgid "Could not load the responses."
+msgstr "Antworten konnten nicht geladen werden."
+
+msgid "Could not load the settings."
+msgstr "Einstellungen konnten nicht geladen werden."
+
+msgid "Could not load the summary."
+msgstr "Zusammenfassung konnte nicht geladen werden."
+
+msgid "Could not load the table columns."
+msgstr "Tabellenspalten konnten nicht geladen werden."
+
+msgid "Could not load the templates."
+msgstr "Vorlagen konnten nicht geladen werden."
+
+msgid "Could not load who the form is shared with."
+msgstr "Freigaben des Formulars konnten nicht geladen werden."
+
+msgid "Could not load your Deck boards. Try again later."
+msgstr "Deine Deck-Boards konnten nicht geladen werden. Versuche es später erneut."
+
+msgid "Could not load your folders."
+msgstr "Deine Ordner konnten nicht geladen werden."
+
+msgid "Could not load your forms."
+msgstr "Deine Formulare konnten nicht geladen werden."
+
+msgid "Could not load your Tables. Try again later."
+msgstr "Deine Tables-Tabellen konnten nicht geladen werden. Versuche es später erneut."
+
+msgid "Could not look for your forms. Close this and try again."
+msgstr "Deine Formulare konnten nicht gesucht werden. Schließe diesen Dialog und versuche es erneut."
+
+msgid "Could not make a form from this template."
+msgstr "Aus dieser Vorlage konnte kein Formular erstellt werden."
+
+msgid "Could not move the form."
+msgstr "Formular konnte nicht verschoben werden."
+
+msgid "Could not move the pin."
+msgstr "Angeheftetes Formular konnte nicht verschoben werden."
+
+msgid "Could not pin the form."
+msgstr "Formular konnte nicht angeheftet werden."
+
+msgid "Could not promote the response."
+msgstr "Antwort konnte nicht von der Warteliste übernommen werden."
+
+msgid "Could not save"
+msgstr "Speichern fehlgeschlagen"
+
+msgid "Could not save the folder."
+msgstr "Ordner konnte nicht gespeichert werden."
+
+msgid "Could not save the note."
+msgstr "Notiz konnte nicht gespeichert werden."
+
+msgid "Could not save the setting."
+msgstr "Einstellung konnte nicht gespeichert werden."
+
+msgid "Could not save the settings."
+msgstr "Einstellungen konnten nicht gespeichert werden."
+
+msgid "Could not save the settings. Check the keys and try again."
+msgstr "Einstellungen konnten nicht gespeichert werden. Prüfe die Schlüssel und versuche es erneut."
+
+msgid "Could not save the statuses."
+msgstr "Status konnten nicht gespeichert werden."
+
+msgid "Could not save the template."
+msgstr "Vorlage konnte nicht gespeichert werden."
+
+msgid "Could not save the templates."
+msgstr "Vorlagen konnten nicht gespeichert werden."
+
+msgid "Could not transfer the form. Please try again."
+msgstr "Formular konnte nicht übertragen werden. Bitte versuche es erneut."
+
+msgid "Could not unpin the form."
+msgstr "Formular konnte nicht vom Dashboard gelöst werden."
+
+msgid "Count guests and note dietary needs."
+msgstr "Gäste zählen und Ernährungsbedürfnisse erfassen."
+
+msgid "Countries"
+msgstr "Länder"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "Create a card on a Nextcloud Deck board for each response."
+msgstr "Für jede Antwort eine Karte auf einem Nextcloud-Deck-Board erstellen."
+
+msgid "Create a site in the provider's dashboard to get the keys:"
+msgstr "Lege im Dashboard des Anbieters eine Website an, um die Schlüssel zu erhalten:"
+
+msgid "Create folder"
+msgstr "Ordner erstellen"
+
+msgid "Create form"
+msgstr "Formular erstellen"
+
+msgid "Create table"
+msgstr "Tabelle erstellen"
+
+msgid "Create your first form"
+msgstr "Erstelle dein erstes Formular"
+
+msgid "Created the table \"{name}\" in Tables and mapped every column."
+msgstr "Die Tabelle „{name}“ wurde in Tables erstellt und alle Spalten wurden zugeordnet."
+
+msgid "Creating…"
+msgstr "Wird erstellt …"
+
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+msgid "CSV file"
+msgstr "CSV-Datei"
+
+msgid "CSV file in your Files"
+msgstr "CSV-Datei in deinen Dateien"
+
+msgid "Currencies"
+msgstr "Währungen"
+
+msgid "Custom address"
+msgstr "Benutzerdefinierte Adresse"
+
+msgid "Dashed"
+msgstr "Gestrichelt"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+msgid "Date range"
+msgstr "Datumsbereich"
+
+msgid "Days of the week"
+msgstr "Wochentage"
+
+msgid "Days to keep a response"
+msgstr "Aufbewahrungsdauer einer Antwort in Tagen"
+
+msgid "Deck"
+msgstr "Deck"
+
+msgid "Deck could not add the card. It will be tried again."
+msgstr "Deck konnte die Karte nicht hinzufügen. Der Vorgang wird erneut versucht."
+
+msgid "Deck did not accept the card."
+msgstr "Deck hat die Karte nicht angenommen."
+
+msgid "Default colour"
+msgstr "Standardfarbe"
+
+msgid "Default value"
+msgstr "Standardwert"
+
+msgid "Default: {value}"
+msgstr "Standard: {value}"
+
+msgid "Defaults for the emails that forms send. They apply at once, also to forms that are already live."
+msgstr "Standardwerte für die von Formularen versendeten E-Mails. Sie gelten sofort, auch für bereits veröffentlichte Formulare."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete {n}"
+msgstr "{n} löschen"
+
+msgid "Delete {n} responses?"
+msgstr "{n} Antworten löschen?"
+
+msgid "Delete action"
+msgstr "Aktion löschen"
+
+msgid "Delete field"
+msgstr "Feld löschen"
+
+msgid "Delete folder"
+msgstr "Ordner löschen"
+
+msgid "Delete form"
+msgstr "Formular löschen"
+
+msgid "Delete page"
+msgstr "Seite löschen"
+
+msgid "Delete response"
+msgstr "Antwort löschen"
+
+msgid "Delete responses automatically after a number of days"
+msgstr "Antworten nach einer bestimmten Anzahl von Tagen automatisch löschen"
+
+msgid "Delete rule"
+msgstr "Regel löschen"
+
+msgid "Delete rule for all fields"
+msgstr "Regel für alle Felder löschen"
+
+msgid "Delete status {n}"
+msgstr "Status {n} löschen"
+
+msgid "Delete template"
+msgstr "Vorlage löschen"
+
+msgid "Delete the template {name}"
+msgstr "Vorlage {name} löschen"
+
+msgid "Delete them and save"
+msgstr "Löschen und speichern"
+
+msgid "Delete this field?"
+msgstr "Dieses Feld löschen?"
+
+msgid "Delete this folder?"
+msgstr "Diesen Ordner löschen?"
+
+msgid "Delete this form?"
+msgstr "Dieses Formular löschen?"
+
+msgid "Delete this response?"
+msgstr "Diese Antwort löschen?"
+
+msgid "Deleted {n} responses."
+msgstr "{n} Antworten gelöscht."
+
+msgid "Deliveries"
+msgstr "Zustellungen"
+
+msgid "Deliveries ({n} failed)"
+msgstr "Zustellungen ({n} fehlgeschlagen)"
+
+msgid "Describe the problem and we will look into it."
+msgstr "Beschreibe das Problem, damit wir es untersuchen können."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Description (optional)"
+msgstr "Beschreibung (optional)"
+
+msgid "Description for screen readers"
+msgstr "Beschreibung für Bildschirmleseprogramme"
+
+msgid "Design"
+msgstr "Gestaltung"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Dietary needs"
+msgstr "Ernährungsbedürfnisse"
+
+msgid "Divider"
+msgstr "Trennlinie"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "does not include"
+msgstr "enthält nicht"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Dotted"
+msgstr "Gepunktet"
+
+msgid "Double-click to rename"
+msgstr "Zum Umbenennen doppelklicken"
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Download all your forms as files you can import again, without responses or uploads."
+msgstr "Alle deine Formulare als erneut importierbare Dateien herunterladen, ohne Antworten oder hochgeladene Dateien."
+
+msgid "Download backup of all my forms"
+msgstr "Sicherung aller meiner Formulare herunterladen"
+
+msgid "Download my version"
+msgstr "Meine Version herunterladen"
+
+msgid "Download PNG"
+msgstr "PNG herunterladen"
+
+msgid "Download responses"
+msgstr "Antworten herunterladen"
+
+msgid "Download SVG"
+msgstr "SVG herunterladen"
+
+msgid "Draft"
+msgstr "Entwurf"
+
+msgid "Drafts"
+msgstr "Entwürfe"
+
+msgid "Drafts, closed forms and forms with unpublished changes still open in the editor."
+msgstr "Entwürfe, geschlossene Formulare und Formulare mit unveröffentlichten Änderungen werden weiterhin im Editor geöffnet."
+
+msgid "Drag a handle to a number"
+msgstr "Ziehe einen Griff auf eine Zahl"
+
+msgid "Drag to move this row"
+msgstr "Zum Verschieben dieser Zeile ziehen"
+
+msgid "Drag to resize, or use the arrow keys"
+msgstr "Zum Ändern der Größe ziehen oder die Pfeiltasten verwenden"
+
+msgid "Draw a signature with a finger or a mouse"
+msgstr "Mit dem Finger oder der Maus unterschreiben"
+
+msgid "Draw your signature above."
+msgstr "Unterschreibe oben."
+
+msgid "Dropdown"
+msgstr "Auswahlliste"
+
+msgid "Due date (optional)"
+msgstr "Fälligkeitsdatum (optional)"
+
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+msgid "Duplicate field"
+msgstr "Feld duplizieren"
+
+msgid "dwg, stl"
+msgstr "dwg, stl"
+
+msgid "Each field can override this. Beside labels stay above long text and choice fields."
+msgstr "Diese Einstellung kann für jedes Feld überschrieben werden. Bei Langtext- und Auswahlfeldern bleiben Beschriftungen auch bei seitlicher Ausrichtung oberhalb des Feldes."
+
+msgid "Each form becomes a new draft. Nothing in the Forms app is changed, and nothing here is overwritten."
+msgstr "Jedes Formular wird zu einem neuen Entwurf. In der Forms-App wird nichts geändert und hier wird nichts überschrieben."
+
+msgid "Each request is signed so the receiver can check it came from this form. The signature is in the X-Webforms-Signature header."
+msgstr "Jede Anfrage wird signiert, damit der Empfänger prüfen kann, ob sie von diesem Formular stammt. Die Signatur befindet sich im Header X-Webforms-Signature."
+
+msgid "Each response gets its own subfolder here. You can only pick folders you can write to, and this is checked again every time someone submits."
+msgstr "Jede Antwort erhält hier einen eigenen Unterordner. Du kannst nur Ordner auswählen, für die du Schreibrechte hast. Dies wird bei jedem Absenden erneut geprüft."
+
+msgid "Each response is added as a line, with the same columns as the CSV download. The file is created when the first response arrives. If it already exists, its own header row is kept: answers go under the matching heading, and new questions are added as columns at the end."
+msgstr "Jede Antwort wird als Zeile hinzugefügt, mit denselben Spalten wie beim CSV-Download. Die Datei wird beim Eingang der ersten Antwort erstellt. Falls sie bereits vorhanden ist, bleibt ihre Kopfzeile erhalten: Antworten werden der passenden Überschrift zugeordnet, neue Fragen werden als Spalten am Ende hinzugefügt."
+
+msgid "Earlier"
+msgstr "Früher"
+
+msgid "Earliest date"
+msgstr "Frühestes Datum"
+
+msgid "Earliest time"
+msgstr "Früheste Uhrzeit"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit {page}"
+msgstr "{page} bearbeiten"
+
+msgid "Edit field: {name}"
+msgstr "Feld bearbeiten: {name}"
+
+msgid "Edit form"
+msgstr "Formular bearbeiten"
+
+msgid "Editor"
+msgstr "Bearbeiter"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Email (optional, if you want a reply)"
+msgstr "E-Mail (optional, wenn du eine Antwort möchtest)"
+
+msgid "Email settings saved"
+msgstr "E-Mail-Einstellungen gespeichert"
+
+msgid "Email you, or the respondent, a copy of the answers."
+msgstr "Eine Kopie der Antworten per E-Mail an dich oder die antwortende Person senden."
+
+msgid "Emails and webhooks"
+msgstr "E-Mails und Webhooks"
+
+msgid "Emails and webhooks from your form's actions are listed here, with what happened to each."
+msgstr "Hier werden E-Mails und Webhooks aus den Aktionen deines Formulars mit ihrem jeweiligen Zustellstatus aufgeführt."
+
+msgid "Emails from forms"
+msgstr "E-Mails aus Formularen"
+
+msgid "Embed code"
+msgstr "Einbettungscode"
+
+msgid "Embed code (HTML and script)"
+msgstr "Einbettungscode (HTML und Skript)"
+
+msgid "Embed code (HTML only, fixed height)"
+msgstr "Einbettungscode (nur HTML, feste Höhe)"
+
+msgid "Embed in a website"
+msgstr "In eine Website einbetten"
+
+msgid "Enable validation"
+msgstr "Validierung aktivieren"
+
+msgid "Ended"
+msgstr "Beendet"
+
+msgid "Ended: closed {time}."
+msgstr "Beendet: geschlossen am {time}."
+
+msgid "Ended: past its closing date"
+msgstr "Beendet: Schließdatum überschritten"
+
+msgid "Ends at"
+msgstr "Endet am"
+
+msgid "Enter a file path in your Files that ends in .csv, like Webforms/Responses.csv."
+msgstr "Gib einen Dateipfad in deinen Dateien an, der auf .csv endet, beispielsweise Webforms/Responses.csv."
+
+msgid "Enter a full address starting with https://."
+msgstr "Gib eine vollständige Adresse beginnend mit https:// ein."
+
+msgid "Enter a valid date."
+msgstr "Gib ein gültiges Datum ein."
+
+msgid "Enter a valid email address."
+msgstr "Gib eine gültige E-Mail-Adresse ein."
+
+msgid "Enter a valid number."
+msgstr "Gib eine gültige Zahl ein."
+
+msgid "Enter a valid phone number."
+msgstr "Gib eine gültige Telefonnummer ein."
+
+msgid "Enter a valid time."
+msgstr "Gib eine gültige Uhrzeit ein."
+
+msgid "Enter a valid web address, such as https://example.com."
+msgstr "Gib eine gültige Webadresse ein, beispielsweise https://example.com."
+
+msgid "Enter a whole number from 1 to 3650."
+msgstr "Gib eine ganze Zahl zwischen 1 und 3650 ein."
+
+msgid "Enter both the first and the last date."
+msgstr "Gib sowohl das Start- als auch das Enddatum ein."
+
+msgid "Enter one email address."
+msgstr "Gib eine E-Mail-Adresse ein."
+
+msgid "Enter the password you were given to open it."
+msgstr "Gib das Passwort ein, das du zum Öffnen erhalten hast."
+
+msgid "Event registration"
+msgstr "Veranstaltungsanmeldung"
+
+msgid "Event RSVP"
+msgstr "Rückmeldung zur Veranstaltung"
+
+msgid "Events"
+msgstr "Veranstaltungen"
+
+msgid "Every option needs a label."
+msgstr "Jede Option benötigt eine Beschriftung."
+
+msgid "Every response that matches the filter is deleted, with its answers, uploaded files and the record of what was sent. This cannot be undone."
+msgstr "Alle Antworten, die dem Filter entsprechen, werden einschließlich ihrer Angaben, hochgeladenen Dateien und des Zustellprotokolls gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Everyone"
+msgstr "Alle Personen"
+
+msgid "Everything is hidden. Use the menu above to show something."
+msgstr "Alles ist ausgeblendet. Verwende das Menü oben, um Inhalte anzuzeigen."
+
+msgid "Excel (.xlsx)"
+msgstr "Excel (.xlsx)"
+
+msgid "Export draft"
+msgstr "Entwurf exportieren"
+
+msgid "Export published version"
+msgstr "Veröffentlichte Version exportieren"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Failed deliveries are tried again automatically, up to five times. Trying again by hand starts over and is sent within a minute."
+msgstr "Fehlgeschlagene Zustellungen werden automatisch bis zu fünfmal erneut versucht. Ein manueller erneuter Versuch startet die Zustellung von vorn und erfolgt innerhalb einer Minute."
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "Feedback survey"
+msgstr "Feedback-Umfrage"
+
+msgid "Fewest days between the dates"
+msgstr "Mindestanzahl an Tagen zwischen den Daten"
+
+msgid "Field"
+msgstr "Feld"
+
+msgid "Field actions"
+msgstr "Feldaktionen"
+
+msgid "Field ID"
+msgstr "Feld-ID"
+
+msgid "Field width"
+msgstr "Feldbreite"
+
+msgid "File upload"
+msgstr "Dateiupload"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Files stay in the app and are downloaded from the Responses view."
+msgstr "Dateien bleiben in der App und können über die Antwortansicht heruntergeladen werden."
+
+msgid "Files uploaded to this form are kept in your own Files. Collaborators open them through the form. If your account is deleted they go with it, unless the folder is a group folder."
+msgstr "In dieses Formular hochgeladene Dateien werden in deinen eigenen Dateien gespeichert. Mitwirkende öffnen sie über das Formular. Wird dein Konto gelöscht, werden auch diese Dateien gelöscht, sofern der Ordner kein Gruppenordner ist."
+
+msgid "Fill from the link"
+msgstr "Über den Link vorausfüllen"
+
+msgid "Fill in"
+msgstr "Ausfüllen"
+
+msgid "Fill in all the text for this action."
+msgstr "Fülle alle Texte für diese Aktion aus."
+
+msgid "Fill these columns"
+msgstr "Diese Spalten befüllen"
+
+msgid "Filled from the link, or give it a default."
+msgstr "Über den Link vorausfüllen oder einen Standardwert festlegen."
+
+msgid "Filter deliveries"
+msgstr "Zustellungen filtern"
+
+msgid "First name"
+msgstr "Vorname"
+
+msgid "First, last and other parts of a name"
+msgstr "Vorname, Nachname und weitere Namensbestandteile"
+
+msgid "Fit the height to the form (adds a short script)"
+msgstr "Höhe an das Formular anpassen (fügt ein kurzes Skript hinzu)"
+
+msgid "Fix the highlighted problems before publishing."
+msgstr "Behebe die markierten Probleme vor der Veröffentlichung."
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "Folder name"
+msgstr "Ordnername"
+
+msgid "Folders"
+msgstr "Ordner"
+
+msgid "Following the form setting: {position}."
+msgstr "Gemäß Formulareinstellung: {position}."
+
+msgid "Following the form setting. The label stays above this kind of field."
+msgstr "Gemäß Formulareinstellung. Bei diesem Feldtyp bleibt die Beschriftung oberhalb des Feldes."
+
+msgid "For example 7 for at most a week. Leave empty for no limit."
+msgstr "Beispielsweise 7 für höchstens eine Woche. Ohne Begrenzung leer lassen."
+
+msgid "for example: contact"
+msgstr "zum Beispiel: kontakt"
+
+msgid "For tools like n8n, with an app password. Switched off, the API answers 404."
+msgstr "Für Werkzeuge wie n8n mit einem App-Passwort. Bei deaktivierter Einstellung antwortet die API mit 404."
+
+msgid "Form"
+msgstr "Formular"
+
+msgid "Form closed"
+msgstr "Formular geschlossen"
+
+msgid "Form field · the answer given"
+msgstr "Formularfeld · eingegebene Antwort"
+
+msgid "Form full"
+msgstr "Formular voll"
+
+msgid "Form name"
+msgstr "Formularname"
+
+msgid "Form not found"
+msgstr "Formular nicht gefunden"
+
+msgid "Form not open yet"
+msgstr "Formular noch nicht geöffnet"
+
+msgid "Form owner"
+msgstr "Formulareigentümer"
+
+msgid "Form owners"
+msgstr "Formulareigentümer"
+
+msgid "Form owners may set their own reply-to address and sender name"
+msgstr "Formulareigentümer dürfen eine eigene Antwortadresse und einen eigenen Absendernamen festlegen"
+
+msgid "Form published"
+msgstr "Formular veröffentlicht"
+
+msgid "Form response deleted"
+msgstr "Formularantwort gelöscht"
+
+msgid "Form response promoted from the waiting list"
+msgstr "Formularantwort von der Warteliste übernommen"
+
+msgid "Form response status changed"
+msgstr "Status der Formularantwort geändert"
+
+msgid "Form response submitted"
+msgstr "Formularantwort gesendet"
+
+msgid "Form status changed"
+msgstr "Formularstatus geändert"
+
+msgid "Form view"
+msgstr "Formularansicht"
+
+msgid "Form width"
+msgstr "Formularbreite"
+
+msgid "Forms"
+msgstr "Formulare"
+
+msgid "Forms and responses"
+msgstr "Formulare und Antworten"
+
+msgid "Forms that already exist keep working and stay editable by their owners."
+msgstr "Bereits vorhandene Formulare bleiben funktionsfähig und können weiterhin von ihren Eigentümern bearbeitet werden."
+
+msgid "Free and mostly invisible. Respondents' browsers contact Cloudflare. Needs a site key and a secret key."
+msgstr "Kostenlos und weitgehend unsichtbar. Die Browser der Teilnehmenden stellen eine Verbindung zu Cloudflare her. Ein Website-Schlüssel und ein Geheimschlüssel sind erforderlich."
+
+msgid "From"
+msgstr "Von"
+
+msgid "From 1 to {max}. Forms with more than this cannot be published."
+msgstr "Von 1 bis {max}. Formulare mit mehr Feldern können nicht veröffentlicht werden."
+
+msgid "From a file"
+msgstr "Aus einer Datei"
+
+msgid "From Nextcloud Forms"
+msgstr "Aus Nextcloud Forms"
+
+msgid "Full"
+msgstr "Voll"
+
+msgid "Full day"
+msgstr "Ganztägig"
+
+msgid "Full name"
+msgstr "Vollständiger Name"
+
+msgid "Full width"
+msgstr "Volle Breite"
+
+msgid "Full: it takes no more responses"
+msgstr "Voll: Es werden keine weiteren Antworten angenommen"
+
+msgid "Full: it takes no more responses."
+msgstr "Voll: Es werden keine weiteren Antworten angenommen."
+
+msgid "Full: new responses join the waiting list."
+msgstr "Voll: Neue Antworten kommen auf die Warteliste."
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Generate a new secret"
+msgstr "Neuen Geheimschlüssel erzeugen"
+
+msgid "Generate a secret"
+msgstr "Geheimschlüssel erzeugen"
+
+msgid "Gets the answer from"
+msgstr "Übernimmt die Antwort aus"
+
+msgid "Give the folder a name of up to 100 characters."
+msgstr "Gib dem Ordner einen Namen mit bis zu 100 Zeichen."
+
+msgid "Give this field a label."
+msgstr "Gib diesem Feld eine Beschriftung."
+
+msgid "Gluten free"
+msgstr "Glutenfrei"
+
+msgid "Gray"
+msgstr "Grau"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "H1 is the largest and H6 the smallest. Keep headings in order for screen readers. The form title is already a level 1 heading, so H2 is usually the right start."
+msgstr "H1 ist die größte und H6 die kleinste Überschrift. Halte die Reihenfolge der Überschriften für Bildschirmleseprogramme ein. Der Formulartitel ist bereits eine Überschrift der Ebene 1. Daher ist H2 üblicherweise der richtige Einstieg."
+
+msgid "Has a note"
+msgstr "Hat eine Notiz"
+
+msgid "Has unpublished changes"
+msgstr "Hat unveröffentlichte Änderungen"
+
+msgid "hCaptcha"
+msgstr "hCaptcha"
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "Heading {level}"
+msgstr "Überschrift {level}"
+
+msgid "Heading level"
+msgstr "Überschriftenebene"
+
+msgid "Heading text"
+msgstr "Überschriftentext"
+
+msgid "Help text"
+msgstr "Hilfetext"
+
+msgid "hidden"
+msgstr "ausgeblendet"
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+msgid "Hidden value"
+msgstr "Versteckter Wert"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Hide from dashboard"
+msgstr "Im Dashboard ausblenden"
+
+msgid "Hide summary"
+msgstr "Zusammenfassung ausblenden"
+
+msgid "Hide the required indicator (*)"
+msgstr "Pflichtfeldkennzeichnung (*) ausblenden"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Highest"
+msgstr "Höchste"
+
+msgid "How field labels look across the whole form."
+msgstr "Darstellung der Feldbeschriftungen im gesamten Formular."
+
+msgid "How likely are you to recommend us?"
+msgstr "Wie wahrscheinlich ist es, dass du uns weiterempfiehlst?"
+
+msgid "How responses open, on every device you use."
+msgstr "Wie Antworten auf allen von dir verwendeten Geräten geöffnet werden."
+
+msgid "How to show responses"
+msgstr "Darstellung der Antworten"
+
+msgid "How urgent is it?"
+msgstr "Wie dringend ist es?"
+
+msgid "How would you rate your experience?"
+msgstr "Wie bewertest du deine Erfahrung?"
+
+msgid "I agree that my details may be used to organize this event."
+msgstr "Ich bin damit einverstanden, dass meine Angaben zur Organisation dieser Veranstaltung verwendet werden."
+
+msgid "I have copied it"
+msgstr "Ich habe ihn kopiert"
+
+msgid "If several messages or redirects match, the first one is shown. Everything in the background runs."
+msgstr "Wenn mehrere Meldungen oder Weiterleitungen zutreffen, wird die erste angezeigt. Alle Hintergrundaktionen werden ausgeführt."
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Import a form"
+msgstr "Formular importieren"
+
+msgid "Import form"
+msgstr "Formular importieren"
+
+msgid "Import from Nextcloud Forms"
+msgstr "Aus Nextcloud Forms importieren"
+
+msgid "Imported as a closed form with {fields} and {responses}."
+msgstr "Als geschlossenes Formular mit {fields} und {responses} importiert."
+
+msgid "Imported as a draft with {fields}."
+msgstr "Als Entwurf mit {fields} importiert."
+
+msgid "in {n} hours"
+msgstr "in {n} Stunden"
+
+msgid "in {n} minutes"
+msgstr "in {n} Minuten"
+
+msgid "in about a minute"
+msgstr "in etwa einer Minute"
+
+msgid "In progress"
+msgstr "In Bearbeitung"
+
+msgid "In the background"
+msgstr "Im Hintergrund"
+
+msgid "includes"
+msgstr "enthält"
+
+msgid "includes all of"
+msgstr "enthält alle von"
+
+msgid "includes any of"
+msgstr "enthält mindestens eines von"
+
+msgid "includes none of"
+msgstr "enthält keines von"
+
+msgid "Insert an answer"
+msgstr "Antwort einfügen"
+
+msgid "is"
+msgstr "ist"
+
+msgid "is after"
+msgstr "liegt nach"
+
+msgid "is at least"
+msgstr "ist mindestens"
+
+msgid "is at most"
+msgstr "ist höchstens"
+
+msgid "is before"
+msgstr "liegt vor"
+
+msgid "is empty"
+msgstr "ist leer"
+
+msgid "is filled in"
+msgstr "ist ausgefüllt"
+
+msgid "is greater than"
+msgstr "ist größer als"
+
+msgid "is less than"
+msgstr "ist kleiner als"
+
+msgid "is none of"
+msgstr "ist keines von"
+
+msgid "is not"
+msgstr "ist nicht"
+
+msgid "is on or after"
+msgstr "liegt am oder nach dem"
+
+msgid "is on or before"
+msgstr "liegt am oder vor dem"
+
+msgid "is one of"
+msgstr "ist eines von"
+
+msgid "It may have been deleted, or you may not have access to it."
+msgstr "Möglicherweise wurde es gelöscht oder du hast keinen Zugriff darauf."
+
+msgid "It may have been deleted."
+msgstr "Möglicherweise wurde es gelöscht."
+
+msgid "Keep a spreadsheet of every response in your Files."
+msgstr "Eine Tabelle mit allen Antworten in deinen Dateien führen."
+
+msgid "Keep a waiting list when the form is full"
+msgstr "Bei vollem Formular eine Warteliste führen"
+
+msgid "Keep mine"
+msgstr "Meine Version behalten"
+
+msgid "Keep responses"
+msgstr "Antworten aufbewahren"
+
+msgid "Keeps a copy of the form as it is now. Only you can see your templates. Webhook secrets are never copied."
+msgstr "Speichert eine Kopie des Formulars im aktuellen Zustand. Nur du kannst deine Vorlagen sehen. Webhook-Geheimschlüssel werden nie kopiert."
+
+msgid "kg"
+msgstr "kg"
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid "Label at the end"
+msgstr "Beschriftung am Ende"
+
+msgid "Label at the start"
+msgstr "Beschriftung am Anfang"
+
+msgid "Label beside"
+msgstr "Beschriftung daneben"
+
+msgid "Label for no"
+msgstr "Beschriftung für Nein"
+
+msgid "Label for yes"
+msgstr "Beschriftung für Ja"
+
+msgid "Label hidden"
+msgstr "Beschriftung ausgeblendet"
+
+msgid "Label of option {n}"
+msgstr "Beschriftung von Option {n}"
+
+msgid "Label position"
+msgstr "Position der Beschriftung"
+
+msgid "Label position for new forms"
+msgstr "Position der Beschriftung bei neuen Formularen"
+
+msgid "Label position for the whole form"
+msgstr "Position der Beschriftung im gesamten Formular"
+
+msgid "Labels"
+msgstr "Schlagwörter"
+
+msgid "Labels (optional)"
+msgstr "Schlagwörter (optional)"
+
+msgid "Labels that form owners can put on a response, such as Done. One list for every form on this server."
+msgstr "Kennzeichnungen, die Formulareigentümer einer Antwort zuweisen können, beispielsweise „Erledigt“. Eine gemeinsame Liste für alle Formulare auf diesem Server."
+
+msgid "Languages"
+msgstr "Sprachen"
+
+msgid "Largest file, in MB"
+msgstr "Maximale Dateigröße in MB"
+
+msgid "Largest width"
+msgstr "Maximale Breite"
+
+msgid "Last name"
+msgstr "Nachname"
+
+msgid "Later"
+msgstr "Später"
+
+msgid "Latest date"
+msgstr "Spätestes Datum"
+
+msgid "Latest time"
+msgstr "Späteste Uhrzeit"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Leave a time empty to have no opening or no closing time. Times are in your own time zone. Like the other settings here, the limit and the times apply once the form is published."
+msgstr "Lass eine Zeitangabe leer, wenn es keinen Öffnungs- oder Schließzeitpunkt geben soll. Die Zeiten beziehen sich auf deine eigene Zeitzone. Wie die anderen Einstellungen hier gelten die Begrenzung und die Zeitangaben nach Veröffentlichung des Formulars."
+
+msgid "Leave empty"
+msgstr "Leer lassen"
+
+msgid "Leave empty to use the name of the form."
+msgstr "Leer lassen, um den Namen des Formulars zu verwenden."
+
+msgid "Leave empty to use the name of the template."
+msgstr "Leer lassen, um den Namen der Vorlage zu verwenden."
+
+msgid "Leave form"
+msgstr "Formular verlassen"
+
+msgid "Leave the title off the form page"
+msgstr "Titel auf der Formularseite ausblenden"
+
+msgid "Leave this form"
+msgstr "Dieses Formular verlassen"
+
+msgid "Leave this form?"
+msgstr "Dieses Formular verlassen?"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Left empty, the card lists every answer and links to the response."
+msgstr "Bleibt die Beschreibung leer, listet die Karte alle Antworten auf und enthält einen Link zur Antwort."
+
+msgid "Left out because a form holds at most 100 fields: {question}."
+msgstr "Ausgelassen, da ein Formular höchstens 100 Felder enthalten kann: {question}."
+
+msgid "Let people continue later"
+msgstr "Späteres Fortsetzen ermöglichen"
+
+msgid "Let the link fill in fields"
+msgstr "Felder über den Link vorausfüllen"
+
+msgid "Let us know if you can make it."
+msgstr "Teile uns mit, ob du teilnehmen kannst."
+
+msgid "Letting anyone upload into your files works like a public upload link, so it is only allowed if you may share that folder by link."
+msgstr "Das Hochladen in deine Dateien durch beliebige Personen funktioniert wie ein öffentlicher Upload-Link. Daher ist es nur erlaubt, wenn du diesen Ordner per Link teilen darfst."
+
+msgid "Limit the number of responses"
+msgstr "Anzahl der Antworten begrenzen"
+
+msgid "Limits"
+msgstr "Begrenzungen"
+
+msgid "Limits per form"
+msgstr "Begrenzungen pro Formular"
+
+msgid "Line style"
+msgstr "Linienstil"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Link to the form"
+msgstr "Link zum Formular"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Loading columns…"
+msgstr "Spalten werden geladen …"
+
+msgid "Loading…"
+msgstr "Wird geladen …"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Logic"
+msgstr "Logik"
+
+msgid "Login required"
+msgstr "Anmeldung erforderlich"
+
+msgid "Long text"
+msgstr "Langtext"
+
+msgid "Looking for your forms…"
+msgstr "Deine Formulare werden gesucht …"
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "Lowest"
+msgstr "Niedrigste"
+
+msgid "Makes a table you own with one column for each question, plus when it was submitted, and fills in the mapping. Later changes to the form are not copied to the table: add a column in Tables, then choose it here."
+msgstr "Erstellt eine Tabelle in deinem Besitz mit einer Spalte pro Frage sowie dem Zeitpunkt der Übermittlung und richtet die Zuordnung ein. Spätere Änderungen am Formular werden nicht in die Tabelle übernommen: Füge eine Spalte in Tables hinzu und wähle sie anschließend hier aus."
+
+msgid "Match"
+msgstr "Übereinstimmung"
+
+msgid "Match all or any of the conditions"
+msgstr "Alle oder mindestens eine der Bedingungen erfüllen"
+
+msgid "Match by name"
+msgstr "Nach Namen zuordnen"
+
+msgid "Matrix"
+msgstr "Matrix"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Maximum length"
+msgstr "Maximale Länge"
+
+msgid "Maximum number of responses"
+msgstr "Maximale Anzahl an Antworten"
+
+msgid "Me (the form owner)"
+msgstr "Ich (Formulareigentümer)"
+
+msgid "Message"
+msgstr "Meldung"
+
+msgid "Message after joining the waiting list"
+msgstr "Meldung nach Aufnahme auf die Warteliste"
+
+msgid "Message before opening"
+msgstr "Meldung vor der Öffnung"
+
+msgid "Message when closed"
+msgstr "Meldung bei geschlossenem Formular"
+
+msgid "Message when full"
+msgstr "Meldung bei vollem Formular"
+
+msgid "Middle name"
+msgstr "Weitere Vornamen"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Minimum length"
+msgstr "Mindestlänge"
+
+msgid "Mobile"
+msgstr "Mobilgerät"
+
+msgid "Months"
+msgstr "Monate"
+
+msgid "Morning"
+msgstr "Vormittag"
+
+msgid "Most actions on a form"
+msgstr "Maximale Anzahl an Aktionen pro Formular"
+
+msgid "Most days between the dates"
+msgstr "Maximale Anzahl an Tagen zwischen den Daten"
+
+msgid "Most files (1 to 10)"
+msgstr "Maximale Anzahl an Dateien (1 bis 10)"
+
+msgid "Most responses a form accepts"
+msgstr "Maximale Anzahl an Antworten pro Formular"
+
+msgid "Move action down"
+msgstr "Aktion nach unten verschieben"
+
+msgid "Move action up"
+msgstr "Aktion nach oben verschieben"
+
+msgid "Move into the row above"
+msgstr "In die darüberliegende Zeile verschieben"
+
+msgid "Move left"
+msgstr "Nach links verschieben"
+
+msgid "Move option down"
+msgstr "Option nach unten verschieben"
+
+msgid "Move option up"
+msgstr "Option nach oben verschieben"
+
+msgid "Move or delete the fields on this page to delete it."
+msgstr "Verschiebe oder lösche die Felder auf dieser Seite, um sie zu löschen."
+
+msgid "Move or delete this page's fields first"
+msgstr "Zuerst die Felder dieser Seite verschieben oder löschen"
+
+msgid "Move page left"
+msgstr "Seite nach links verschieben"
+
+msgid "Move page right"
+msgstr "Seite nach rechts verschieben"
+
+msgid "Move pin down"
+msgstr "Angeheftetes Formular nach unten verschieben"
+
+msgid "Move pin up"
+msgstr "Angeheftetes Formular nach oben verschieben"
+
+msgid "Move right"
+msgstr "Nach rechts verschieben"
+
+msgid "Move row down"
+msgstr "Zeile nach unten verschieben"
+
+msgid "Move row up"
+msgstr "Zeile nach oben verschieben"
+
+msgid "Move status {n} down"
+msgstr "Status {n} nach unten verschieben"
+
+msgid "Move status {n} up"
+msgstr "Status {n} nach oben verschieben"
+
+msgid "Move to folder"
+msgstr "In Ordner verschieben"
+
+msgid "Moves above the field when there is not enough room."
+msgstr "Wird bei Platzmangel oberhalb des Feldes angeordnet."
+
+msgid "Multiple choice"
+msgstr "Mehrfachauswahl"
+
+msgid "Must be ticked"
+msgstr "Muss angekreuzt sein"
+
+msgid "Must start with https://. Answers can be added after the address, for example ?name=…"
+msgstr "Muss mit https:// beginnen. Antworten können an die Adresse angehängt werden, beispielsweise ?name=…"
+
+msgid "Must start with https://. Nextcloud blocks addresses on private networks unless an administrator allows them."
+msgstr "Muss mit https:// beginnen. Nextcloud blockiert Adressen in privaten Netzwerken, sofern sie nicht von der Administration zugelassen wurden."
+
+msgid "My forms"
+msgstr "Meine Formulare"
+
+msgid "My template, %n field"
+msgid_plural "My template, %n fields"
+msgstr[0] "Meine Vorlage, %n Feld"
+msgstr[1] "Meine Vorlage, %n Felder"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name (optional)"
+msgstr "Name (optional)"
+
+msgid "Name emails are sent under"
+msgstr "Absendername für E-Mails"
+
+msgid "Name of status {n}"
+msgstr "Name von Status {n}"
+
+msgid "Name, email and a message."
+msgstr "Name, E-Mail und eine Nachricht."
+
+msgid "Names the value in responses, downloads and emails. Respondents never see it."
+msgstr "Bezeichnet den Wert in Antworten, Downloads und E-Mails. Teilnehmende sehen ihn nie."
+
+msgid "Narrow"
+msgstr "Schmal"
+
+msgid "Needs attention"
+msgstr "Handlungsbedarf"
+
+msgid "Never used"
+msgstr "Nie verwendet"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+msgid "New form"
+msgstr "Neues Formular"
+
+msgid "New form defaults"
+msgstr "Standardeinstellungen für neue Formulare"
+
+msgid "New password"
+msgstr "Neues Passwort"
+
+msgid "New responses"
+msgstr "Neue Antworten"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "next try {when}"
+msgstr "nächster Versuch {when}"
+
+msgid "Nextcloud"
+msgstr "Nextcloud"
+
+msgid "Nextcloud's own name"
+msgstr "Name dieser Nextcloud-Instanz"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "No actions yet. Respondents will see a default thank-you."
+msgstr "Noch keine Aktionen. Teilnehmenden wird eine Standard-Dankesmeldung angezeigt."
+
+msgid "No answers"
+msgstr "Keine Antworten"
+
+msgid "No default"
+msgstr "Kein Standardwert"
+
+msgid "No deliveries match this filter."
+msgstr "Keine Zustellungen entsprechen diesem Filter."
+
+msgid "No due date"
+msgstr "Kein Fälligkeitsdatum"
+
+msgid "No existing responses are older than this."
+msgstr "Keine vorhandenen Antworten sind älter als dieser Zeitraum."
+
+msgid "No field selected"
+msgstr "Kein Feld ausgewählt"
+
+msgid "No field type matches that."
+msgstr "Kein passender Feldtyp gefunden."
+
+msgid "No folder"
+msgstr "Kein Ordner"
+
+msgid "No labels"
+msgstr "Keine Schlagwörter"
+
+msgid "No limit"
+msgstr "Keine Begrenzung"
+
+msgid "No matching option in Tables for: {names}. A response that picks one of these leaves this column empty. Add the option in Tables, or give it the same name."
+msgstr "Keine passende Option in Tables für: {names}. Bei einer Antwort mit einer dieser Optionen bleibt die Spalte leer. Füge die Option in Tables hinzu oder benenne sie entsprechend um."
+
+msgid "No responses match"
+msgstr "Keine passenden Antworten"
+
+msgid "No responses yet"
+msgstr "Noch keine Antworten"
+
+msgid "No rules yet. This field is always shown."
+msgstr "Noch keine Regeln. Dieses Feld wird immer angezeigt."
+
+msgid "No spam check"
+msgstr "Keine Spam-Prüfung"
+
+msgid "No status"
+msgstr "Kein Status"
+
+msgid "No websites listed: any website may embed this form."
+msgstr "Keine Websites aufgeführt: Jede Website darf dieses Formular einbetten."
+
+msgid "No, I cannot make it"
+msgstr "Nein, ich kann nicht teilnehmen"
+
+msgid "Nobody found. People and groups you may share with depend on this server's sharing settings."
+msgstr "Niemand gefunden. Die Personen und Gruppen, mit denen du teilen kannst, hängen von den Freigabeeinstellungen dieses Servers ab."
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not answered"
+msgstr "Nicht beantwortet"
+
+msgid "Not available for this type of field"
+msgstr "Für diesen Feldtyp nicht verfügbar"
+
+msgid "Not available: {names}. People and relation columns cannot be filled from a form."
+msgstr "Nicht verfügbar: {names}. Personen- und Beziehungsspalten können nicht über ein Formular befüllt werden."
+
+msgid "Not chosen"
+msgstr "Nicht ausgewählt"
+
+msgid "Not enough room in this row"
+msgstr "Nicht genügend Platz in dieser Zeile"
+
+msgid "Not likely"
+msgstr "Unwahrscheinlich"
+
+msgid "Not open yet"
+msgstr "Noch nicht geöffnet"
+
+msgid "Not published yet"
+msgstr "Noch nicht veröffentlicht"
+
+msgid "Not saved"
+msgstr "Nicht gespeichert"
+
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+msgid "Not shown to respondents."
+msgstr "Für Teilnehmende nicht sichtbar."
+
+msgid "Not shown, but still read by screen readers."
+msgstr "Nicht sichtbar, wird aber weiterhin von Bildschirmleseprogrammen vorgelesen."
+
+msgid "Not shown, filled from the link or a default"
+msgstr "Nicht sichtbar, wird über den Link oder einen Standardwert befüllt"
+
+msgid "Not ticked"
+msgstr "Nicht angekreuzt"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "Notes on responses can be read by everyone this form is shared with."
+msgstr "Notizen zu Antworten können von allen Personen gelesen werden, für die das Formular freigegeben ist."
+
+msgid "Nothing has been filled in yet."
+msgstr "Es wurde noch nichts ausgefüllt."
+
+msgid "Nothing here"
+msgstr "Hier ist nichts vorhanden"
+
+msgid "Nothing needs you right now."
+msgstr "Derzeit besteht kein Handlungsbedarf."
+
+msgid "Nothing pinned yet"
+msgstr "Noch nichts angeheftet"
+
+msgid "Nothing sent yet"
+msgstr "Noch nichts gesendet"
+
+msgid "Nothing was sent for this response."
+msgstr "Für diese Antwort wurde nichts gesendet."
+
+msgid "Number"
+msgstr "Zahl"
+
+msgid "Number of guests"
+msgstr "Anzahl der Gäste"
+
+msgid "Off dashboard"
+msgstr "Nicht im Dashboard"
+
+msgid "On a form with several pages, Back and Next sit the same way. Use Preview to see the result."
+msgstr "Bei einem mehrseitigen Formular werden „Zurück“ und „Weiter“ auf dieselbe Weise angeordnet. Nutze die Vorschau, um das Ergebnis zu sehen."
+
+msgid "On the page"
+msgstr "Auf der Seite"
+
+msgid "One address for every form"
+msgstr "Eine Adresse für alle Formulare"
+
+msgid "One file, up to {size}. Accepted: {types}"
+msgstr "Eine Datei bis zu {size}. Zulässig: {types}"
+
+msgid "One of the files is no longer available. Remove it and add it again."
+msgstr "Eine der Dateien ist nicht mehr verfügbar. Entferne sie und füge sie erneut hinzu."
+
+msgid "One of the groups no longer exists. Remove it and try again."
+msgstr "Eine der Gruppen ist nicht mehr vorhanden. Entferne sie und versuche es erneut."
+
+msgid "One of the limits is not valid."
+msgstr "Eine der Begrenzungen ist ungültig."
+
+msgid "One of the upload settings is not valid."
+msgstr "Eine der Upload-Einstellungen ist ungültig."
+
+msgid "One question, a few choices."
+msgstr "Eine Frage mit mehreren Auswahlmöglichkeiten."
+
+msgid "Only changes how the app works for you."
+msgstr "Ändert nur, wie die App für dich funktioniert."
+
+msgid "Only for you, for example what fills this value."
+msgstr "Nur für dich, beispielsweise eine Angabe dazu, wie dieser Wert befüllt wird."
+
+msgid "Only input fields can be required."
+msgstr "Nur Eingabefelder können Pflichtfelder sein."
+
+msgid "Only logged-in users can respond"
+msgstr "Nur angemeldete Benutzer können antworten"
+
+msgid "Only members of these groups, and administrators"
+msgstr "Nur Mitglieder dieser Gruppen und Administratoren"
+
+msgid "Only the hidden trap field, the minimum fill time and the rate limit protect your forms."
+msgstr "Nur das versteckte Fangfeld, die Mindest-Ausfüllzeit und die Begrenzung der Anfragen schützen deine Formulare."
+
+msgid "Only the listed websites may embed this form."
+msgstr "Nur die aufgeführten Websites dürfen dieses Formular einbetten."
+
+msgid "Only the name. The sender address stays the one set in Nextcloud's email server settings."
+msgstr "Nur der Name. Die Absenderadresse bleibt die in den E-Mail-Servereinstellungen von Nextcloud hinterlegte Adresse."
+
+msgid "Only the owner of this form can change this action, because it uses the owner's Files, Tables or Deck."
+msgstr "Nur der Eigentümer dieses Formulars kann diese Aktion ändern, da sie dessen Dateien, Tables oder Deck verwendet."
+
+msgid "Only the owner of this form can change where files are saved or use Tables, because they use the owner's Files and Tables. Your other changes are kept on this screen. Ask the owner, or undo the change."
+msgstr "Nur der Eigentümer dieses Formulars kann die Speicherorte für Dateien ändern oder Tables verwenden, da dabei dessen Dateien und Tables genutzt werden. Deine übrigen Änderungen bleiben auf diesem Bildschirm erhalten. Frage den Eigentümer oder mache die Änderung rückgängig."
+
+msgid "Only the owner of this form can change where files are saved, because it uses the owner's Files."
+msgstr "Nur der Eigentümer dieses Formulars kann die Speicherorte für Dateien ändern, da dabei dessen Dateien verwendet werden."
+
+msgid "Only the submit button"
+msgstr "Nur die Senden-Schaltfläche"
+
+msgid "Only the waiting list"
+msgstr "Nur die Warteliste"
+
+msgid "Only when the answers match"
+msgstr "Nur wenn die Antworten übereinstimmen"
+
+msgid "Only works if an administrator has set up a spam check."
+msgstr "Funktioniert nur, wenn die Administration eine Spam-Prüfung eingerichtet hat."
+
+msgid "Only you see this. It is never sent to the person who filled in the form."
+msgstr "Nur du siehst dies. Es wird nie an die Person gesendet, die das Formular ausgefüllt hat."
+
+msgid "Open Forms"
+msgstr "Formulare öffnen"
+
+msgid "Open on its own page"
+msgstr "Auf eigener Seite öffnen"
+
+msgid "Open published form"
+msgstr "Veröffentlichtes Formular öffnen"
+
+msgid "Open published forms on their responses"
+msgstr "Veröffentlichte Formulare in der Antwortansicht öffnen"
+
+msgid "Open response {id} on its own page"
+msgstr "Antwort {id} auf eigener Seite öffnen"
+
+msgid "Open the form"
+msgstr "Formular öffnen"
+
+msgid "Open until {time}."
+msgstr "Geöffnet bis {time}."
+
+msgid "Open."
+msgstr "Geöffnet."
+
+msgid "Opening and closing"
+msgstr "Öffnen und Schließen"
+
+msgid "Opens"
+msgstr "Öffnet"
+
+msgid "Opens {date}"
+msgstr "Öffnet am {date}"
+
+msgid "Option {n}"
+msgstr "Option {n}"
+
+msgid "Option A"
+msgstr "Option A"
+
+msgid "Option B"
+msgstr "Option B"
+
+msgid "Option C"
+msgstr "Option C"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "or"
+msgstr "oder"
+
+msgid "or drop here"
+msgstr "oder hier ablegen"
+
+msgid "Or start a new table from this form"
+msgstr "Oder eine neue Tabelle aus diesem Formular erstellen"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Other"
+msgstr "Sonstiges"
+
+msgid "Other extensions"
+msgstr "Andere Dateiendungen"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Owner"
+msgstr "Eigentümer"
+
+msgid "Owners can share forms with other accounts and groups"
+msgstr "Eigentümer können Formulare für andere Konten und Gruppen freigeben"
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Page {n}"
+msgstr "Seite {n}"
+
+msgid "Page {number}"
+msgstr "Seite {number}"
+
+msgid "Page background"
+msgstr "Seitenhintergrund"
+
+msgid "Page name"
+msgstr "Seitenname"
+
+msgid "Page options"
+msgstr "Seitenoptionen"
+
+msgid "Page progress"
+msgstr "Seitenfortschritt"
+
+msgid "Page title"
+msgstr "Seitentitel"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Paragraph"
+msgstr "Absatz"
+
+msgid "Parts"
+msgstr "Bestandteile"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "People and groups with access"
+msgstr "Personen und Gruppen mit Zugriff"
+
+msgid "people could pick several"
+msgstr "Mehrfachauswahl war möglich"
+
+msgid "Percent"
+msgstr "Prozent"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Pick a board"
+msgstr "Board auswählen"
+
+msgid "Pick a board and a list"
+msgstr "Board und Liste auswählen"
+
+msgid "Pick a colour"
+msgstr "Farbe auswählen"
+
+msgid "Pick a day"
+msgstr "Tag auswählen"
+
+msgid "Pick a table"
+msgstr "Tabelle auswählen"
+
+msgid "Pick a time"
+msgstr "Uhrzeit auswählen"
+
+msgid "Pick an email field or type an address"
+msgstr "E-Mail-Feld auswählen oder Adresse eingeben"
+
+msgid "Pick any number of options"
+msgstr "Beliebig viele Optionen auswählen"
+
+msgid "Pick at least one group, or choose Everyone."
+msgstr "Wähle mindestens eine Gruppe oder „Alle Personen“ aus."
+
+msgid "Pick one answer."
+msgstr "Wähle eine Antwort aus."
+
+msgid "Pick one from a list"
+msgstr "Eine Option aus einer Liste auswählen"
+
+msgid "Pick one, all options visible"
+msgstr "Eine Option auswählen, alle Optionen sichtbar"
+
+msgid "Pick the Deck board and list that should get the cards."
+msgstr "Wähle das Deck-Board und die Liste aus, in denen die Karten erstellt werden sollen."
+
+msgid "Pick the list new cards go in"
+msgstr "Liste für neue Karten auswählen"
+
+msgid "Pick the Tables table that should get the rows."
+msgstr "Wähle die Tables-Tabelle aus, in der die Zeilen erstellt werden sollen."
+
+msgid "Pick who receives it, or type an address and press Enter."
+msgstr "Wähle den Empfänger aus oder gib eine Adresse ein und drücke die Eingabetaste."
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Pin opens the form"
+msgstr "Angehefteter Eintrag öffnet das Formular"
+
+msgid "Pin opens the responses"
+msgstr "Angehefteter Eintrag öffnet die Antworten"
+
+msgid "Pin to Dashboard"
+msgstr "Am Dashboard anheften"
+
+msgid "Pin to Dashboard as quick entry"
+msgstr "Als Schnellzugriff zum Ausfüllen am Dashboard anheften"
+
+msgid "Pinned forms"
+msgstr "Angeheftete Formulare"
+
+msgid "Placeholder"
+msgstr "Platzhalter"
+
+msgid "Plain"
+msgstr "Schlicht"
+
+msgid "Please complete the spam check before sending."
+msgstr "Bitte schließe die Spam-Prüfung vor dem Absenden ab."
+
+msgid "Please fill in every part of this answer."
+msgstr "Bitte fülle alle Bestandteile dieser Antwort aus."
+
+msgid "Please log in to submit this form."
+msgstr "Bitte melde dich an, um dieses Formular abzusenden."
+
+msgid "Please wait until your files have finished uploading."
+msgstr "Bitte warte, bis deine Dateien vollständig hochgeladen sind."
+
+msgid "Point at a column, or use the arrow keys, to read it. Dates are in UTC."
+msgstr "Zeige auf eine Spalte oder verwende die Pfeiltasten, um ihren Wert zu lesen. Datumsangaben beziehen sich auf UTC."
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Preview device"
+msgstr "Vorschaugerät"
+
+msgid "Preview only, nothing saved"
+msgstr "Nur Vorschau, es wird nichts gespeichert"
+
+msgid "Print"
+msgstr "Drucken"
+
+msgid "Programs, scripts and web pages are never accepted."
+msgstr "Programme, Skripte und Webseiten werden grundsätzlich nicht akzeptiert."
+
+msgid "Programs, scripts and web pages can never be uploaded."
+msgstr "Programme, Skripte und Webseiten können grundsätzlich nicht hochgeladen werden."
+
+msgid "Progress"
+msgstr "Fortschritt"
+
+msgid "Progress colour"
+msgstr "Fortschrittsfarbe"
+
+msgid "Progress text"
+msgstr "Fortschrittstext"
+
+msgid "Promote"
+msgstr "Von Warteliste übernehmen"
+
+msgid "Promote from the waiting list"
+msgstr "Von der Warteliste übernehmen"
+
+msgid "Promote response {id} off the waiting list"
+msgstr "Antwort {id} von der Warteliste übernehmen"
+
+msgid "Prompt"
+msgstr "Fragetext"
+
+msgid "Public link"
+msgstr "Öffentlicher Link"
+
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+msgid "Publish the form to get a link you can share."
+msgstr "Veröffentliche das Formular, um einen Link zum Teilen zu erhalten."
+
+msgid "Publish the form to get the code."
+msgstr "Veröffentliche das Formular, um den Code zu erhalten."
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Publishing…"
+msgstr "Wird veröffentlicht …"
+
+msgid "Purple"
+msgstr "Violett"
+
+msgid "Put in its own row"
+msgstr "In eigene Zeile verschieben"
+
+msgid "Put the form away without deleting it. It stops taking responses and moves to the Archived list, and you keep its responses."
+msgstr "Das Formular archivieren, ohne es zu löschen. Es nimmt keine Antworten mehr an und wird in die Liste „Archiviert“ verschoben. Die vorhandenen Antworten bleiben erhalten."
+
+msgid "QR code"
+msgstr "QR-Code"
+
+msgid "QR code for the public link"
+msgstr "QR-Code für den öffentlichen Link"
+
+msgid "QR code of the form link"
+msgstr "QR-Code des Formularlinks"
+
+msgid "question {id}"
+msgstr "Frage {id}"
+
+msgid "Questions (the rows)"
+msgstr "Fragen (die Zeilen)"
+
+msgid "Questions and answers"
+msgstr "Fragen und Antworten"
+
+msgid "Quick poll"
+msgstr "Kurze Umfrage"
+
+msgid "Ranking has no equivalent, so {question} and its answers were left out."
+msgstr "Für Rangfolgen gibt es keine Entsprechung, daher wurden {question} und die zugehörigen Antworten ausgelassen."
+
+msgid "Rating"
+msgstr "Bewertung"
+
+msgid "Recent form responses"
+msgstr "Aktuelle Formularantworten"
+
+msgid "Recently edited"
+msgstr "Zuletzt bearbeitet"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Redirect"
+msgstr "Weiterleitung"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Register"
+msgstr "Registrieren"
+
+msgid "Register your place."
+msgstr "Sichere dir deinen Platz."
+
+msgid "Registration"
+msgstr "Anmeldung"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove {name}"
+msgstr "{name} entfernen"
+
+msgid "Remove address"
+msgstr "Adresse entfernen"
+
+msgid "Remove condition"
+msgstr "Bedingung entfernen"
+
+msgid "Remove group"
+msgstr "Gruppe entfernen"
+
+msgid "Remove option"
+msgstr "Option entfernen"
+
+msgid "Remove password"
+msgstr "Passwort entfernen"
+
+msgid "Remove sender name"
+msgstr "Absendername entfernen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Rename folder"
+msgstr "Ordner umbenennen"
+
+msgid "Rename page"
+msgstr "Seite umbenennen"
+
+msgid "Renaming a status renames it on every response that has it. Deleting one takes it off those responses."
+msgstr "Wird ein Status umbenannt, ändert sich sein Name bei allen zugeordneten Antworten. Wird er gelöscht, wird er von diesen Antworten entfernt."
+
+msgid "Reply to (optional)"
+msgstr "Antwortadresse (optional)"
+
+msgid "Reply-to address"
+msgstr "Antwortadresse"
+
+msgid "Require"
+msgstr "Als Pflichtfeld festlegen"
+
+msgid "Required"
+msgstr "Erforderlich"
+
+msgid "Required in Tables"
+msgstr "Pflichtfeld in Tables"
+
+msgid "Required, not answered yet"
+msgstr "Erforderlich, noch nicht beantwortet"
+
+msgid "Resize field"
+msgstr "Feldgröße ändern"
+
+msgid "Response #{id}"
+msgstr "Antwort Nr. {id}"
+
+msgid "Response limit"
+msgstr "Antwortbegrenzung"
+
+msgid "Response number"
+msgstr "Antwortnummer"
+
+msgid "Response statuses"
+msgstr "Antwortstatus"
+
+msgid "Responses"
+msgstr "Antworten"
+
+msgid "Responses appear here as soon as someone sends the form."
+msgstr "Antworten werden hier angezeigt, sobald jemand das Formular absendet."
+
+msgid "Responses are kept until their owner deletes them."
+msgstr "Antworten werden aufbewahrt, bis ihr Eigentümer sie löscht."
+
+msgid "Responses need a published version to belong to, so these forms are published once and then closed. They take no new responses until you reopen them."
+msgstr "Antworten müssen einer veröffentlichten Version zugeordnet sein. Daher werden diese Formulare einmal veröffentlicht und anschließend geschlossen. Sie nehmen keine neuen Antworten an, bis du sie wieder öffnest."
+
+msgid "Responses older than this are deleted for good, with their uploaded files and delivery log. Copies already sent by email, webhook, to Tables or to a CSV file are not touched."
+msgstr "Ältere Antworten werden einschließlich hochgeladener Dateien und Zustellprotokoll endgültig gelöscht. Bereits per E-Mail, Webhook, an Tables oder in eine CSV-Datei übermittelte Kopien bleiben unverändert."
+
+msgid "Responses over time"
+msgstr "Antworten im Zeitverlauf"
+
+msgid "Responses over time. Use the left and right arrow keys to read each column."
+msgstr "Antworten im Zeitverlauf. Verwende die linke und rechte Pfeiltaste, um jede Spalte zu lesen."
+
+msgid "Responses per day"
+msgstr "Antworten pro Tag"
+
+msgid "Responses per month"
+msgstr "Antworten pro Monat"
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Restore form"
+msgstr "Formular wiederherstellen"
+
+msgid "Review"
+msgstr "Überprüfen"
+
+msgid "Review your answers"
+msgstr "Deine Antworten überprüfen"
+
+msgid "Reviewer"
+msgstr "Prüfer"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Role for the new collaborator"
+msgstr "Rolle der neuen mitwirkenden Person"
+
+msgid "Role of {name}"
+msgstr "Rolle von {name}"
+
+msgid "Rows are added as you, so you need to be allowed to add rows to the table. Each response becomes one row."
+msgstr "Zeilen werden in deinem Namen hinzugefügt. Du benötigst daher die Berechtigung, Zeilen zur Tabelle hinzuzufügen. Aus jeder Antwort entsteht eine Zeile."
+
+msgid "RSVP"
+msgstr "Zu- oder Absage"
+
+msgid "Rules that use this field will be updated or removed. Responses already received keep their answers."
+msgstr "Regeln, die dieses Feld verwenden, werden aktualisiert oder entfernt. Bereits eingegangene Antworten bleiben erhalten."
+
+msgid "Same as the accent colour"
+msgstr "Wie die Akzentfarbe"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save address"
+msgstr "Adresse speichern"
+
+msgid "Save anyway"
+msgstr "Trotzdem speichern"
+
+msgid "Save as template"
+msgstr "Als Vorlage speichern"
+
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+msgid "Save each response as a row in a Nextcloud Tables table."
+msgstr "Jede Antwort als Zeile in einer Nextcloud-Tables-Tabelle speichern."
+
+msgid "Save note"
+msgstr "Notiz speichern"
+
+msgid "Save template"
+msgstr "Vorlage speichern"
+
+msgid "Save websites"
+msgstr "Websites speichern"
+
+msgid "Saved"
+msgstr "Gespeichert"
+
+msgid "Saved as a template."
+msgstr "Als Vorlage gespeichert."
+
+msgid "Saved in this browser at {time}. You can close this page and come back to it on this device."
+msgstr "Um {time} in diesem Browser gespeichert. Du kannst diese Seite schließen und auf diesem Gerät wieder aufrufen."
+
+msgid "Saving will delete {count} existing responses older than {days} days, with their uploaded files. This cannot be undone."
+msgstr "Beim Speichern werden {count} vorhandene Antworten, die älter als {days} Tage sind, einschließlich hochgeladener Dateien gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Saving…"
+msgstr "Wird gespeichert …"
+
+msgid "Scale"
+msgstr "Skala"
+
+msgid "Scheduled"
+msgstr "Geplant"
+
+msgid "Scheduled: opens {time}."
+msgstr "Geplant: öffnet am {time}."
+
+msgid "Search by name"
+msgstr "Nach Namen suchen"
+
+msgid "Search field types"
+msgstr "Feldtypen suchen"
+
+msgid "Search for a group"
+msgstr "Nach einer Gruppe suchen"
+
+msgid "Search responses"
+msgstr "Antworten suchen"
+
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+msgid "Searched the first 20,000 responses. There may be more matches, narrow the dates to find them."
+msgstr "Die ersten 20.000 Antworten wurden durchsucht. Möglicherweise gibt es weitere Treffer. Schränke den Datumsbereich ein, um sie zu finden."
+
+msgid "Secret key"
+msgstr "Geheimschlüssel"
+
+msgid "Secret key (leave empty to keep the saved one)"
+msgstr "Geheimschlüssel (leer lassen, um den gespeicherten Schlüssel beizubehalten)"
+
+msgid "Select a field on the canvas to edit it."
+msgstr "Wähle ein Feld im Arbeitsbereich aus, um es zu bearbeiten."
+
+msgid "Select a field on the canvas to set up its rules."
+msgstr "Wähle ein Feld im Arbeitsbereich aus, um seine Regeln einzurichten."
+
+msgid "Select all {n} matching"
+msgstr "Alle {n} passenden auswählen"
+
+msgid "Select all responses on this page"
+msgstr "Alle Antworten auf dieser Seite auswählen"
+
+msgid "Select fewer options."
+msgstr "Wähle weniger Optionen aus."
+
+msgid "Select more options."
+msgstr "Wähle weitere Optionen aus."
+
+msgid "Select response {id}"
+msgstr "Antwort {id} auswählen"
+
+msgid "Select up to {max} at a time, or use \"Select all matching\"."
+msgstr "Wähle höchstens {max} gleichzeitig aus oder verwende „Alle passenden auswählen“."
+
+msgid "Selected responses"
+msgstr "Ausgewählte Antworten"
+
+msgid "Send"
+msgstr "Senden"
+
+msgid "Send an email"
+msgstr "E-Mail senden"
+
+msgid "Send feedback"
+msgstr "Feedback senden"
+
+msgid "Send message"
+msgstr "Nachricht senden"
+
+msgid "Send RSVP"
+msgstr "Zu- oder Absage senden"
+
+msgid "Send the answers to another system, such as n8n or Zapier."
+msgstr "Antworten an ein anderes System wie n8n oder Zapier senden."
+
+msgid "Send the respondent to another page after they send the form."
+msgstr "Die antwortende Person nach dem Absenden des Formulars auf eine andere Seite weiterleiten."
+
+msgid "Send to"
+msgstr "Senden an"
+
+msgid "Send us a message and we will get back to you."
+msgstr "Sende uns eine Nachricht und wir melden uns bei dir."
+
+msgid "Sender name"
+msgstr "Absendername"
+
+msgid "Sender name (optional)"
+msgstr "Absendername (optional)"
+
+msgid "Sent"
+msgstr "Gesendet"
+
+msgid "Sent by"
+msgstr "Gesendet von"
+
+msgid "Sent to the address the respondent typed. To limit abuse, at most 30 such emails are sent per hour for this form."
+msgstr "Wird an die von der antwortenden Person eingegebene Adresse gesendet. Zur Vermeidung von Missbrauch werden für dieses Formular höchstens 30 solcher E-Mails pro Stunde versendet."
+
+msgid "Sent to the email address on your Nextcloud account. If you change it, forms follow automatically."
+msgstr "Wird an die E-Mail-Adresse deines Nextcloud-Kontos gesendet. Wenn du sie änderst, übernehmen die Formulare automatisch die neue Adresse."
+
+msgid "Sent to the Nextcloud account the respondent is signed in with. Use it on forms that require login; otherwise anonymous responses are skipped."
+msgstr "Wird an das Nextcloud-Konto gesendet, mit dem die antwortende Person angemeldet ist. Verwende dies bei Formularen, die eine Anmeldung erfordern. Andernfalls werden anonyme Antworten übersprungen."
+
+msgid "Sent when the link does not fill it. Leave empty to send nothing."
+msgstr "Wird gesendet, wenn der Link das Feld nicht befüllt. Leer lassen, um nichts zu senden."
+
+msgid "Sent with webhooks and used in exports. It follows the label until you change it yourself. Rules, actions and layout follow if you change it."
+msgstr "Wird mit Webhooks gesendet und in Exporten verwendet. Die ID folgt der Beschriftung, bis du sie selbst änderst. Regeln, Aktionen und Layout werden bei einer Änderung entsprechend angepasst."
+
+msgid "Server default"
+msgstr "Serverstandard"
+
+msgid "Server sender address"
+msgstr "Absenderadresse des Servers"
+
+msgid "Server-wide rules for every form. The defaults keep everything open and keep responses for ever."
+msgstr "Serverweite Regeln für alle Formulare. Standardmäßig gibt es keine Einschränkungen und Antworten werden dauerhaft aufbewahrt."
+
+msgid "Session"
+msgstr "Sitzung"
+
+msgid "Set {n} responses to \"{status}\"."
+msgstr "{n} Antworten auf „{status}“ gesetzt."
+
+msgid "Set password"
+msgstr "Passwort festlegen"
+
+msgid "Set status…"
+msgstr "Status festlegen …"
+
+msgid "Set the status of the selected responses"
+msgstr "Status der ausgewählten Antworten festlegen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Settings saved"
+msgstr "Einstellungen gespeichert"
+
+msgid "Settings section"
+msgstr "Einstellungsbereich"
+
+msgid "Several choices"
+msgstr "Mehrere Auswahlmöglichkeiten"
+
+msgid "Share this link, a custom address or a QR code to let people open the form."
+msgstr "Teile diesen Link, eine benutzerdefinierte Adresse oder einen QR-Code, damit andere das Formular öffnen können."
+
+msgid "Share your feedback"
+msgstr "Gib uns dein Feedback"
+
+msgid "Shared by {owner}, you can edit"
+msgstr "Von {owner} geteilt, du darfst bearbeiten"
+
+msgid "Shared by {owner}, you can read responses"
+msgstr "Von {owner} geteilt, du darfst Antworten lesen"
+
+msgid "Shared template, %n field"
+msgid_plural "Shared template, %n fields"
+msgstr[0] "Geteilte Vorlage, %n Feld"
+msgstr[1] "Geteilte Vorlage, %n Felder"
+
+msgid "Shared templates"
+msgstr "Geteilte Vorlagen"
+
+msgid "Shared with me"
+msgstr "Mit mir geteilt"
+
+msgid "Sharing"
+msgstr "Freigaben"
+
+msgid "Sharing of forms"
+msgstr "Freigabe von Formularen"
+
+msgid "Short text"
+msgstr "Kurztext"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Show a message"
+msgstr "Meldung anzeigen"
+
+msgid "Show a summary before sending"
+msgstr "Vor dem Absenden eine Zusammenfassung anzeigen"
+
+msgid "Show more"
+msgstr "Mehr anzeigen"
+
+msgid "Show on dashboard"
+msgstr "Im Dashboard anzeigen"
+
+msgid "Show respondents how many places are left"
+msgstr "Teilnehmenden die Anzahl freier Plätze anzeigen"
+
+msgid "Show responses as"
+msgstr "Antworten anzeigen als"
+
+msgid "Show summary"
+msgstr "Zusammenfassung anzeigen"
+
+msgid "Show the form in a frame on another website."
+msgstr "Formular in einem Frame auf einer anderen Website anzeigen."
+
+msgid "Show the form on a card"
+msgstr "Formular auf einer Karte anzeigen"
+
+msgid "Show the summary above the responses"
+msgstr "Zusammenfassung oberhalb der Antworten anzeigen"
+
+msgid "Show the title on the form page"
+msgstr "Titel auf der Formularseite anzeigen"
+
+msgid "Show, hide or require this field depending on the answers to other fields."
+msgstr "Dieses Feld abhängig von den Antworten auf andere Felder ein- oder ausblenden oder als Pflichtfeld festlegen."
+
+msgid "Showing {shown} of {total}"
+msgstr "{shown} von {total} angezeigt"
+
+msgid "Shown above the form, counting only the pages a respondent can reach. A page without a name shows its step number."
+msgstr "Wird oberhalb des Formulars angezeigt. Dabei werden nur die für die antwortende Person erreichbaren Seiten gezählt. Bei einer Seite ohne Namen wird die Schrittnummer angezeigt."
+
+msgid "Shown beside the checkbox. Basic markdown works, so you can link to your terms: [terms](https://example.com/terms)."
+msgstr "Wird neben dem Kontrollkästchen angezeigt. Einfaches Markdown wird unterstützt, sodass du deine Bedingungen verlinken kannst: [Bedingungen](https://example.com/terms)."
+
+msgid "Shown to everyone who can create forms. A template is a copy of one of your own forms as it is now: later changes to the form do not change it. Webhook secrets are never copied."
+msgstr "Wird allen angezeigt, die Formulare erstellen dürfen. Eine Vorlage ist eine Kopie eines deiner eigenen Formulare im aktuellen Zustand. Spätere Änderungen am Formular ändern die Vorlage nicht. Webhook-Geheimschlüssel werden nie kopiert."
+
+msgid "Shown to respondent"
+msgstr "Für Teilnehmende sichtbar"
+
+msgid "Shown under the name when people choose a template. Leave empty to use the description of the form."
+msgstr "Wird bei der Auswahl einer Vorlage unter deren Namen angezeigt. Leer lassen, um die Beschreibung des Formulars zu verwenden."
+
+msgid "Shows a checkbox and sometimes a puzzle. Respondents' browsers contact hCaptcha. Needs a site key and a secret key."
+msgstr "Zeigt ein Kontrollkästchen und manchmal ein Rätsel an. Die Browser der Teilnehmenden stellen eine Verbindung zu hCaptcha her. Ein Website-Schlüssel und ein Geheimschlüssel sind erforderlich."
+
+msgid "Sign here"
+msgstr "Hier unterschreiben"
+
+msgid "Sign in"
+msgstr "Anmelden"
+
+msgid "Sign in to upload files."
+msgstr "Melde dich an, um Dateien hochzuladen."
+
+msgid "Signature"
+msgstr "Unterschrift"
+
+msgid "Signature pad, empty"
+msgstr "Unterschriftenfeld, leer"
+
+msgid "Signature pad, signed"
+msgstr "Unterschriftenfeld, unterschrieben"
+
+msgid "Signed in"
+msgstr "Angemeldet"
+
+msgid "Signed-in respondent"
+msgstr "Angemeldete antwortende Person"
+
+msgid "Signed-in users"
+msgstr "Angemeldete Benutzer"
+
+msgid "Signing secret"
+msgstr "Signatur-Geheimschlüssel"
+
+msgid "Single choice"
+msgstr "Einfachauswahl"
+
+msgid "Site key"
+msgstr "Website-Schlüssel"
+
+msgid "Skipped"
+msgstr "Übersprungen"
+
+msgid "Slider"
+msgstr "Schieberegler"
+
+msgid "Solid"
+msgstr "Durchgezogen"
+
+msgid "Some deliveries are overdue. Nextcloud sends them with its background jobs, which do not seem to be running. Ask your administrator to switch background jobs to Cron (Administration settings, Basic settings)."
+msgstr "Einige Zustellungen sind überfällig. Nextcloud sendet sie über Hintergrundaufgaben, die offenbar nicht ausgeführt werden. Bitte deine Administration, die Hintergrundaufgaben auf Cron umzustellen (Verwaltungseinstellungen, Grundeinstellungen)."
+
+msgid "Some explanatory text"
+msgstr "Ein erläuternder Text"
+
+msgid "Some mapped columns no longer exist or no longer fit their answer. Choose them again."
+msgstr "Einige zugeordnete Spalten sind nicht mehr vorhanden oder passen nicht mehr zu ihrer Antwort. Wähle sie erneut aus."
+
+msgid "Some responses have files in your own Files, which would stay behind. Move the folder or delete those responses first."
+msgstr "Einige Antworten enthalten Dateien in deinen eigenen Dateien, die zurückbleiben würden. Verschiebe zuerst den Ordner oder lösche diese Antworten."
+
+msgid "Someone"
+msgstr "Jemand"
+
+msgid "Something is broken"
+msgstr "Etwas funktioniert nicht"
+
+msgid "Something other than a file is in the way of the CSV file path."
+msgstr "Der Pfad der CSV-Datei ist bereits durch etwas anderes als eine Datei belegt."
+
+msgid "Something unexpected went wrong. Check the Nextcloud log."
+msgstr "Ein unerwarteter Fehler ist aufgetreten. Prüfe das Nextcloud-Protokoll."
+
+msgid "Something went wrong. Please try again."
+msgstr "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Spam check for people who are not logged in"
+msgstr "Spam-Prüfung für nicht angemeldete Personen"
+
+msgid "Spam protection"
+msgstr "Spam-Schutz"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Stars"
+msgstr "Sterne"
+
+msgid "Stars, from 1 to 5 or more"
+msgstr "Sterne, von 1 bis 5 oder mehr"
+
+msgid "Start from"
+msgstr "Beginnen mit"
+
+msgid "Start over"
+msgstr "Neu beginnen"
+
+msgid "Start your form"
+msgstr "Dein Formular erstellen"
+
+msgid "Starter templates"
+msgstr "Startvorlagen"
+
+msgid "Starts at"
+msgstr "Beginnt am"
+
+msgid "State or region"
+msgstr "Bundesland oder Region"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status of response {id}"
+msgstr "Status der Antwort {id}"
+
+msgid "Statuses saved"
+msgstr "Status gespeichert"
+
+msgid "Step"
+msgstr "Schritt"
+
+msgid "Step {step} of {total}"
+msgstr "Schritt {step} von {total}"
+
+msgid "Step number"
+msgstr "Schrittnummer"
+
+msgid "Steps"
+msgstr "Schritte"
+
+msgid "Stop applying to this field"
+msgstr "Nicht mehr auf dieses Feld anwenden"
+
+msgid "Street address"
+msgstr "Straße und Hausnummer"
+
+msgid "Street, city, postal code and country"
+msgstr "Straße, Ort, Postleitzahl und Land"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "Submit button"
+msgstr "Senden-Schaltfläche"
+
+msgid "Submit button position"
+msgstr "Position der Senden-Schaltfläche"
+
+msgid "Submit button text"
+msgstr "Text der Senden-Schaltfläche"
+
+msgid "Submit request"
+msgstr "Anfrage senden"
+
+msgid "Submitted"
+msgstr "Gesendet"
+
+msgid "Submitted, newest first. Show oldest first."
+msgstr "Sendedatum, neueste zuerst. Älteste zuerst anzeigen."
+
+msgid "Submitted, oldest first. Show newest first."
+msgstr "Sendedatum, älteste zuerst. Neueste zuerst anzeigen."
+
+msgid "Submitting"
+msgstr "Wird gesendet"
+
+msgid "Suffix"
+msgstr "Suffix"
+
+msgid "Summary heading"
+msgstr "Überschrift der Zusammenfassung"
+
+msgid "Summary of responses"
+msgstr "Zusammenfassung der Antworten"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Support request"
+msgstr "Supportanfrage"
+
+msgid "Switched off for this form under Settings, General."
+msgstr "Für dieses Formular unter „Einstellungen“, „Allgemein“ deaktiviert."
+
+msgid "Switched off, nobody can be added to a form. Forms that are already shared keep working."
+msgstr "Bei deaktivierter Einstellung kann niemand zu einem Formular hinzugefügt werden. Bereits geteilte Formulare funktionieren weiterhin."
+
+msgid "Switched on templates are offered to everyone who can create forms. Forms already made from a hidden template are not affected."
+msgstr "Aktivierte Vorlagen werden allen angeboten, die Formulare erstellen dürfen. Bereits aus einer ausgeblendeten Vorlage erstellte Formulare bleiben unverändert."
+
+msgid "Table"
+msgstr "Tabelle"
+
+msgid "Table name"
+msgstr "Tabellenname"
+
+msgid "Tables"
+msgstr "Tables"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Teal"
+msgstr "Türkis"
+
+msgid "Template added"
+msgstr "Vorlage hinzugefügt"
+
+msgid "Template deleted"
+msgstr "Vorlage gelöscht"
+
+msgid "Templates"
+msgstr "Vorlagen"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text after the number"
+msgstr "Text nach der Zahl"
+
+msgid "Text alignment"
+msgstr "Textausrichtung"
+
+msgid "Text before the number"
+msgstr "Text vor der Zahl"
+
+msgid "Text to agree to"
+msgstr "Text zur Einwilligung"
+
+msgid "Thank the respondent on the page after they send the form."
+msgstr "Der antwortenden Person nach dem Absenden auf der Seite danken."
+
+msgid "Thank you. Your response has been sent."
+msgstr "Vielen Dank. Deine Antwort wurde gesendet."
+
+msgid "That account or group no longer exists."
+msgstr "Dieses Konto oder diese Gruppe ist nicht mehr vorhanden."
+
+msgid "That Deck board is archived. Pick another board."
+msgstr "Dieses Deck-Board ist archiviert. Wähle ein anderes Board aus."
+
+msgid "That Deck board no longer exists."
+msgstr "Dieses Deck-Board ist nicht mehr vorhanden."
+
+msgid "That did not work. Try again in a moment."
+msgstr "Das hat nicht funktioniert. Versuche es in einem Moment erneut."
+
+msgid "That is too many responses to change at once. Narrow the filter, or select fewer."
+msgstr "Es sind zu viele Antworten, um sie gleichzeitig zu ändern. Schränke den Filter ein oder wähle weniger aus."
+
+msgid "That is too many responses to delete at once. Narrow the filter, or select fewer."
+msgstr "Es sind zu viele Antworten, um sie gleichzeitig zu löschen. Schränke den Filter ein oder wähle weniger aus."
+
+msgid "That list is not on the board any more. Pick a list."
+msgstr "Diese Liste ist nicht mehr auf dem Board vorhanden. Wähle eine Liste aus."
+
+msgid "That Nextcloud account has no email address set."
+msgstr "Für dieses Nextcloud-Konto ist keine E-Mail-Adresse hinterlegt."
+
+msgid "That password is not right."
+msgstr "Das Passwort ist falsch."
+
+msgid "That table no longer exists."
+msgstr "Diese Tabelle ist nicht mehr vorhanden."
+
+msgid "That was very quick. Please check your answers and send again."
+msgstr "Das ging sehr schnell. Bitte prüfe deine Antworten und sende sie erneut."
+
+msgid "The administrator chooses the kind of check. Logged-in users never see it."
+msgstr "Die Administration legt die Art der Prüfung fest. Angemeldete Benutzer sehen sie nie."
+
+msgid "The administrator does not allow forms to set their own reply-to address or sender name. Remove it to publish."
+msgstr "Die Administration erlaubt Formularen keine eigene Antwortadresse oder keinen eigenen Absendernamen. Entferne die Angabe, um zu veröffentlichen."
+
+msgid "The administrator only lets forms reply to an email field."
+msgstr "Die Administration erlaubt Formularen nur die Verwendung eines E-Mail-Feldes als Antwortadresse."
+
+msgid "The administrator sets the sender name. Clear this to publish."
+msgstr "Die Administration legt den Absendernamen fest. Entferne diese Angabe, um zu veröffentlichen."
+
+msgid "The answer is true or false in responses, downloads and rules."
+msgstr "In Antworten, Downloads und Regeln hat die Antwort den Wert wahr oder falsch."
+
+msgid "The answers and the record of what was sent are deleted. This cannot be undone."
+msgstr "Die Antworten und das Zustellprotokoll werden gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "The choice is matched by its label or value."
+msgstr "Die Auswahl wird anhand ihrer Beschriftung oder ihres Wertes zugeordnet."
+
+msgid "The closing time must be after the opening time."
+msgstr "Der Schließzeitpunkt muss nach dem Öffnungszeitpunkt liegen."
+
+msgid "The code holds the link above. It is made in your browser."
+msgstr "Der Code enthält den obigen Link. Er wird in deinem Browser erzeugt."
+
+msgid "The confirmation email was not copied. Add an email action to the draft."
+msgstr "Die Bestätigungs-E-Mail wurde nicht kopiert. Füge dem Entwurf eine E-Mail-Aktion hinzu."
+
+msgid "The CSV file is larger than 20 MB. Choose a new file in the action."
+msgstr "Die CSV-Datei ist größer als 20 MB. Wähle in der Aktion eine neue Datei aus."
+
+msgid "The CSV file path is not valid."
+msgstr "Der Pfad der CSV-Datei ist ungültig."
+
+msgid "The CSV file was in use. It will be tried again."
+msgstr "Die CSV-Datei war belegt. Der Vorgang wird erneut versucht."
+
+msgid "The dates are too far apart."
+msgstr "Die Datumsangaben liegen zu weit auseinander."
+
+msgid "The Deck action is not set up correctly."
+msgstr "Die Deck-Aktion ist nicht korrekt eingerichtet."
+
+msgid "The Deck app is not available on this server."
+msgstr "Die Deck-App ist auf diesem Server nicht verfügbar."
+
+msgid "The Deck app is not available on this server. It will be tried again."
+msgstr "Die Deck-App ist auf diesem Server nicht verfügbar. Der Vorgang wird erneut versucht."
+
+msgid "The Deck app is not installed or not enabled on this server, so this action cannot run. Ask an administrator to enable it."
+msgstr "Die Deck-App ist auf diesem Server nicht installiert oder nicht aktiviert. Daher kann diese Aktion nicht ausgeführt werden. Bitte die Administration, sie zu aktivieren."
+
+msgid "The Deck board is archived. Restore it or choose another board."
+msgstr "Das Deck-Board ist archiviert. Stelle es wieder her oder wähle ein anderes Board aus."
+
+msgid "The Deck board or list no longer exists. Choose another in the action."
+msgstr "Das Deck-Board oder die Liste ist nicht mehr vorhanden. Wähle in der Aktion ein anderes Board oder eine andere Liste aus."
+
+msgid "The default value is not valid."
+msgstr "Der Standardwert ist ungültig."
+
+msgid "The defaults above are always used. A form may still reply to the address a respondent typed in an email field. Forms that already set their own keep sending, with their own choice ignored, and cannot be published again until it is removed."
+msgstr "Die obigen Standardwerte werden immer verwendet. Ein Formular darf weiterhin an die Adresse antworten, die eine Person in ein E-Mail-Feld eingegeben hat. Formulare mit eigenen Einstellungen senden weiterhin, wobei ihre eigenen Angaben ignoriert werden. Sie können erst nach Entfernen dieser Angaben erneut veröffentlicht werden."
+
+msgid "The description was too long and was cut."
+msgstr "Die Beschreibung war zu lang und wurde gekürzt."
+
+msgid "The draft has changes that are not published yet"
+msgstr "Der Entwurf enthält noch unveröffentlichte Änderungen"
+
+msgid "The draft has problems that you need to fix before you can publish it."
+msgstr "Der Entwurf enthält Probleme, die du vor der Veröffentlichung beheben musst."
+
+msgid "The due date must come from a date question."
+msgstr "Das Fälligkeitsdatum muss aus einer Datumsfrage stammen."
+
+msgid "The email has no valid recipient set."
+msgstr "Für die E-Mail ist kein gültiger Empfänger festgelegt."
+
+msgid "The email settings could not be loaded."
+msgstr "Die E-Mail-Einstellungen konnten nicht geladen werden."
+
+msgid "The email settings could not be saved. Check the reply-to address and the sender name."
+msgstr "Die E-Mail-Einstellungen konnten nicht gespeichert werden. Prüfe die Antwortadresse und den Absendernamen."
+
+msgid "The end date is before the start date."
+msgstr "Das Enddatum liegt vor dem Startdatum."
+
+msgid "The file could not be saved. Please try again later or contact the form owner."
+msgstr "Die Datei konnte nicht gespeichert werden. Bitte versuche es später erneut oder wende dich an den Formulareigentümer."
+
+msgid "The file is written as you, so you must be able to change it. Deleting a response does not remove its line."
+msgstr "Die Datei wird in deinem Namen geschrieben. Du musst daher berechtigt sein, sie zu ändern. Beim Löschen einer Antwort wird ihre Zeile nicht entfernt."
+
+msgid "The form and all of its responses will be deleted. This cannot be undone."
+msgstr "Das Formular und alle zugehörigen Antworten werden gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "The form could not be loaded. Please try again later."
+msgstr "Das Formular konnte nicht geladen werden. Bitte versuche es später erneut."
+
+msgid "The form could not be published."
+msgstr "Das Formular konnte nicht veröffentlicht werden."
+
+msgid "The form hid who answered, so the responses have no respondent."
+msgstr "Das Formular hat die Identität der antwortenden Personen verborgen. Die Antworten sind daher keiner Person zugeordnet."
+
+msgid "The form needs a title."
+msgstr "Das Formular benötigt einen Titel."
+
+msgid "The form owner's account email"
+msgstr "E-Mail-Adresse des Kontos des Formulareigentümers"
+
+msgid "The forms in {name} are not deleted. They are listed outside any folder again."
+msgstr "Die Formulare in {name} werden nicht gelöscht. Sie werden wieder außerhalb eines Ordners aufgeführt."
+
+msgid "The grid {question} has too many rows or columns and was left out."
+msgstr "Das Raster {question} hat zu viele Zeilen oder Spalten und wurde ausgelassen."
+
+msgid "The help text is too long."
+msgstr "Der Hilfetext ist zu lang."
+
+msgid "The labels are not valid. Choose up to 10 labels of the board."
+msgstr "Die Schlagwörter sind ungültig. Wähle bis zu 10 Schlagwörter des Boards aus."
+
+msgid "The last date cannot be before the first date."
+msgstr "Das Enddatum darf nicht vor dem Startdatum liegen."
+
+msgid "The last date is too soon after the first date."
+msgstr "Das Enddatum liegt zu kurz nach dem Startdatum."
+
+msgid "The list will be tried again shortly."
+msgstr "Der Vorgang für die Liste wird in Kürze erneut versucht."
+
+msgid "The mail server refused it:{detail}"
+msgstr "Der Mailserver hat die Zustellung abgelehnt:{detail}"
+
+msgid "The name is too long."
+msgstr "Der Name ist zu lang."
+
+msgid "The Nextcloud colour"
+msgstr "Die Nextcloud-Farbe"
+
+msgid "The number of matching responses changed from {before} to {now}, so nothing was changed. Check the list and try again."
+msgstr "Die Anzahl passender Antworten hat sich von {before} auf {now} geändert. Daher wurde nichts geändert. Prüfe die Liste und versuche es erneut."
+
+msgid "The number of matching responses changed from {before} to {now}, so nothing was deleted. Check the list and try again."
+msgstr "Die Anzahl passender Antworten hat sich von {before} auf {now} geändert. Daher wurde nichts gelöscht. Prüfe die Liste und versuche es erneut."
+
+msgid "The opening time was not before the closing time, so only the closing time was kept."
+msgstr "Der Öffnungszeitpunkt lag nicht vor dem Schließzeitpunkt. Daher wurde nur der Schließzeitpunkt übernommen."
+
+msgid "The owner already has full access."
+msgstr "Der Eigentümer hat bereits vollständigen Zugriff."
+
+msgid "The password could not be checked. Please try again."
+msgstr "Das Passwort konnte nicht geprüft werden. Bitte versuche es erneut."
+
+msgid "The password only keeps people out of the form. It does not encrypt the answers, and anyone you give it to can pass it on."
+msgstr "Das Passwort schützt nur den Zugang zum Formular. Es verschlüsselt die Antworten nicht, und jede Person, der du es gibst, kann es weitergeben."
+
+msgid "The placeholder is too long."
+msgstr "Der Platzhalter ist zu lang."
+
+msgid "The receiver answered with HTTP {status}."
+msgstr "Der Empfänger antwortete mit HTTP {status}."
+
+msgid "The reply-to address is not a valid email address or email field."
+msgstr "Die Antwortadresse ist keine gültige E-Mail-Adresse und kein gültiges E-Mail-Feld."
+
+msgid "The request could not be made:{detail}"
+msgstr "Die Anfrage konnte nicht ausgeführt werden:{detail}"
+
+msgid "the respondent"
+msgstr "die antwortende Person"
+
+msgid "The respondent did not give a usable email address."
+msgstr "Die antwortende Person hat keine verwendbare E-Mail-Adresse angegeben."
+
+msgid "The respondent was not signed in, so there is no account to email."
+msgstr "Die antwortende Person war nicht angemeldet. Daher ist kein Konto für den E-Mail-Versand vorhanden."
+
+msgid "The response was deleted before this could be sent."
+msgstr "Die Antwort wurde vor dem Versand gelöscht."
+
+msgid "The responses were not imported because the form could not be published. Fix the draft, then import again."
+msgstr "Die Antworten wurden nicht importiert, weil das Formular nicht veröffentlicht werden konnte. Behebe die Probleme im Entwurf und importiere erneut."
+
+msgid "The selected responses are deleted, with their answers, uploaded files and the record of what was sent. This cannot be undone."
+msgstr "Die ausgewählten Antworten werden einschließlich ihrer Angaben, hochgeladenen Dateien und des Zustellprotokolls gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "The sender name must be one line of at most 100 characters."
+msgstr "Der Absendername muss aus einer Zeile mit höchstens 100 Zeichen bestehen."
+
+msgid "The server's sender address (no reply-to)"
+msgstr "Absenderadresse des Servers (keine Antwortadresse)"
+
+msgid "The sharing options could not be saved. Please try again."
+msgstr "Die Freigabeoptionen konnten nicht gespeichert werden. Bitte versuche es erneut."
+
+msgid "The signature could not be read. Please draw it again."
+msgstr "Die Unterschrift konnte nicht gelesen werden. Bitte unterschreibe erneut."
+
+msgid "The signature is too large. Please draw it again, smaller."
+msgstr "Die Unterschrift ist zu groß. Bitte unterschreibe erneut in kleinerer Größe."
+
+msgid "the signed-in respondent"
+msgstr "die angemeldete antwortende Person"
+
+msgid "The signed-in respondent"
+msgstr "Die angemeldete antwortende Person"
+
+msgid "The signing secret is not valid. Generate a new one."
+msgstr "Der Signatur-Geheimschlüssel ist ungültig. Erzeuge einen neuen."
+
+msgid "The spam check could not be loaded."
+msgstr "Die Spam-Prüfung konnte nicht geladen werden."
+
+msgid "The spam check was not passed. Please try again."
+msgstr "Die Spam-Prüfung wurde nicht bestanden. Bitte versuche es erneut."
+
+msgid "The status of a response to %s changed"
+msgstr "Der Status einer Antwort auf %s wurde geändert"
+
+msgid "The Tables app is not available on this server."
+msgstr "Die Tables-App ist auf diesem Server nicht verfügbar."
+
+msgid "The Tables app is not installed or not enabled on this server, so this action cannot run. Ask an administrator to enable it."
+msgstr "Die Tables-App ist auf diesem Server nicht installiert oder nicht aktiviert. Daher kann diese Aktion nicht ausgeführt werden. Bitte die Administration, sie zu aktivieren."
+
+msgid "The template description is too long."
+msgstr "Die Vorlagenbeschreibung ist zu lang."
+
+msgid "The template needs a name."
+msgstr "Die Vorlage benötigt einen Namen."
+
+msgid "The templates could not be loaded. You can still start with a blank form."
+msgstr "Die Vorlagen konnten nicht geladen werden. Du kannst dennoch mit einem leeren Formular beginnen."
+
+msgid "The templates people can start a new form from. Hide starter templates you do not want, and add templates of your own for everyone."
+msgstr "Vorlagen, aus denen neue Formulare erstellt werden können. Blende nicht benötigte Startvorlagen aus und füge eigene Vorlagen für alle hinzu."
+
+msgid "The text uses a field that does not exist."
+msgstr "Der Text verwendet ein Feld, das nicht vorhanden ist."
+
+msgid "The upload did not work. Please try again."
+msgstr "Der Upload ist fehlgeschlagen. Bitte versuche es erneut."
+
+msgid "The upload folder is not valid. Use a folder path like Documents/Applications."
+msgstr "Der Upload-Ordner ist ungültig. Verwende einen Ordnerpfad wie Documents/Applications."
+
+msgid "The webhook address is not valid."
+msgstr "Die Webhook-Adresse ist ungültig."
+
+msgid "The webhook has no signing secret. Generate a new one in the Actions tab."
+msgstr "Der Webhook hat keinen Signatur-Geheimschlüssel. Erzeuge einen neuen auf der Registerkarte „Aktionen“."
+
+msgid "Their account email"
+msgstr "E-Mail-Adresse des jeweiligen Kontos"
+
+msgid "There are no shared templates yet."
+msgstr "Es gibt noch keine geteilten Vorlagen."
+
+msgid "There are no statuses, so responses show none."
+msgstr "Es sind keine Status vorhanden, daher wird bei Antworten keiner angezeigt."
+
+msgid "These groups no longer exist: {names}"
+msgstr "Diese Gruppen sind nicht mehr vorhanden: {names}"
+
+msgid "This action was removed from the form."
+msgstr "Diese Aktion wurde aus dem Formular entfernt."
+
+msgid "This answer is not valid."
+msgstr "Diese Antwort ist ungültig."
+
+msgid "This date is too early."
+msgstr "Dieses Datum ist zu früh."
+
+msgid "This date is too late."
+msgstr "Dieses Datum ist zu spät."
+
+msgid "This field has conditional logic"
+msgstr "Dieses Feld verwendet bedingte Logik"
+
+msgid "This field id was used by a deleted field."
+msgstr "Diese Feld-ID wurde von einem gelöschten Feld verwendet."
+
+msgid "This field is hidden when:"
+msgstr "Dieses Feld wird ausgeblendet, wenn:"
+
+msgid "This field is required when:"
+msgstr "Dieses Feld ist erforderlich, wenn:"
+
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+msgid "This field is shown only when:"
+msgstr "Dieses Feld wird nur angezeigt, wenn:"
+
+msgid "This field's answer controls"
+msgstr "Die Antwort auf dieses Feld steuert"
+
+msgid "This file is empty."
+msgstr "Diese Datei ist leer."
+
+msgid "This file is not an Advanced Webforms export."
+msgstr "Diese Datei ist kein Export aus Advanced Webforms."
+
+msgid "This file is too large."
+msgstr "Diese Datei ist zu groß."
+
+msgid "This file name is not valid."
+msgstr "Dieser Dateiname ist ungültig."
+
+msgid "This file was made by a newer version of Advanced Webforms. Update the app to import it."
+msgstr "Diese Datei wurde mit einer neueren Version von Advanced Webforms erstellt. Aktualisiere die App, um sie zu importieren."
+
+msgid "This form has no choice, yes/no or number questions to count."
+msgstr "Dieses Formular enthält keine Auswahl-, Ja-/Nein- oder Zahlenfragen, die ausgewertet werden können."
+
+msgid "This form has no link yet, so it cannot be filled in. Publish it first."
+msgstr "Dieses Formular hat noch keinen Link und kann daher nicht ausgefüllt werden. Veröffentliche es zuerst."
+
+msgid "This form has not been published yet."
+msgstr "Dieses Formular wurde noch nicht veröffentlicht."
+
+msgid "This form has received the maximum number of responses."
+msgstr "Dieses Formular hat die maximale Anzahl an Antworten erreicht."
+
+msgid "This form has the most fields it can have."
+msgstr "Dieses Formular enthält bereits die maximal zulässige Anzahl an Feldern."
+
+msgid "This form has too many actions."
+msgstr "Dieses Formular enthält zu viele Aktionen."
+
+msgid "This form has too many fields."
+msgstr "Dieses Formular enthält zu viele Felder."
+
+msgid "This form is archived. It is not taking responses."
+msgstr "Dieses Formular ist archiviert. Es nimmt keine Antworten an."
+
+msgid "This form is archived. Its link says the form is closed and it takes no responses. Restoring it brings it back as it was."
+msgstr "Dieses Formular ist archiviert. Unter seinem Link wird angezeigt, dass es geschlossen ist, und es nimmt keine Antworten an. Beim Wiederherstellen wird der vorherige Zustand wiederhergestellt."
+
+msgid "This form is archived. Restore it first."
+msgstr "Dieses Formular ist archiviert. Stelle es zuerst wieder her."
+
+msgid "This form is closed because the places it saves to in Files and Tables are not set up for its new owner yet. They need to check them and publish it again."
+msgstr "Dieses Formular ist geschlossen, weil die Speicherorte in Dateien und Tables noch nicht für den neuen Eigentümer eingerichtet sind. Dieser muss sie prüfen und das Formular erneut veröffentlichen."
+
+msgid "This form is no longer accepting responses."
+msgstr "Dieses Formular nimmt keine Antworten mehr an."
+
+msgid "This form is not open yet."
+msgstr "Dieses Formular ist noch nicht geöffnet."
+
+msgid "This form is protected"
+msgstr "Dieses Formular ist geschützt"
+
+msgid "This form is published. After you publish again, webhooks, exports and links that fill this field use the new ID. Responses already received keep the old one."
+msgstr "Dieses Formular ist veröffentlicht. Nach erneuter Veröffentlichung verwenden Webhooks, Exporte und Links zum Vorausfüllen dieses Feldes die neue ID. Bereits eingegangene Antworten behalten die alte ID."
+
+msgid "This form is too large."
+msgstr "Dieses Formular ist zu groß."
+
+msgid "This form needs a login, so it cannot be filled in here."
+msgstr "Dieses Formular erfordert eine Anmeldung und kann daher hier nicht ausgefüllt werden."
+
+msgid "This form requires a login. An embedded form is always anonymous, so visitors will be asked to open the form on its own page."
+msgstr "Dieses Formular erfordert eine Anmeldung. Ein eingebettetes Formular ist immer anonym. Besucher werden deshalb aufgefordert, das Formular auf seiner eigenen Seite zu öffnen."
+
+msgid "This form saves files or rows in places that {name} cannot use. Ask them to check, or change those places first."
+msgstr "Dieses Formular speichert Dateien oder Zeilen an Orten, die {name} nicht verwenden kann. Bitte diese Person, die Orte zu prüfen, oder ändere sie zuerst."
+
+msgid "This form was changed at {when}, in another window or by someone else. Your changes are not saved yet."
+msgstr "Dieses Formular wurde am {when} in einem anderen Fenster oder von einer anderen Person geändert. Deine Änderungen sind noch nicht gespeichert."
+
+msgid "This form was closed when the previous owner's account was deleted, because the places it saves to in Files and Tables are not yet set up for you. Check them, then publish to open it again."
+msgstr "Dieses Formular wurde geschlossen, als das Konto des früheren Eigentümers gelöscht wurde, weil die Speicherorte in Dateien und Tables noch nicht für dich eingerichtet sind. Prüfe sie und veröffentliche das Formular erneut, um es wieder zu öffnen."
+
+msgid "This is not valid ({code})."
+msgstr "Dies ist ungültig ({code})."
+
+msgid "This is the parameter with the new ID. It works once you change the ID."
+msgstr "Dies ist der Parameter mit der neuen ID. Er funktioniert, sobald du die ID änderst."
+
+msgid "This kind of action is not supported."
+msgstr "Diese Aktionsart wird nicht unterstützt."
+
+msgid "This kind of action is switched off on this server, so it will not run and the form cannot be published with it. Remove it."
+msgstr "Diese Aktionsart ist auf diesem Server deaktiviert. Sie wird daher nicht ausgeführt und das Formular kann damit nicht veröffentlicht werden. Entferne sie."
+
+msgid "This kind of action is switched off on this server. Remove it or ask an administrator."
+msgstr "Diese Aktionsart ist auf diesem Server deaktiviert. Entferne sie oder wende dich an die Administration."
+
+msgid "This kind of file is not accepted."
+msgstr "Dieser Dateityp wird nicht akzeptiert."
+
+msgid "This link does not lead to an open form."
+msgstr "Dieser Link führt nicht zu einem geöffneten Formular."
+
+msgid "This list also refreshes by itself every few seconds while deliveries are waiting."
+msgstr "Diese Liste wird außerdem alle paar Sekunden automatisch aktualisiert, solange Zustellungen ausstehen."
+
+msgid "This number is not an allowed value."
+msgstr "Diese Zahl ist kein zulässiger Wert."
+
+msgid "This number is too large."
+msgstr "Diese Zahl ist zu groß."
+
+msgid "This number is too small."
+msgstr "Diese Zahl ist zu klein."
+
+msgid "This page has a problem"
+msgstr "Auf dieser Seite ist ein Problem aufgetreten"
+
+msgid "This page was open for too long. Please send again."
+msgstr "Diese Seite war zu lange geöffnet. Bitte sende das Formular erneut."
+
+msgid "This picture is not in your Files, or it is larger than 10 MB."
+msgstr "Dieses Bild befindet sich nicht in deinen Dateien oder ist größer als 10 MB."
+
+msgid "This picture loads from another site each time the form opens, so that site sees your respondents come and go, and the picture is gone if the site removes it."
+msgstr "Dieses Bild wird bei jedem Öffnen des Formulars von einer anderen Website geladen. Diese Website kann daher die Zugriffe deiner Teilnehmenden nachvollziehen. Entfernt die Website das Bild, wird es nicht mehr angezeigt."
+
+msgid "This response does not exist"
+msgstr "Diese Antwort ist nicht vorhanden"
+
+msgid "This rule does not point at a field."
+msgstr "Diese Regel verweist auf kein Feld."
+
+msgid "This server allows fewer actions on a form. Remove some."
+msgstr "Dieser Server erlaubt weniger Aktionen pro Formular. Entferne einige Aktionen."
+
+msgid "This summary covers the first 20,000 responses. Narrow the dates to summarise the rest."
+msgstr "Diese Zusammenfassung umfasst die ersten 20.000 Antworten. Schränke den Datumsbereich ein, um die übrigen zusammenzufassen."
+
+msgid "This text is too long."
+msgstr "Dieser Text ist zu lang."
+
+msgid "This text is too short."
+msgstr "Dieser Text ist zu kurz."
+
+msgid "This time is too early."
+msgstr "Diese Uhrzeit ist zu früh."
+
+msgid "This time is too late."
+msgstr "Diese Uhrzeit ist zu spät."
+
+msgid "This word is reserved. Choose another address."
+msgstr "Dieses Wort ist reserviert. Wähle eine andere Adresse."
+
+msgid "Ticked"
+msgstr "Angekreuzt"
+
+msgid "Ticked at the start"
+msgstr "Anfangs angekreuzt"
+
+msgid "Time"
+msgstr "Uhrzeit"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Title (optional)"
+msgstr "Titel (optional)"
+
+msgid "To"
+msgstr "Bis"
+
+msgid "To {to}: {subject}"
+msgstr "An {to}: {subject}"
+
+msgid "Too many attempts. Please wait a moment and try again."
+msgstr "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut."
+
+msgid "Too many attempts. Wait a minute and try again."
+msgstr "Zu viele Versuche. Warte eine Minute und versuche es erneut."
+
+msgid "Too many emails to respondents were sent for this form in the last hour."
+msgstr "Für dieses Formular wurden in der letzten Stunde zu viele E-Mails an Teilnehmende gesendet."
+
+msgid "Too many files are waiting right now. Try again later."
+msgstr "Derzeit warten zu viele Dateien. Versuche es später erneut."
+
+msgid "Too many uploads. Please wait a moment and try again."
+msgstr "Zu viele Uploads. Bitte warte einen Moment und versuche es erneut."
+
+msgid "Topic"
+msgstr "Thema"
+
+msgid "Topic, urgency and details."
+msgstr "Thema, Dringlichkeit und Einzelheiten."
+
+msgid "Total"
+msgstr "Gesamt"
+
+msgid "Totals"
+msgstr "Summen"
+
+msgid "Transfer"
+msgstr "Übertragen"
+
+msgid "Transfer form ownership to…"
+msgstr "Formulareigentum übertragen an …"
+
+msgid "Transfer this form to {name}?"
+msgstr "Dieses Formular an {name} übertragen?"
+
+msgid "Try a different search, or clear the filters."
+msgstr "Versuche eine andere Suche oder setze die Filter zurück."
+
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+msgid "Two fields depend on each other. Change one of the conditions."
+msgstr "Zwei Felder hängen voneinander ab. Ändere eine der Bedingungen."
+
+msgid "Two options share the same value."
+msgstr "Zwei Optionen verwenden denselben Wert."
+
+msgid "Two statuses have the same name."
+msgstr "Zwei Status haben denselben Namen."
+
+msgid "Unpin from Dashboard"
+msgstr "Vom Dashboard lösen"
+
+msgid "unpublished changes"
+msgstr "unveröffentlichte Änderungen"
+
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+msgid "Until both keys are saved, forms are not protected by this provider."
+msgstr "Solange nicht beide Schlüssel gespeichert sind, werden Formulare nicht durch diesen Anbieter geschützt."
+
+msgid "Untitled field"
+msgstr "Unbenanntes Feld"
+
+msgid "Untitled form"
+msgstr "Unbenanntes Formular"
+
+msgid "Up to {count} files, {size} each. Accepted: {types}"
+msgstr "Bis zu {count} Dateien mit jeweils {size}. Zulässig: {types}"
+
+msgid "Uploaded"
+msgstr "Hochgeladen"
+
+msgid "Uploading {name}"
+msgstr "{name} wird hochgeladen"
+
+msgid "Uploads are only accepted from people who are signed in to this Nextcloud."
+msgstr "Uploads werden nur von Personen akzeptiert, die an dieser Nextcloud angemeldet sind."
+
+msgid "US states"
+msgstr "US-Bundesstaaten"
+
+msgid "Use 3 to 32 lowercase letters, numbers or underscores, starting with a letter."
+msgstr "Verwende 3 bis 32 Kleinbuchstaben, Ziffern oder Unterstriche, beginnend mit einem Buchstaben."
+
+msgid "Use 3 to 64 lowercase letters, digits and hyphens, starting and ending with a letter or digit."
+msgstr "Verwende 3 bis 64 Kleinbuchstaben, Ziffern und Bindestriche, beginnend und endend mit einem Buchstaben oder einer Ziffer."
+
+msgid "Use a list"
+msgstr "Liste verwenden"
+
+msgid "Use at least {min} characters."
+msgstr "Verwende mindestens {min} Zeichen."
+
+msgid "Use at most {max} characters."
+msgstr "Verwende höchstens {max} Zeichen."
+
+msgid "Use the Nextcloud colour"
+msgstr "Nextcloud-Farbe verwenden"
+
+msgid "Use their version"
+msgstr "Andere Version verwenden"
+
+msgid "Use this address"
+msgstr "Diese Adresse verwenden"
+
+msgid "Use yes or no."
+msgstr "Verwende Ja oder Nein."
+
+msgid "Used when an email action sets no reply-to address of its own."
+msgstr "Wird verwendet, wenn eine E-Mail-Aktion keine eigene Antwortadresse festlegt."
+
+msgid "Uses answers that no longer exist: {names}"
+msgstr "Verwendet Antworten, die nicht mehr vorhanden sind: {names}"
+
+msgid "value"
+msgstr "Wert"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Values, separated by commas"
+msgstr "Werte, durch Kommas getrennt"
+
+msgid "Vegan"
+msgstr "Vegan"
+
+msgid "Vegetarian"
+msgstr "Vegetarisch"
+
+msgid "Very likely"
+msgstr "Sehr wahrscheinlich"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Visible lines (2 to 20)"
+msgstr "Sichtbare Zeilen (2 bis 20)"
+
+msgid "Vote"
+msgstr "Abstimmen"
+
+msgid "Waiting"
+msgstr "Wartend"
+
+msgid "Waiting list"
+msgstr "Warteliste"
+
+msgid "Webforms"
+msgstr "Webforms"
+
+msgid "Webforms/<form title>"
+msgstr "Webforms/<Formulartitel>"
+
+msgid "Webforms/Responses.csv"
+msgstr "Webforms/Responses.csv"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "Webhook address"
+msgstr "Webhook-Adresse"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "What could be better?"
+msgstr "Was könnte besser sein?"
+
+msgid "What did you like?"
+msgstr "Was hat dir gefallen?"
+
+msgid "What forms may do after someone sends them. A switched-off type is hidden in the builder, refused when publishing, and stops running on forms that are already live."
+msgstr "Welche Aktionen Formulare nach dem Absenden ausführen dürfen. Eine deaktivierte Aktionsart wird im Editor ausgeblendet, bei der Veröffentlichung abgelehnt und bei bereits veröffentlichten Formularen nicht mehr ausgeführt."
+
+msgid "What happens when someone fills in the form."
+msgstr "Was geschieht, wenn jemand das Formular ausfüllt."
+
+msgid "What is this template for?"
+msgstr "Wofür ist diese Vorlage gedacht?"
+
+msgid "What the picture shows. Leave empty if it is only decoration."
+msgstr "Was auf dem Bild zu sehen ist. Leer lassen, wenn es nur der Dekoration dient."
+
+msgid "What the rule does"
+msgstr "Was die Regel bewirkt"
+
+msgid "What to show"
+msgstr "Anzuzeigender Inhalt"
+
+msgid "When it was submitted"
+msgstr "Zeitpunkt der Übermittlung"
+
+msgid "When required, every question needs an answer."
+msgstr "Bei einem Pflichtfeld muss jede Frage beantwortet werden."
+
+msgid "When required, street, city, postal code and country must be filled in. Address line 2 and region are always optional."
+msgstr "Bei einem Pflichtfeld müssen Straße, Ort, Postleitzahl und Land ausgefüllt werden. Adresszusatz und Region sind immer optional."
+
+msgid "When required, the first and last name must be filled in."
+msgstr "Bei einem Pflichtfeld müssen Vor- und Nachname ausgefüllt werden."
+
+msgid "When this field"
+msgstr "Wenn dieses Feld"
+
+msgid "Where files are saved"
+msgstr "Speicherort der Dateien"
+
+msgid "Where replies go"
+msgstr "Empfänger von Antworten auf E-Mails"
+
+msgid "Which option do you prefer?"
+msgstr "Welche Option bevorzugst du?"
+
+msgid "Who can create forms"
+msgstr "Wer Formulare erstellen darf"
+
+msgid "Who can open the form and how it is shared were not copied. Set this before you publish."
+msgstr "Wer das Formular öffnen darf und wie es geteilt wird, wurde nicht übernommen. Lege dies vor der Veröffentlichung fest."
+
+msgid "Who can respond"
+msgstr "Wer antworten darf"
+
+msgid "Who can upload"
+msgstr "Wer Dateien hochladen darf"
+
+msgid "Who submitted it (their account)"
+msgstr "Absender der Formularantwort (dessen Konto)"
+
+msgid "Wide"
+msgstr "Breit"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "Width only applies on larger screens. On phones the form fills the screen and fields sit one under another."
+msgstr "Die Breite gilt nur auf größeren Bildschirmen. Auf Smartphones füllt das Formular den Bildschirm aus und die Felder werden untereinander angeordnet."
+
+msgid "Will you attend?"
+msgstr "Wirst du teilnehmen?"
+
+msgid "With optional minimum and maximum"
+msgstr "Mit optionalem Minimum und Maximum"
+
+msgid "With several \"show\" rules the field appears when any of them matches. A \"hide\" rule always wins."
+msgstr "Bei mehreren Anzeigeregeln erscheint das Feld, sobald eine davon zutrifft. Eine Ausblendregel hat immer Vorrang."
+
+msgid "Without a secret the request is sent unsigned."
+msgstr "Ohne Geheimschlüssel wird die Anfrage unsigniert gesendet."
+
+msgid "Would be a closed form with {fields} and {responses}."
+msgstr "Würde ein geschlossenes Formular mit {fields} und {responses} ergeben."
+
+msgid "Would be a draft with {fields}."
+msgstr "Würde einen Entwurf mit {fields} ergeben."
+
+msgid "Write each website as its address without a path, like https://www.example.com"
+msgstr "Gib jede Website als Adresse ohne Pfad an, beispielsweise https://www.example.com"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Yes or no"
+msgstr "Ja oder Nein"
+
+msgid "Yes or no answer"
+msgstr "Ja-/Nein-Antwort"
+
+msgid "Yes, I will be there"
+msgstr "Ja, ich werde dabei sein"
+
+msgid "you"
+msgstr "du"
+
+msgid "You added too many files."
+msgstr "Du hast zu viele Dateien hinzugefügt."
+
+msgid "You already have a folder with this name."
+msgstr "Du hast bereits einen Ordner mit diesem Namen."
+
+msgid "You are not allowed to add cards to that board."
+msgstr "Du darfst diesem Board keine Karten hinzufügen."
+
+msgid "You are not allowed to add rows to that table."
+msgstr "Du darfst dieser Tabelle keine Zeilen hinzufügen."
+
+msgid "You are not allowed to create forms on this server. Ask an administrator."
+msgstr "Du darfst auf diesem Server keine Formulare erstellen. Wende dich an die Administration."
+
+msgid "You are not allowed to let anyone upload into your files. Limit this field to signed-in users, or keep the files in the app."
+msgstr "Du darfst nicht allen Personen Uploads in deine Dateien erlauben. Beschränke dieses Feld auf angemeldete Benutzer oder speichere die Dateien in der App."
+
+msgid "You are not allowed to use that table."
+msgstr "Du darfst diese Tabelle nicht verwenden."
+
+msgid "You are on the waiting list."
+msgstr "Du stehst auf der Warteliste."
+
+msgid "You can no longer add cards to that Deck board."
+msgstr "Du darfst diesem Deck-Board keine Karten mehr hinzufügen."
+
+msgid "You can no longer change the CSV file or create it in that folder."
+msgstr "Du darfst die CSV-Datei nicht mehr ändern oder in diesem Ordner erstellen."
+
+msgid "You can pin up to {max} forms."
+msgstr "Du kannst bis zu {max} Formulare anheften."
+
+msgid "You cannot add cards to the board this action points at (it may have been deleted, archived or unshared). Pick another board."
+msgstr "Du darfst dem Board, auf das diese Aktion verweist, keine Karten hinzufügen. Es wurde möglicherweise gelöscht, archiviert oder die Freigabe wurde aufgehoben. Wähle ein anderes Board aus."
+
+msgid "You cannot add rows to the table this action points at (it may have been deleted or unshared). Pick another table."
+msgstr "Du darfst der Tabelle, auf die diese Aktion verweist, keine Zeilen hinzufügen. Sie wurde möglicherweise gelöscht oder die Freigabe wurde aufgehoben. Wähle eine andere Tabelle aus."
+
+msgid "You cannot change that file or create it there. Choose a folder you can write to."
+msgstr "Du darfst diese Datei nicht ändern oder dort erstellen. Wähle einen Ordner aus, für den du Schreibrechte hast."
+
+msgid "You cannot create forms on this server. Ask an administrator to add you to a group that can."
+msgstr "Du darfst auf diesem Server keine Formulare erstellen. Bitte die Administration, dich zu einer Gruppe mit dieser Berechtigung hinzuzufügen."
+
+msgid "You cannot save files to this folder. Choose a folder you can write to."
+msgstr "Du darfst keine Dateien in diesem Ordner speichern. Wähle einen Ordner aus, für den du Schreibrechte hast."
+
+msgid "You have already submitted this form."
+msgstr "Du hast dieses Formular bereits abgesendet."
+
+msgid "You have as many folders as you can have. Delete one first."
+msgstr "Du hast die maximale Anzahl an Ordnern erreicht. Lösche zuerst einen Ordner."
+
+msgid "You have no Deck boards you can add cards to. Create one in the Deck app first."
+msgstr "Du hast keine Deck-Boards, denen du Karten hinzufügen darfst. Erstelle zuerst eines in der Deck-App."
+
+msgid "You have no forms in the Forms app on this server."
+msgstr "Du hast keine Formulare in der Forms-App auf diesem Server."
+
+msgid "You have no Tables tables you can add rows to. Create one in the Tables app first."
+msgstr "Du hast keine Tables-Tabellen, denen du Zeilen hinzufügen darfst. Erstelle zuerst eine in der Tables-App."
+
+msgid "You have reached the limit of saved templates. Delete one first."
+msgstr "Du hast die maximale Anzahl gespeicherter Vorlagen erreicht. Lösche zuerst eine Vorlage."
+
+msgid "You need to log in to fill in this form."
+msgstr "Du musst dich anmelden, um dieses Formular auszufüllen."
+
+msgid "You need to sign in to upload files here."
+msgstr "Du musst dich anmelden, um hier Dateien hochzuladen."
+
+msgid "You will no longer see {title} or its responses. The owner can share it with you again."
+msgstr "Du wirst {title} und die zugehörigen Antworten nicht mehr sehen. Der Eigentümer kann das Formular erneut mit dir teilen."
+
+msgid "Your account email"
+msgstr "E-Mail-Adresse deines Kontos"
+
+msgid "Your answers are saved in this browser as you go, so you can close this page and come back to it on this device."
+msgstr "Deine Antworten werden während der Eingabe in diesem Browser gespeichert. Du kannst diese Seite schließen und auf diesem Gerät wieder aufrufen."
+
+msgid "Your answers are too large to send."
+msgstr "Deine Antworten sind zu groß zum Senden."
+
+msgid "Your answers could not be saved in this browser. Send the form before you close this page."
+msgstr "Deine Antworten konnten in diesem Browser nicht gespeichert werden. Sende das Formular ab, bevor du diese Seite schließt."
+
+msgid "Your answers from {date} are back, except some that no longer fit because the form has changed. They are kept in this browser only."
+msgstr "Deine Antworten vom {date} wurden wiederhergestellt, mit Ausnahme einiger Antworten, die aufgrund von Formularänderungen nicht mehr passen. Sie werden nur in diesem Browser gespeichert."
+
+msgid "Your answers from {date} are back. They are kept in this browser only."
+msgstr "Deine Antworten vom {date} wurden wiederhergestellt. Sie werden nur in diesem Browser gespeichert."
+
+msgid "Your answers help us improve."
+msgstr "Deine Antworten helfen uns, besser zu werden."
+
+msgid "Your Files"
+msgstr "Deine Dateien"
+
+msgid "Your Files storage is full."
+msgstr "Dein Dateispeicher ist voll."
+
+msgid "Your latest changes could not be saved. Check your connection; they will be retried when you edit again."
+msgstr "Deine letzten Änderungen konnten nicht gespeichert werden. Prüfe deine Verbindung. Bei der nächsten Bearbeitung wird erneut versucht, sie zu speichern."
