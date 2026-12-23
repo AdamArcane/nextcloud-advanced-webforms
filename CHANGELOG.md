@@ -5,6 +5,11 @@
 
 # Changelog
 
+## Unreleased
+
+- **German translations.** The app is now available in informal (de) and formal (de_DE) German,
+  contributed by @matt-ek.
+
 ## 0.9.1 - 2026-12-04
 
 - **An embedded form tells your website when a response was sent.** After the server accepts it, the form posts a
