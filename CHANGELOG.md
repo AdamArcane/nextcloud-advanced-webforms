@@ -5,10 +5,12 @@
 
 # Changelog
 
-## Unreleased
+## 0.9.2 - 2026-12-23
 
 - **German translations.** The app is now available in informal (de) and formal (de_DE) German,
   contributed by @matt-ek.
+- **The menu icon is white, like the other apps.** It was a black glyph, hard to see on the dark circle in the
+  light theme.
 
 ## 0.9.1 - 2026-12-04
 
